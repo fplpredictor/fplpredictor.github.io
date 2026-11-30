@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPL Predictor</title>
+<meta name="description" content="Free FPL Predictor for Fantasy Premier League 2026/27: player predictions with form, average points and start %, best team, fixture ticker, chip planner, Team and Player of the Week, and monthly awards. Updated hourly.">
+<link rel="canonical" href="https://fplpredictor.github.io/">
+<meta property="og:title" content="FPL Predictor">
+<meta property="og:description" content="Fantasy Premier League predictions, best team, fixtures and chip planner. Updated hourly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fplpredictor.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the fantasy app on matchday, crisp and confident.
+   IDEA: FPL's own screens: purple bar, gradient hero, white list rows, a pitch for the team of the week.
+   PICTURE: the player list (predictor) and the pitch (team of the week).
+   COLOUR and TYPE: FPL purple #37003c, green #00ff87, cyan #04f5ff, magenta #e90052; Barlow + Barlow Condensed.
+   LAYOUT: purple header with section nav; each section opens on its working view. */
+:root{color-scheme:light dark;
+--pu:#37003c;--pu2:#2a002e;--gr:#00ff87;--cy:#04f5ff;--mg:#e90052;
+--bg:light-dark(#f2eef5,#16061a);--card:light-dark(#fff,#220a27);--ink:light-dark(#37003c,#f3eaf5);--mute:light-dark(#6b5770,#b9a5bd);
+--line:light-dark(#e8e0ec,#3a1d40);--head:light-dark(#faf7fb,#1c0820);
+--f1:#00a85a;--f2:#01fc7a;--f3:light-dark(#e7e7e7,#4a3a4e);--f4:#ff1751;--f5:#80072d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+a{color:inherit}
+.top{background:var(--pu);color:#fff;padding:18px max(4vw,16px) 0;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--cy),var(--gr),var(--mg))}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0}
+.dl{background:var(--gr);color:var(--pu);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.nav{display:flex;gap:2px;overflow-x:auto;flex-wrap:nowrap;margin-top:14px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:rgba(255,255,255,.78);font:600 17px Barlow,sans-serif;padding:12px 14px 14px;border-bottom:4px solid transparent;min-height:44px;white-space:nowrap}
+.nav a[aria-current=page]{color:#fff;border-bottom-color:var(--gr)}
+.app{margin-left:auto;color:var(--pu);background:linear-gradient(90deg,var(--cy),var(--gr));border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none;white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+main{padding:18px max(4vw,16px) 48px}
+section[hidden]{display:none}
+.hero{background:linear-gradient(100deg,var(--cy),var(--gr));color:var(--pu);border-radius:14px;padding:14px 18px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.hero h2{margin:0;font-size:30px;line-height:1.05}
+.hero p{margin:0;font-weight:500}
+.ptabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.ptabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--pu);color:#fff;border-color:var(--pu)}
+:root:not([data-theme=light]) .ptabs button[aria-selected=true]{background:light-dark(var(--pu),var(--gr));color:light-dark(#fff,var(--pu))}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ctl input[type=search],.ctl select{font:16px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.ctl input[type=search]{flex:1 1 180px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pu);color:#fff}
+:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:light-dark(var(--pu),var(--gr));color:light-dark(#fff,var(--pu))}
+label.chk.mon{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;color:var(--ink);font-weight:600}label.chk.mon input{width:18px;height:18px;accent-color:var(--pu)}
+label.chk{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--mute);min-height:44px}
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-top:4px solid var(--gr)}
+.cap small{color:var(--mute);font-size:13px}.cap b{display:block;font:700 21px "Barlow Condensed",sans-serif}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hd,.row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(0,1.7fr) 58px 54px 54px 62px;gap:10px;align-items:center;padding:10px 14px}
+.hd{font-size:13px;font-weight:600;color:#fff;background:var(--pu)}
+.hd span:nth-child(n+4){text-align:right}
+.row{border:0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:hover{background:light-dark(#f7f2f9,#2c0f32)}
+.rank{font:700 17px "Barlow Condensed",sans-serif;color:var(--mute);text-align:center}
+.who{display:flex;gap:10px;align-items:center}
+.kit{flex:none;width:34px;height:34px;border-radius:9px 9px 12px 12px;display:grid;place-items:center;font:700 11px Barlow,sans-serif;border:1px solid rgba(0,0,0,.15)}
+.nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:13px;color:var(--mute);white-space:nowrap}
+.flag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:5px;margin-left:4px;color:#fff;background:#d98a00;vertical-align:1px}
+.flag.out{background:var(--mg)}
+.fx{display:flex;gap:3px}
+.chip{flex:1 1 0;min-width:0;text-align:center;border-radius:6px;font-size:12px;font-weight:700;padding:3px 1px 2px;white-space:nowrap;overflow:hidden;line-height:1.15;text-transform:uppercase}.chip small{display:block;font-size:9px;font-weight:600;opacity:.8}
+.d1{background:var(--f1);color:#fff}.d2{background:var(--f2);color:#21002a}.d3{background:var(--f3);color:var(--ink)}.d4{background:var(--f4);color:#fff}.d5{background:var(--f5);color:#fff}
+.price,.stat{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b{display:inline-block;min-width:44px;text-align:center;font:700 19px "Barlow Condensed",sans-serif;border-radius:8px;padding:1px 6px}
+.stat.fm b{background:var(--gr);color:var(--pu)}
+.stat.av b{background:var(--pu);color:#fff}
+.stat.ch b{font-size:17px;min-width:50px;color:#fff}.c100{background:#00a85a}.c75{background:#e8a200}.c50{background:#ff7a00}.c25{background:#ff1751}.c0{background:#80072d}
+:root:not([data-theme=light]) .stat.av b{background:light-dark(var(--pu),#5a1a63)}
+.lbl{display:none}
+.det{display:none;padding:4px 14px 16px 54px;border-bottom:1px solid var(--line);font-size:15px}
+.det.open{display:block}
+.bars{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:6px 10px;align-items:center;max-width:520px;margin:6px 0 10px;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr))}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+details.tune{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
+.sl{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.sl input{width:100%;accent-color:var(--mg);min-height:32px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend .chip{flex:none;padding:2px 8px;text-transform:none}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0;max-width:78ch}
+/* team of the week */
+.gws{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.gwl{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+.gwl::-webkit-scrollbar{display:none}
+.gwl button{flex:none;scroll-snap-align:start;min-width:58px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.gwl button[aria-pressed=true]{background:var(--pu);color:#fff;border-color:var(--pu)}
+:root:not([data-theme=light]) .gwl button[aria-pressed=true]{background:light-dark(var(--pu),var(--gr));color:light-dark(#fff,var(--pu))}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.pitch{border-radius:16px;padding:18px 8px 22px;background:repeating-linear-gradient(180deg,#05a85b 0 56px,#06b864 56px 112px);position:relative;overflow:hidden;display:grid;gap:18px}
+.pitch::before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.55);border-radius:6px;pointer-events:none}
+.pitch::after{content:"";position:absolute;left:50%;top:12px;width:44%;height:70px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.55);border-top:0;pointer-events:none}
+.line{display:flex;justify-content:center;gap:clamp(4px,2vw,22px);position:relative;z-index:1}
+.pl{width:clamp(64px,17vw,104px);text-align:center}
+.shirt{width:46px;height:44px;margin:0 auto 4px;clip-path:polygon(22% 0,40% 6%,60% 6%,78% 0,100% 18%,88% 40%,80% 34%,80% 100%,20% 100%,20% 34%,12% 40%,0 18%);display:grid;place-items:center;font:700 10px Barlow,sans-serif}
+.pl .n{background:var(--pu);color:#fff;font-size:13px;font-weight:700;padding:2px 4px;border-radius:5px 5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .p{background:var(--gr);color:var(--pu);font-size:13px;font-weight:700;border-radius:0 0 5px 5px}
+.pl.star .p{background:var(--mg);color:#fff}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.sum b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.sum small{color:var(--mute);font-size:13px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .bandc{background:var(--pu);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
+.card .bandc span:last-child{color:var(--gr)}
+.card .body{padding:12px 14px;display:flex;gap:12px;align-items:center}
+.card h3{margin:0;font-size:24px;line-height:1.05}
+.card p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.big{margin-left:auto;text-align:center;background:linear-gradient(135deg,var(--cy),var(--gr));color:var(--pu);border-radius:12px;padding:6px 10px;min-width:62px}
+.big b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif}.big small{font-size:12px;font-weight:700}
+.card .foot{border-top:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--mute)}
+.alert{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mg);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.bench{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,2vw,22px);background:light-dark(#dff5ea,#123326);border-radius:0 0 16px 16px;margin-top:-10px;padding:20px 8px 14px;position:relative}
+.bench::before{content:"Bench";position:absolute;left:14px;top:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.bench:empty{display:none}
+.pl .cv{display:inline-block;background:var(--mg);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px;margin-right:3px}
+.pl .o{background:light-dark(#fff,#2c0f32);color:var(--ink);font-size:12px;font-weight:600;border-radius:0 0 5px 5px}
+.chips .card h3{font-size:30px}
+.gwbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:120px;padding:8px 14px 4px}
+.gwbars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;font-weight:700;color:var(--mute)}
+.gwbars i{display:block;border-radius:5px 5px 0 0;background:light-dark(#d9cfdd,#4a2a50);margin-bottom:3px}
+.gwbars div.on i{background:linear-gradient(180deg,var(--gr),var(--cy))}.gwbars div.on{color:var(--ink)}
+.mgw{margin-bottom:16px}.mgw h3{font-size:24px;margin:0 0 8px}.mgw h3 small{font:500 15px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.match{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.match .side{display:flex;align-items:center;gap:8px;min-width:0}.match .side.r{flex-direction:row-reverse;text-align:right}
+.match .tn{display:block;font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:break-word}
+.match .v{font:700 14px Barlow,sans-serif;color:var(--mute)}
+.match .chip{display:inline-block;padding:1px 7px;font-size:11px;margin-top:3px;text-transform:none}
+.tick{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr)) 54px;gap:4px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+.tick.th{background:var(--pu);color:#fff;font-size:13px;font-weight:600}
+.tick .chip{padding:5px 1px}
+.tick .tw{display:flex;align-items:center;gap:8px;min-width:0}
+.tick .avg{text-align:right;font:700 16px "Barlow Condensed",sans-serif}
+@media(max-width:520px){.tick{grid-template-columns:44px repeat(5,minmax(0,1fr)) 36px;padding-inline:8px}.tick .tnm{display:none}}
+.card.wait .bandc{background:light-dark(#d9cfdd,#3a1d40);color:var(--ink)}
+.foot2{max-width:1040px;margin:28px auto 0;font-size:14px;color:var(--mute)}
+@media(min-width:900px){.nav{flex-wrap:wrap}.nav a{padding-inline:12px}}
+@media(max-width:520px){.pp{display:none}.pl .n{font-size:12px}}
+@media(max-width:680px){
+ .hd{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"who fm av ch" "fx fx fx price";row-gap:8px}.ch{grid-area:ch}
+ .rank{display:none}.who{grid-area:who}.fx{grid-area:fx}.price{grid-area:price}.fm{grid-area:fm}.av{grid-area:av}
+ .lbl{display:block;font-size:11px;color:var(--mute);text-align:center}
+ .det{padding-left:14px}.caps{grid-template-columns:minmax(0,1fr)}
+ .bars,.sl{grid-template-columns:6.5em minmax(0,1fr) 2.6em}
+}
+@media(prefers-reduced-motion:no-preference){.row,.gwl button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><h1>FPL Predictor</h1><span class="dl">GW13 deadline · Tue 1 Dec, 18:30 GMT (12:00 am IST)</span><a class="app" href="https://www.premierleague.com/en/pl-app" target="_blank" rel="noopener">PL App ↗</a></div>
+ <nav class="nav" aria-label="Sections">
+  <a href="#predictor">Predictor</a>
+  <a href="#best-team">Best Team</a>
+  <a href="#fixtures">Fixtures</a>
+  <a href="#power-ups">Power-ups</a>
+  <a href="#team-of-the-week">Team of the Week</a>
+  <a href="#player-of-the-week">Player of the Week</a>
+  <a href="#manager-of-the-month">Manager of the Month</a>
+  <a href="#player-of-the-month">Player of the Month</a>
+ </nav>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="v-predictor">
+ <div class="hero"><h2>GW13 predictions</h2><p>Ranked on form, season average, home and away fixture difficulty, and what top FPL managers are backing.</p></div>
+ <div class="ptabs" role="tablist" id="ptabs">
+  <button role="tab" data-p="ALL" aria-selected="true">All</button>
+  <button role="tab" data-p="GK" aria-selected="false">Goalkeepers</button>
+  <button role="tab" data-p="DEF" aria-selected="false">Defenders</button>
+  <button role="tab" data-p="MID" aria-selected="false">Midfielders</button>
+  <button role="tab" data-p="FWD" aria-selected="false">Forwards</button>
+ </div>
+ <div class="ctl">
+  <input type="search" id="q" placeholder="Search player or team" aria-label="Search player or team">
+  <select id="max" aria-label="Maximum price">
+   <option value="99">Any price</option><option value="5">Up to £5.0m</option><option value="6">Up to £6.0m</option><option value="7">Up to £7.0m</option><option value="8.5">Up to £8.5m</option><option value="10">Up to £10.0m</option>
+  </select>
+  <select id="sort" aria-label="Sort by">
+   <option value="pred">Sort: Predicted best</option><option value="form">Sort: Form</option><option value="avg">Sort: Average points</option><option value="ch">Sort: Chance of starting</option><option value="fix">Sort: Fixtures</option><option value="price">Sort: Price (high)</option><option value="cheap">Sort: Price (low)</option>
+  </select>
+  <div class="seg" role="group" aria-label="Fixture horizon"><button id="h1" aria-pressed="true">Next GW</button><button id="h5" aria-pressed="false">Next 5 GWs</button></div>
+  <label class="chk"><input type="checkbox" id="hide"> Hide injured / suspended</label>
+ </div>
+ <div class="caps" id="caps" aria-label="Captain picks"></div>
+ <div class="list">
+  <div class="hd"><span>#</span><span>Player</span><span>Next fixtures</span><span>Price</span><span>Form</span><span>Avg pts</span><span>Start %</span></div>
+  <div id="rows"></div>
+ </div>
+ <div class="legend">Fixture difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · H = home, A = away.</div>
+ <p class="note"><b>Form</b> is FPL's official form: average points per match over the last 30 days, which right now covers about the last three gameweeks (GW10–12). <b>Avg pts</b> is FPL points per match across every gameweek played this season. <b>Start %</b> is the predicted chance of the player <i>starting</i> GW13, from <a href="https://thefantasytool.com/predicted-lineups-fpl">The Fantasy Tool's</a> club-by-club predicted line-ups; 0% means injured or suspended. It feeds the prediction for GW13. The list is ordered by prediction: form 35%, fixtures 30%, expert backing 20% and season average 15%, with cuts for doubtful (−30%), rotation (−15%) and injured or suspended players. Expert backing counts the sources that rate a player: "The Great and the Good" group (FPL Harry, Mark Sutherns, FPL General, Ben Crellin and others), Fantasy Football Scout, Statz and the week's top transfers. Data taken 30 Nov 2026, with GW12 still being completed.</p>
+</section>
+
+<section id="v-best-team" hidden>
+ <div class="hero"><h2>Best predicted team</h2><p>The highest-predicted XI and bench, with no more than three players from one club.</p></div>
+ <div class="ctl">
+  <div class="seg" role="group" aria-label="Team horizon"><button id="b1" aria-pressed="true">Next GW</button><button id="b5" aria-pressed="false">Next 5 GWs</button></div>
+ </div>
+ <div class="pitch" id="bpitch"></div>
+ <div class="bench" id="bbench"></div>
+ <div class="sum" id="bsum"></div>
+ <p class="note">The best possible team with no limit on money. Players are ranked on expected FPL points: recent form (30%), season average (35%) and price (35%), scaled by how hard each fixture is. Price is included because FPL prices track how many points a player is expected to score. Captain points count double. The best formation is chosen automatically, with no more than three players per club.</p>
+</section>
+
+<section id="v-fixtures" hidden>
+ <div class="hero"><h2>Fixtures</h2><p>The next five gameweeks, with each side's difficulty from this season's home and away records.</p></div>
+ <div class="ctl">
+  <div class="seg" role="group" aria-label="Fixture view"><button id="fxv1" aria-pressed="true">By gameweek</button><button id="fxv2" aria-pressed="false">Ticker</button></div>
+  <div class="seg" role="group" aria-label="Difficulty for" id="fxmode"><button data-m="FWD" aria-pressed="true">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+ </div>
+ <div id="fxgw"></div>
+ <div class="list" id="fxtick" hidden></div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Forwards" rates how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%), as midfielders earn a point for a clean sheet; "Defenders &amp; GKs" mostly rates the clean-sheet chance. The ticker is sorted easiest first over all five gameweeks.</div>
+</section>
+
+<section id="v-power-ups" hidden>
+ <div class="hero"><h2>Power-ups: when to play your chips</h2><p>Best gameweeks for Triple Captain, Bench Boost, Free Hit and Wildcard, GW13–17.</p></div>
+ <div class="alert">Your first set of chips must be used <b>before the GW19 deadline (Sat 2 Jan, 13:30 GMT)</b> or they're lost, and only one chip can be played per gameweek. No double or blank gameweeks are confirmed before then, so the best weeks below come from fixtures and form.</div>
+ <div class="grid chips" id="chips"></div>
+ <p class="note">How each week is chosen: <b>Triple Captain</b> goes to the week with the strongest captain prediction. <b>Bench Boost</b> goes to the week when the best predicted squad, all 15 players, has the highest predicted total. <b>Free Hit</b> goes to the week when the most-backed players have their worst fixtures compared with what's available. <b>Wildcard</b> goes in the week before the Bench Boost, so you can build the bench for it. Each chip gets its own week, picked in that order. GW18 fixtures aren't in the model yet.</p>
+</section>
+
+<section id="v-team-of-the-week" hidden>
+ <div class="hero"><h2>Team of the Week</h2><p>FPL's official Dream Team: the highest-scoring XI of each gameweek.</p></div>
+ <div class="gws"><button class="arrow" id="tprev" aria-label="Previous gameweek">‹</button><div class="gwl" id="gwl"></div><button class="arrow" id="tnext" aria-label="Next gameweek">›</button></div>
+ <div class="pitch" id="pitch"></div>
+ <div class="sum" id="tsum"></div>
+</section>
+
+<section id="v-player-of-the-week" hidden>
+ <div class="hero"><h2>Player of the Week</h2><p>The top FPL scorer in every gameweek of 2026/27.</p></div>
+ <div class="grid" id="potw"></div>
+</section>
+
+<section id="v-manager-of-the-month" hidden>
+ <div class="hero"><h2>Manager of the Month</h2><p>Barclays Premier League Manager of the Month, 2026/27.</p></div>
+ <div class="grid" id="motm"></div>
+</section>
+
+<section id="v-player-of-the-month" hidden>
+ <div class="hero"><h2>Player of the Month</h2><p>EA SPORTS Premier League Player of the Month, 2026/27.</p></div>
+ <div class="grid" id="potm"></div>
+</section>
+
+<p class="foot2">Sources: <a href="https://fantasy.premierleague.com/">Fantasy Premier League data</a> (prices, form, averages, Dream Teams) · <a href="https://www.fantasyfootballscout.co.uk/fpl-gameweek-13-tips-best-players-predicted-line-ups-team-news-more-4">Fantasy Football Scout</a> · <a href="https://www.fantasyfootballscout.co.uk/2026/11/25/how-the-great-and-the-good-did-in-fpl-gameweek-11">The Great and The Good</a> · <a href="https://statz.ai/fpl/gameweek/13">Statz</a> · <a href="https://sports.yahoo.com/fantasy/articles/best-fpl-fixtures-gw13-gw16-103401700.html">GW13–17 fixtures</a> · <a href="https://www.premierleague.com/en/news/4679879/whats-happening-with-fpl-chips-in-202627">FPL chip rules</a> · <a href="https://www.sportsmole.co.uk/football/Premier-League/table.html">League table</a> · <a href="https://www.si.com/soccer/premier-league-player-manager-of-the-month-august-2026-winners-revealed">Monthly awards</a>. A fan-made tool, not affiliated with the Premier League or Fantasy Premier League.</p>
+</div></main>
+
+<script>
+{
+// Team: [name, kit, text, homeGF, homeGA, awayGF, awayGA] after GW12
+const T={ARS:["Arsenal","#db0007","#fff",12,4,7,5],MCI:["Man City","#6cabdd","#0b2340",12,8,12,8],BHA:["Brighton","#0057b8","#fff",15,2,11,8],
+LIV:["Liverpool","#c8102e","#fff",8,6,11,5],BOU:["Bournemouth","#b50e12","#111",9,4,11,11],BRE:["Brentford","#e30613","#fff",14,3,10,8],
+LEE:["Leeds","#ffffff","#1d428a",10,3,7,6],TOT:["Spurs","#ffffff","#132257",9,6,5,5],HUL:["Hull","#f5a12d","#111",9,5,7,8],
+EVE:["Everton","#003399","#fff",9,6,4,9],CHE:["Chelsea","#034694","#fff",14,12,8,11],NEW:["Newcastle","#241f20","#fff",8,9,8,9],
+AVL:["Aston Villa","#670e36","#95bfe5",6,7,10,12],NFO:["Nott'm Forest","#dd0000","#fff",6,6,6,11],IPS:["Ipswich","#0044a9","#fff",8,9,9,15],
+COV:["Coventry","#6cc5f1","#0b2340",10,11,3,13],FUL:["Fulham","#ffffff","#111",8,10,4,5],SUN:["Sunderland","#eb172b","#fff",2,6,6,13],
+MUN:["Man Utd","#da291c","#fbe122",10,15,4,12],CRY:["Crystal Palace","#1b458f","#c4122e",9,16,5,14]};
+const FX={13:[["COV","IPS"],["CHE","CRY"],["HUL","NFO"],["LIV","SUN"],["MCI","LEE"],["BOU","BHA"],["AVL","EVE"],["BRE","ARS"],["NEW","MUN"],["TOT","FUL"]],
+14:[["CHE","LIV"],["BOU","HUL"],["AVL","CRY"],["LEE","IPS"],["MUN","COV"],["NFO","BHA"],["BRE","MCI"],["EVE","FUL"],["NEW","SUN"],["TOT","ARS"]],
+15:[["FUL","BRE"],["IPS","NEW"],["LIV","LEE"],["MCI","CHE"],["ARS","BOU"],["BHA","EVE"],["SUN","NFO"],["COV","AVL"],["CRY","MUN"],["HUL","TOT"]],
+16:[["BRE","NEW"],["BOU","COV"],["LEE","FUL"],["MCI","HUL"],["NFO","EVE"],["LIV","TOT"],["BHA","IPS"],["SUN","CRY"],["ARS","MUN"],["CHE","AVL"]],
+17:[["AVL","LEE"],["EVE","SUN"],["FUL","BHA"],["IPS","BRE"],["TOT","BOU"],["HUL","LIV"],["NEW","MCI"],["COV","CHE"],["MUN","NFO"],["CRY","ARS"]]};
+const ALLG=[13,14,15,16,17],WT={13:1,14:.8,15:.65,16:.5,17:.4};
+// [name, team, pos, price, FPL form, FPL pts/match, expert backing 0-5, status, note, backers]
+// status: ok | rot | sus (one booking from ban) | doubt | out | ban (suspended)
+const P=[
+["Raya","ARS","GK",6.2,3.5,5.2,4,"ok","Fitness concern last week but FPL now lists him available. Owned by 12 of 18 Great & Good managers.","GSZ"],
+["Alisson","LIV","GK",5.5,4.0,4.3,2,"ok","Statz's #2 keeper over five GWs; three Liverpool home games in four.","SZ"],
+["Verbruggen","BHA","GK",4.8,5.2,5.1,3,"ok","Brighton have conceded only 2 at home all season.","SZ"],
+["Trafford","LEE","GK",5.1,5.2,5.2,3,"ok","Behind a Leeds defence that has conceded 9 in 12.","GSZ"],
+["Kinsky","TOT","GK",4.5,5.2,4.4,2,"ok","Cheapest keeper in Statz's top five.","SZ"],
+["Tzolakis","HUL","GK",4.7,4.5,5.0,0,"ok","Hull's keeper has the third-best average of any goalkeeper.",""],
+["Roefs","SUN","GK",4.8,5.5,3.8,0,"ok","Good recent form, but Sunderland concede plenty away.",""],
+["Petrović","BOU","GK",4.5,4.0,3.2,1,"ok","Four clean sheets in five GWs before GW12.","P"],
+["Kelleher","BRE","GK",5.0,5.5,4.0,0,"ok","Brentford have conceded just 3 at home.",""],
+["Pickford","EVE","GK",5.5,3.2,3.5,1,"ok","Everton's run is one of the kinder ones to GW16.","S"],
+["Gabriel","ARS","DEF",8.1,4.0,5.7,5,"ok","Has played every league minute. Statz's top-rated defender.","GSZ"],
+["Van Hecke","TOT","DEF",5.3,8.0,5.8,5,"ok","Most-bought defender for GW13 (132k+). Ever-present with set-piece threat.","GSTP"],
+["Muharemović","LEE","DEF",5.2,5.8,5.5,4,"ok","90 minutes every game and no European fixtures.","GSZ"],
+["De Cuyper","BHA","DEF",5.6,4.5,6.5,4,"ok","Best average of any defender. Plays further forward than a normal full-back.","GSP"],
+["Konsa","ARS","DEF",4.9,5.0,5.4,2,"rot","Cheap route into Arsenal's defence, but rotation risk.","SZ"],
+["Hill","BOU","DEF",5.7,7.0,5.0,2,"ok","Statz top-two defender over the next five GWs.","SZ"],
+["Ajer","BRE","DEF",4.5,7.5,5.2,0,"ok","In the GW12 Dream Team; strong recent form at £4.5m.",""],
+["A. Silva","BOU","DEF",5.1,5.8,4.3,3,"sus","In good form for Bournemouth.","GS"],
+["Justin","LEE","DEF",4.6,5.2,5.1,1,"ok","Cheap Leeds defender with a strong average.","S"],
+["Robertson","TOT","DEF",4.3,5.5,4.5,0,"ok","Cheapest route into Spurs' defence.",""],
+["Van Dijk","LIV","DEF",6.4,3.8,4.4,3,"ok","Rated a worthwhile premium by the PL Scout.","SZP"],
+["Jacquet","LIV","DEF",5.1,4.0,4.5,1,"ok","In Statz's best Free Hit XI.","Z"],
+["Calafiori","ARS","DEF",5.9,3.2,4.8,2,"rot","Minutes less secure than Gabriel's.","G"],
+["Hall","NEW","DEF",5.1,4.2,4.8,1,"ok","Newcastle's best defensive option.","S"],
+["Mykolenko","EVE","DEF",4.6,4.5,4.2,1,"ok","Budget pick on Everton's run.","S"],
+["Bogle","LEE","DEF",4.9,4.2,5.6,0,"ban","Suspended for GW13 (Man City away).",""],
+["Wirtz","LIV","MID",7.6,9.0,5.6,5,"ok","Best form of any midfielder and the most-bought player this week.","GSZT"],
+["B. Fernandes","MUN","MID",11.6,4.5,4.6,4,"ok","Second-most captained by the experts. Recovering from a virus.","GSZ"],
+["Groß","BHA","MID",6.4,4.5,6.3,5,"sus","Joint-best midfield average.","GSZ"],
+["Tavernier","BOU","MID",6.8,6.0,6.3,4,"sus","In the Great & Good template.","GSZ"],
+["Szoboszlai","LIV","MID",6.8,6.8,4.8,2,"ok","Cheaper way into Liverpool's attack, in good form.","ST"],
+["Gibbs-White","NFO","MID",7.8,5.5,4.9,4,"ok","Delivered vs Chelsea in GW12; second-most bought.","SZT"],
+["Rogers","CHE","MID",8.3,4.5,4.9,3,"ok","Reached the 81st minute in every appearance.","GSZ"],
+["Palmer","CHE","MID",9.7,3.5,4.2,3,"ok","Statz's top captain for GW13, but in a form dip and the most sold.","GSZ"],
+["Manzambi","AVL","MID",6.2,4.8,5.6,3,"rot","Strong average but flagged as a rotation risk.","GSZ"],
+["Lewis-Potter","BRE","MID",5.5,5.8,4.8,1,"ok","Player of the Week in GW11 (16 pts).","G"],
+["Rudoni","COV","MID",5.0,5.8,4.2,3,"ok","Budget pick; Ipswich have no clean sheet yet.","GS"],
+["Okafor","LEE","MID",5.8,5.8,4.2,1,"ok","Popular GW12 buy; in the GW11 Dream Team.","T"],
+["Dewsbury-Hall","EVE","MID",6.7,5.2,4.8,3,"ok","Has played all but five league minutes.","S"],
+["Ødegaard","ARS","MID",6.7,5.0,4.7,2,"ok","Statz top-five midfielder over five GWs.","SZ"],
+["Barnes","NEW","MID",6.0,5.0,5.0,2,"ok","Now on penalties for Newcastle.","S"],
+["Gómez","BHA","MID",5.1,4.2,4.7,1,"ok","Budget Brighton option.","S"],
+["Belloumi","HUL","MID",5.2,3.8,5.3,1,"ok","Strong average for a £5.2m midfielder.","G"],
+["Mbeumo","MUN","MID",7.7,1.2,4.0,2,"rot","Benched against Brentford; price falling.","GS"],
+["Schade","BRE","MID",6.0,2.8,4.4,2,"ok","Transfer target, but form has cooled.","ST"],
+["Maddison","TOT","MID",6.2,4.5,4.0,0,"ok","16 points in GW12.",""],
+["McGinn","AVL","MID",5.5,3.0,3.8,1,"ok","In Joe Lepper's GW11 Wildcard.","G"],
+["Wharton","CRY","MID",5.3,4.2,3.3,1,"ok","Nailed for minutes, but Palace are bottom.","S"],
+["Haaland","MCI","FWD",15.7,3.8,6.8,5,"ok","Highest season average in the game. Captained by 64% of the expert group.","GSZ"],
+["Isak","LIV","FWD",9.4,4.2,6.2,5,"ok","7 goals; 30 shots in the box, 10+ more than any team-mate.","GSZT"],
+["Evanilson","BOU","FWD",6.7,7.8,6.2,4,"ok","Same average as Isak for £2.7m less; price rising.","GSZT"],
+["Jackson","AVL","FWD",7.3,6.0,5.3,5,"ok","October Player of the Month. Most-bought by the experts in GW9.","GSZ"],
+["McBurnie","HUL","FWD",5.5,9.8,5.2,2,"sus","Best form of any player.","S"],
+["Barry","EVE","FWD",5.7,7.2,4.9,3,"ok","6 league goals at £5.7m.","GSZ"],
+["Calvert-Lewin","LEE","FWD",6.1,5.0,4.6,4,"ok","Penalty taker; Leeds aren't in Europe.","GS"],
+["Emegha","CHE","FWD",4.9,5.2,7.0,0,"rot","Big average from few starts while João Pedro is out.",""],
+["Delap","NFO","FWD",5.3,5.0,3.2,0,"ok","In the GW10 Dream Team.",""],
+["Strand Larsen","CRY","FWD",5.9,4.5,3.9,1,"ok","Picked in bet365's GW12 team.","S"],
+["João Pedro","CHE","FWD",7.5,0.0,7.8,1,"out","Injured; Chelsea have lost three of four without him.","S"],
+["Osula","NEW","FWD",5.8,2.8,3.1,0,"ok","Behind Newcastle's midfielders for returns.",""]];
+
+const tot=Object.values(T).reduce((s,t)=>s+t[3]+t[5],0),AVG=tot/240,sh=x=>.5+.5*x;
+const att=(c,h)=>.5*(h?T[c][3]:T[c][5])/6+.5*(T[c][3]+T[c][5])/12, dfn=(c,h)=>.5*(h?T[c][4]:T[c][6])/6+.5*(T[c][4]+T[c][6])/12;
+const games={};for(const gw in FX)for(const[h,a]of FX[gw]){(games[h]??={})[gw]={o:a,h:true};(games[a]??={})[gw]={o:h,h:false}}
+function fv(team,pos,g){const lf=AVG*sh(att(team,g.h)/AVG)*sh(dfn(g.o,!g.h)/AVG)*(g.h?1.05:.95),la=AVG*sh(att(g.o,!g.h)/AVG)*sh(dfn(team,g.h)/AVG)*(g.h?.95:1.05);
+ const a=lf/AVG,c=Math.exp(-la)/Math.exp(-AVG);return pos=="GK"?c:pos=="DEF"?.75*c+.25*a:pos=="MID"?.15*c+.85*a:a}
+const diff=v=>v>1.3?1:v>1.08?2:v>.92?3:v>.75?4:5;
+const MULT={ok:1,rot:.85,sus:1,doubt:.7,out:.3,ban:1};
+const FLAG={rot:"Rotation",doubt:"Doubt",out:"Injured",ban:"Suspended GW13"};
+// Predicted chance of STARTING the next GW, from The Fantasy Tool club team-news pages (0 = injured/suspended)
+const ST={"Raya":99,"Gabriel":99,"Ødegaard":99,"Konsa":97,"Calafiori":96,"Kinsky":99,"Van Hecke":66,"Robertson":58,"Maddison":56,"Verbruggen":99,"Groß":99,"Gómez":98,"De Cuyper":98,"Alisson":99,"Van Dijk":99,"Wirtz":98,"Jacquet":98,"Isak":98,"Szoboszlai":94,"Trafford":99,"Justin":99,"Calvert-Lewin":99,"Muharemović":98,"Okafor":68,"Bogle":0,"Tzolakis":99,"McBurnie":99,"Belloumi":96,"Roefs":99,"Petrović":99,"Hill":99,"A. Silva":98,"Evanilson":98,"Tavernier":98,"Kelleher":99,"Ajer":99,"Lewis-Potter":99,"Schade":72,"Pickford":99,"Barry":99,"Mykolenko":98,"Dewsbury-Hall":98,"Jackson":99,"Manzambi":99,"McGinn":99,"Hall":99,"Barnes":99,"Osula":99,"Rudoni":99,"Wharton":99,"Strand Larsen":99,"Palmer":99,"Rogers":99,"Emegha":99,"João Pedro":0,"B. Fernandes":98,"Mbeumo":59,"Gibbs-White":98,"Delap":97,"Haaland":98};
+const stF=c=>c/100, stL=c=>c+"%", stC=c=>c==0?"c0":c>=90?"c100":c>=75?"c75":c>=50?"c50":"c25";
+const BK={G:"Great & Good (FPL Harry & co)",S:"Fantasy Football Scout",Z:"Statz model",T:"Top transfer in",P:"PL Scout"};
+const DEFW={form:35,fix:30,buzz:20,avg:15},W={...DEFW},WL={form:"Form",fix:"Fixtures",buzz:"Expert backing",avg:"Season average"};
+let pos="ALL",hz=1,open=null;
+try{const s=JSON.parse(localStorage.getItem("fplpred")||"{}");if(s.pos)pos=s.pos;if(s.hz)hz=s.hz==1?1:5}catch(e){}
+const save=()=>{try{localStorage.setItem("fplpred",JSON.stringify({W,pos,hz}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cl=x=>Math.max(0,Math.min(10,x));
+function compute(gws=hz==1?[13]:ALLG){
+ const wt=WT,sw=W.form+W.fix+W.buzz+W.avg||1;
+ return P.map(([n,t,p,pr,f,a,b,st,note,bk],i)=>{
+  const fx=ALLG.map(gw=>{const g=games[t][gw],v=fv(t,p,g);return{gw,o:g.o,h:g.h,v,d:diff(v)}});
+  let s=0,ws=0;for(const x of fx)if(gws.includes(x.gw)){s+=(st=="ban"&&x.gw==13?0:x.v)*wt[x.gw];ws+=wt[x.gw]}
+  const fixS=cl((s/ws-.6)/.95*10);const sc=ST[n]??0;let m=st=="doubt"?1:MULT[st];if(gws.includes(13))m=Math.min(m,1)*(gws.length==1?stF(sc):.7+.3*stF(sc));if(st=="ban"&&gws.length==1&&gws[0]==13)m=0;
+  const pred=(W.form*cl(f*1.1)+W.fix*fixS+W.buzz*b*2+W.avg*cl(a*1.4))/sw*10*m;
+  return{i,n,t,p,pr,f,a,b,st,note,bk,fx,fixS,pred,c:ST[n]??0}});
+}
+const chip=x=>`<span class="chip d${x.d}" title="GW${x.gw}: ${esc(T[x.o][0])} (${x.h?"home":"away"})">${x.o}<small>${x.h?"H":"A"}</small></span>`;
+const kit=t=>`<span class="kit" style="background:${T[t][1]};color:${T[t][2]}">${t}</span>`;
+function render(){
+ const rows=compute(),q=document.getElementById("q").value.trim().toLowerCase(),mx=+document.getElementById("max").value,
+  so=document.getElementById("sort").value,hide=document.getElementById("hide").checked;
+ const L=rows.filter(r=>(pos=="ALL"||r.p==pos)&&r.pr<=mx&&(!hide||!["doubt","out"].includes(r.st)&&!(r.st=="ban"&&hz==1))&&(!q||(r.n+" "+T[r.t][0]+" "+r.t).toLowerCase().includes(q)));
+ const key={pred:r=>-r.pred,form:r=>-r.f,avg:r=>-r.a,ch:r=>-r.c,fix:r=>-r.fixS,price:r=>-r.pr,cheap:r=>r.pr}[so];
+ L.sort((x,y)=>key(x)-key(y)||y.pred-x.pred);
+ document.getElementById("rows").innerHTML=L.length?L.map((r,k)=>{
+  const fl=FLAG[r.st]?`<span class="flag ${["out","doubt","ban"].includes(r.st)?"out":""}">${FLAG[r.st]}</span>`:"";
+  const bars=[["Form",cl(r.f*1.1)],["Fixtures",r.fixS],["Expert backing",r.b*2],["Season avg",cl(r.a*1.4)]].map(([l,v])=>`<span>${l}</span><span class="bar"><i style="width:${v*10}%"></i></span><span class="num">${v.toFixed(1)}</span>`).join("");
+  return `<button class="row" data-i="${r.i}" aria-expanded="${open==r.i}"><span class="rank">${k+1}</span>
+  <span class="who">${kit(r.t)}<span style="min-width:0"><span class="nm">${esc(r.n)}</span>${fl}<br><span class="meta">${esc(T[r.t][0])} · ${r.p}</span></span></span>
+  <span class="fx">${r.fx.map(chip).join("")}</span><span class="price num">£${r.pr.toFixed(1)}m</span>
+  <span class="stat fm"><span class="lbl">Form</span><b>${r.f.toFixed(1)}</b></span><span class="stat av"><span class="lbl">Avg</span><b>${r.a.toFixed(1)}</b></span><span class="stat ch" title="Predicted chance of starting GW13"><span class="lbl">Start</span><b class="${stC(r.c)}">${stL(r.c)}</b></span></button>
+  <div class="det ${open==r.i?"open":""}"><div>${esc(r.note)}</div><div class="bars">${bars}</div>
+  <div class="meta" style="white-space:normal">${r.fx.map(x=>`GW${x.gw} ${esc(T[x.o][0])} (${x.h?"H":"A"})`).join(" · ")}</div>
+  <div class="tags">${r.bk?[...r.bk].map(c=>`<span>${BK[c]}</span>`).join(""):"<span>No expert backing found</span>"}</div></div>`}).join(""):`<div class="empty">No players match. Try a higher price limit or clear the search.</div>`;
+ const cp=rows.filter(r=>(r.p=="MID"||r.p=="FWD")&&r.pr>=7).map(r=>({...r,c:(W.form*cl(r.f*1.1)+W.fix*cl((r.fx[0].v-.6)/.95*10)+W.buzz*r.b*2+W.avg*cl(r.a*1.4))*MULT[r.st]})).sort((x,y)=>y.c-x.c).slice(0,2);
+ document.getElementById("caps").innerHTML=cp.map((r,k)=>`<div class="cap"><small>${["Captain","Vice-captain"][k]} · GW13</small><b>${esc(r.n)}</b><small>${r.fx[0].h?"vs":"at"} ${esc(T[r.fx[0].o][0])} · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)}</small></div>`).join("");
+}
+const ptabs=[...document.querySelectorAll("#ptabs button")];
+const setPos=p=>{pos=p;ptabs.forEach(t=>t.setAttribute("aria-selected",t.dataset.p==p));save();render()};
+ptabs.forEach(t=>t.addEventListener("click",()=>setPos(t.dataset.p)));
+const setH=h=>{hz=h;document.getElementById("h1").setAttribute("aria-pressed",h==1);document.getElementById("h5").setAttribute("aria-pressed",h==5);save();render()};
+document.getElementById("h1").addEventListener("click",()=>setH(1));document.getElementById("h5").addEventListener("click",()=>setH(5));
+["q","max","sort","hide"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;const i=+b.dataset.i;open=open===i?null:i;render()});
+
+// ---- Team of the Week (FPL Dream Team). Player id -> [name, team, type 1-4]
+const E={572:["Tzolakis","HUL",1],115:["De Cuyper","BHA",2],586:["Mendy","HUL",2],279:["Ajayi","HUL",2],88:["Kayode","BRE",2],123:["Hinshelwood","BHA",3],565:["Sangaré","BRE",3],154:["Palmer","CHE",3],335:["Stach","LEE",3],367:["Gakpo","LIV",3],165:["João Pedro","CHE",4],
+229:["Tarkowski","EVE",2],449:["Hall","NEW",2],593:["Dedić","NEW",2],8:["Calafiori","ARS",2],426:["B. Fernandes","MUN",3],399:["Cherki","MCI",3],124:["Groß","BHA",3],480:["Gibbs-White","NFO",3],69:["Scott","BOU",3],411:["Haaland","MCI",4],
+597:["Suzuki","AVL",1],204:["Mitchell","CRY",2],330:["Bogle","LEE",2],504:["Vušković","BHA",2],453:["Barnes","NEW",3],98:["Janelt","BRE",3],15:["Ødegaard","ARS",3],68:["Tavernier","BOU",3],379:["Isak","LIV",4],
+1:["Raya","ARS",1],305:["Davis","IPS",2],116:["Dunk","BHA",2],233:["Mykolenko","EVE",2],94:["Schade","BRE",3],286:["Belloumi","HUL",3],316:["Emersonn","IPS",4],
+110:["Rushworth","COV",1],176:["Dasilva","COV",2],93:["Schuster","BRE",3],397:["Semenyo","MCI",3],53:["Manzambi","AVL",3],41:["Buendía","AVL",3],552:["Brobbey","SUN",4],138:["Kostoulas","BHA",4],
+384:["Donnarumma","MCI",1],304:["O'Shea","IPS",2],592:["Ouattara","IPS",2],101:["Henderson","CHE",3],236:["Dewsbury-Hall","EVE",3],400:["Doku","MCI",3],45:["McGinn","AVL",3],599:["Cherif","COV",4],
+148:["Hato","CHE",2],114:["Boscagli","BHA",2],156:["Neto","CHE",3],129:["Ayari","BHA",3],261:["Iwobi","FUL",3],79:["Evanilson","BOU",4],
+385:["Trafford","LEE",1],4:["Gabriel","ARS",2],31:["Konsa","ARS",2],60:["Hill","BOU",2],10:["White","ARS",2],264:["Bobb","FUL",3],514:["Tel","TOT",3],591:["Enciso","IPS",3],166:["N. Jackson","AVL",4],
+109:["Verbruggen","BHA",1],112:["Van Hecke","TOT",2],145:["Fofana","CHE",2],85:["Van den Berg","BRE",2],151:["Acheampong","CHE",2],40:["Rogers","CHE",3],295:["McBurnie","HUL",4],
+334:["Muharemović","LEE",2],474:["Jair Cunha","NFO",2],52:["Alysson","AVL",3],366:["Wirtz","LIV",3],415:["Dorgu","MUN",3],249:["Barry","EVE",4],167:["Delap","NFO",4],
+529:["Roefs","SUN",1],499:["Pedro Porro","TOT",2],611:["Wan-Bissaka","AVL",2],86:["Lewis-Potter","BRE",3],336:["Okafor","LEE",3],369:["Ngumoha","LIV",3],601:["Williams-Barnett","TOT",3],222:["Strand Larsen","CRY",4],
+567:["Horníček","NEW",1],87:["Ajer","BRE",2],331:["Gudmundsson","LEE",2],502:["Robertson","TOT",2],339:["Longstaff","LEE",3],515:["Maddison","TOT",3],95:["O. Dango","BRE",3],290:["Slater","HUL",3],108:["Wilson","BRE",4],170:["Emegha","CHE",4]};
+// [gw, top player id, [[id,pts]...], GW average, GW highest]
+const DT=[[1,115,[[572,10],[115,17],[586,15],[279,14],[88,13],[123,16],[565,14],[154,13],[335,13],[367,12],[165,11]],50,131],
+[2,426,[[572,10],[229,12],[449,11],[593,11],[8,11],[426,23],[399,14],[124,13],[480,13],[69,12],[411,13]],81,161],
+[3,204,[[597,10],[204,15],[330,14],[504,12],[453,12],[367,11],[98,11],[15,10],[68,10],[379,13],[411,9]],51,119],
+[4,124,[[1,14],[330,15],[305,14],[116,12],[115,11],[233,11],[124,17],[94,15],[286,13],[316,12],[165,12]],69,151],
+[5,552,[[110,11],[176,15],[93,14],[229,14],[449,13],[397,17],[124,14],[53,13],[41,12],[552,17],[138,10]],48,126],
+[6,101,[[384,9],[115,15],[304,11],[592,10],[101,18],[236,13],[400,12],[399,10],[45,10],[165,12],[599,12]],58,131],
+[7,156,[[1,9],[504,11],[148,11],[114,10],[156,15],[129,13],[261,11],[53,11],[411,13],[79,12],[138,12]],59,122],
+[8,4,[[385,10],[4,17],[31,14],[60,11],[593,11],[10,10],[264,11],[514,11],[68,10],[591,10],[166,13]],45,120],
+[9,112,[[109,11],[112,15],[145,11],[85,10],[31,10],[151,9],[129,10],[40,9],[295,12],[79,9],[166,9]],47,122],
+[10,249,[[385,10],[504,12],[334,10],[474,9],[52,16],[366,13],[415,11],[15,11],[249,16],[167,13],[166,11]],55,139],
+[11,86,[[529,11],[60,14],[499,11],[611,8],[86,16],[336,15],[366,14],[369,13],[601,13],[295,13],[222,10]],35,106],
+[12,339,[[567,11],[87,14],[331,11],[502,11],[339,19],[515,16],[95,14],[290,13],[480,13],[108,12],[170,12]],null,null]];
+let tgw=DT.length-1;
+const gwl=document.getElementById("gwl");
+gwl.innerHTML=DT.map((d,i)=>`<button data-i="${i}" aria-pressed="false">GW${d[0]}</button>`).join("");
+function drawTeam(){
+ const [gw,top,xi,avg,hi]=DT[tgw];
+ [...gwl.children].forEach((b,i)=>b.setAttribute("aria-pressed",i==tgw));
+ gwl.children[tgw].scrollIntoView({block:"nearest",inline:"nearest"});
+ const lines=[1,2,3,4].map(ty=>xi.filter(([id])=>E[id][2]==ty));
+ document.getElementById("pitch").innerHTML=lines.map(l=>`<div class="line">${l.map(([id,p])=>{const[n,t]=E[id];return `<div class="pl ${id==top?"star":""}"><div class="shirt" style="background:${T[t][1]};color:${T[t][2]}">${t}</div><div class="n">${esc(n)}</div><div class="p">${p} pts</div></div>`}).join("")}</div>`).join("");
+ const total=xi.reduce((s,x)=>s+x[1],0),f=lines.slice(1).map(l=>l.length).join("-");
+ document.getElementById("tsum").innerHTML=`<div><small>Gameweek</small><b>GW${gw}${gw==12?" (provisional)":""}</b></div><div><small>Dream Team total</small><b>${total} pts</b></div><div><small>Formation</small><b>${f}</b></div><div><small>Star player</small><b>${esc(E[top][0])}</b></div>`+(avg?`<div><small>Average manager</small><b>${avg} pts</b></div><div><small>Highest manager</small><b>${hi} pts</b></div>`:"");
+}
+gwl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){tgw=+b.dataset.i;drawTeam()}});
+document.getElementById("tprev").addEventListener("click",()=>{tgw=Math.max(0,tgw-1);drawTeam()});
+document.getElementById("tnext").addEventListener("click",()=>{tgw=Math.min(DT.length-1,tgw+1);drawTeam()});
+document.getElementById("v-team-of-the-week").addEventListener("keydown",e=>{if(e.key=="ArrowLeft"){tgw=Math.max(0,tgw-1);drawTeam()}if(e.key=="ArrowRight"){tgw=Math.min(DT.length-1,tgw+1);drawTeam()}});
+
+// ---- Player of the Week
+document.getElementById("potw").innerHTML=DT.slice().reverse().map(([gw,top,xi,avg,hi])=>{const[n,t,ty]=E[top],p=xi.find(x=>x[0]==top)[1];
+ return `<div class="card"><div class="bandc"><span>Gameweek ${gw}</span><span>${gw==12?"Provisional":"Final"}</span></div><div class="body">${kit(t)}<div><h3>${esc(n)}</h3><p>${esc(T[t][0])} · ${["","GK","DEF","MID","FWD"][ty]}</p></div><div class="big"><b>${p}</b><small>pts</small></div></div>${avg?`<div class="foot">Average manager: ${avg} pts · Highest: ${hi} pts</div>`:`<div class="foot">GW12 still finishing; points may change.</div>`}</div>`}).join("");
+
+// ---- Monthly awards
+const MM=[["November","Announced in mid-December",null,""],["October","Roberto De Zerbi","TOT","Three wins and a draw lifted Spurs from bottom of the table."],["September","Fabian Hürzeler","BHA","Brighton swept both September awards."],["August","Sergej Jakirović","HUL","Promoted Hull's strong start to the season."]];
+const PM=[["November","Announced in mid-December",null,""],["October","Nicolas Jackson","AVL","Four goals in four league games for Aston Villa."],["September","Pascal Groß","BHA","Part of a Brighton clean sweep of the September awards."],["August","João Pedro","CHE","Four goal contributions to start the season."]];
+const award=(rows,role)=>rows.map(([m,n,t,why])=>t?`<div class="card"><div class="bandc"><span>${m} 2026</span><span>Winner</span></div><div class="body">${kit(t)}<div><h3>${esc(n)}</h3><p>${esc(T[t][0])}</p></div></div><div class="foot">${esc(why)}</div></div>`
+ :`<div class="card wait"><div class="bandc"><span>${m} 2026</span><span>Pending</span></div><div class="body"><div><h3>To be announced</h3><p>${esc(n)}</p></div></div></div>`).join("");
+document.getElementById("motm").innerHTML=award(MM,"Manager of the Month");
+document.getElementById("potm").innerHTML=award(PM,"Player of the Month");
+
+
+// ---- Best predicted team
+const NEED={GK:2,DEF:5,MID:5,FWD:3},POS=["GK","DEF","MID","FWD"];
+const FORMS=[[3,4,3],[3,5,2],[4,4,2],[4,3,3],[4,5,1],[5,3,2],[5,4,1],[5,2,3]];
+const BUDGET=100;
+function solve(rows,useBudget){
+ let best=null;
+ for(const [d,m,f] of FORMS){
+  const xiN={GK:1,DEF:d,MID:m,FWD:f};
+  const sq=[],club={},inSq=new Set();
+  const ok=(r,ex)=>((club[r.t]||0)-(ex&&ex.t==r.t?1:0))<3;
+  const add=r=>{sq.push(r);inSq.add(r.i);club[r.t]=(club[r.t]||0)+1};
+  const byV=rows.slice().sort((a,b)=>b.v-a.v);
+  for(const p of POS){let n=0;for(const r of byV){if(n>=xiN[p])break;if(r.p==p&&!inSq.has(r.i)&&ok(r)){add(r);n++}}}
+  for(const p of POS){const need=NEED[p]-xiN[p];const pool=rows.filter(r=>r.p==p&&!inSq.has(r.i)).sort(useBudget?(a,b)=>a.pr-b.pr||b.v-a.v:(a,b)=>b.v-a.v);let n=0;for(const r of pool){if(n>=need)break;if(ok(r)){add(r);n++}}}
+  const roles=()=>{const xi=new Set();for(const p of POS)sq.filter(r=>r.p==p).sort((a,b)=>b.v-a.v).slice(0,xiN[p]).forEach(r=>xi.add(r.i));return xi};
+  const obj=()=>{const xi=roles();let cap=0;for(const r of sq)if(xi.has(r.i)&&(r.p=="MID"||r.p=="FWD")&&r.v>cap)cap=r.v;return sq.reduce((s,r)=>s+(xi.has(r.i)?r.v:.1*r.v),0)+cap};
+  const cost=()=>sq.reduce((s,r)=>s+r.pr,0);
+  const swap=(k,y)=>{const x=sq[k];club[x.t]--;inSq.delete(x.i);sq[k]=y;inSq.add(y.i);club[y.t]=(club[y.t]||0)+1};
+  if(useBudget){
+   let guard=0;
+   while(cost()>BUDGET+1e-9&&guard++<60){let bestS=null;const base=obj();
+    sq.forEach((x,k)=>{for(const y of rows){if(y.p!=x.p||inSq.has(y.i)||y.pr>=x.pr||!ok(y,x))continue;swap(k,y);const loss=base-obj();swap(k,x);const rt=loss/(x.pr-y.pr);if(!bestS||rt<bestS[0])bestS=[rt,k,y]}});
+    if(!bestS)break;swap(bestS[1],bestS[2])}
+   if(cost()>BUDGET+1e-9)continue;
+  }
+  let guard=0,improved=true;
+  while(improved&&guard++<80){improved=false;const base=obj();let bestS=null;
+   sq.forEach((x,k)=>{for(const y of rows){if(y.p!=x.p||inSq.has(y.i)||!ok(y,x))continue;if(useBudget&&cost()-x.pr+y.pr>BUDGET+1e-9)continue;swap(k,y);const g=obj()-base;swap(k,x);if(g>1e-6&&(!bestS||g>bestS[0]))bestS=[g,k,y]}});
+   if(bestS){swap(bestS[1],bestS[2]);improved=true}}
+  const o=obj();if(!best||o>best.o){const xi=roles();best={o,form:`${d}-${m}-${f}`,xi:sq.filter(r=>xi.has(r.i)),bench:sq.filter(r=>!xi.has(r.i)),cost:cost()}}
+ }
+ return best;
+}
+// Best Team uses expected FPL points: recent form, season average and a price-based quality prior (FPL prices track expected output), scaled by fixture difficulty
+const xpFor=(r,gws)=>gws.reduce((s,g)=>{const x=r.fx.find(y=>y.gw==g);if(r.st=="ban"&&g==13)return s;return s+(.3*r.f+.35*r.a+.35*(1.2+.45*r.pr))*(.5+.5*x.v)*(g==13?stF(r.c):(r.st=="doubt"?1:MULT[r.st]))},0);
+const poolFor=gws=>compute(gws).filter(r=>r.st!="out").map(r=>({...r,v:xpFor(r,gws)}));
+let bH=1,budget=false,bestCache={};
+function bestTeam(gws,useBudget){const k=gws.join()+"|"+useBudget+"|"+JSON.stringify(W);return bestCache[k]??=solve(poolFor(gws),useBudget)}
+function drawBest(){
+ const gws=bH==1?[13]:ALLG,b=bestTeam(gws,budget);
+ const xi=b.xi.filter(r=>r.p=="MID"||r.p=="FWD").sort((a,c)=>c.v-a.v),cap=xi[0],vc=xi[1];
+ const card=(r,bn)=>{const f0=r.fx[0];return `<div class="pl"><div class="shirt" style="background:${T[r.t][1]};color:${T[r.t][2]}">${r.t}</div><div class="n">${r===cap?'<span class="cv">C</span>':r===vc?'<span class="cv">V</span>':""}${esc(r.n)}</div><div class="${bn?"o":"p"}">${f0.o} (${f0.h?"H":"A"})<span class="pp"> · £${r.pr.toFixed(1)}</span></div></div>`};
+ document.getElementById("bpitch").innerHTML=POS.map(p=>`<div class="line">${b.xi.filter(r=>r.p==p).sort((a,c)=>c.v-a.v).map(r=>card(r)).join("")}</div>`).join("");
+ const bench=b.bench.slice().sort((a,c)=>(a.p=="GK")-(c.p=="GK")||c.v-a.v);
+ document.getElementById("bbench").innerHTML=bench.map(r=>card(r,1)).join("");
+ const xiCost=b.xi.reduce((s,r)=>s+r.pr,0);
+ const pts=b.xi.reduce((t,r)=>t+r.v,0)+cap.v;
+ document.getElementById("bsum").innerHTML=`<div><small>Predicted points${bH==1?" (GW13)":" (GW13–17)"}</small><b>${pts.toFixed(0)} pts</b></div><div><small>Formation</small><b>${b.form}</b></div><div><small>Captain</small><b>${esc(cap.n)}</b></div><div><small>Vice-captain</small><b>${esc(vc.n)}</b></div><div><small>Starting XI cost</small><b>£${xiCost.toFixed(1)}m</b></div><div><small>Squad of 15 cost</small><b>£${b.cost.toFixed(1)}m</b></div>`+`<div><small>Budget</small><b>No limit</b></div>`;
+}
+const setBH=h=>{bH=h;document.getElementById("b1").setAttribute("aria-pressed",h==1);document.getElementById("b5").setAttribute("aria-pressed",h==5);drawBest()};
+document.getElementById("b1").addEventListener("click",()=>setBH(1));document.getElementById("b5").addEventListener("click",()=>setBH(5));
+
+// ---- Power-ups (chips)
+const GWD={13:"Tue 1 Dec",14:"Sat 5 Dec",15:"Sat 12 Dec",16:"Sat 19 Dec",17:"Sat 26 Dec"};
+function drawChips(){
+ const per={};ALLG.forEach(g=>per[g]=compute([g]));
+ const tc={},tcP={};ALLG.forEach(g=>{const c=per[g].filter(r=>(r.p=="MID"||r.p=="FWD")&&r.pr>=7).sort((a,b)=>b.pred-a.pred)[0];tc[g]=c.pred;tcP[g]=c});
+ const sq=bestTeam(ALLG,false),ids=new Set([...sq.xi,...sq.bench].map(r=>r.i));
+ const bb={};ALLG.forEach(g=>bb[g]=per[g].filter(r=>ids.has(r.i)).reduce((s,r)=>s+r.pred,0));
+ const fh={};ALLG.forEach(g=>{const top=per[g].slice().sort((a,b)=>b.pred-a.pred).slice(0,11),tmp=per[g].filter(r=>r.b>=4&&r.st!="out");fh[g]=top.reduce((s,r)=>s+r.pred,0)/11-tmp.reduce((s,r)=>s+r.pred,0)/tmp.length});
+ const used=new Set(),pick={};
+ [["TC",tc],["BB",bb],["FH",fh]].forEach(([k,o])=>{const g=ALLG.filter(g=>!used.has(g)).sort((a,b)=>o[b]-o[a])[0];pick[k]=g;used.add(g)});
+ let wc=pick.BB-1;if(wc<13||used.has(wc))wc=ALLG.find(g=>!used.has(g));pick.WC=wc;
+ const bars=(o,g)=>{if(!o)o=Object.fromEntries(ALLG.map(x=>[x,x==g?1:0]));const v=ALLG.map(x=>o[x]),mx=Math.max(...v),mn=Math.min(...v);return `<div class="gwbars">${ALLG.map(x=>`<div class="${x==g?"on":""}"><i style="height:${o?20+60*((o[x]-mn)/((mx-mn)||1)):20}px"></i>GW${x}</div>`).join("")}</div>`};
+ const c=tcP[pick.TC],f=c.fx.find(x=>x.gw==pick.TC);
+ const top5=per[pick.FH].filter(r=>r.b>=4&&r.st!="out").sort((a,b)=>a.fixS-b.fixS).slice(0,3).map(r=>`${r.n} (${r.fx.find(x=>x.gw==pick.FH).o})`).join(", ");
+ const C=[["Triple Captain",pick.TC,`Captain ${c.n} ${f.h?"at home to":"away at"} ${T[f.o][0]}: the strongest captain prediction of any week to GW17.`,tc],
+  ["Bench Boost",pick.BB,`The best predicted squad's 15 players have their highest combined prediction this week.`,bb],
+  ["Free Hit",pick.FH,`Popular picks have tough fixtures, e.g. ${top5}, while better one-week options are available.`,fh],
+  ["Wildcard",pick.WC,pick.WC==pick.BB-1?`Rebuild the week before your Bench Boost so all 15 are set for GW${pick.BB}.`:`Use it early to set up for the festive run; don't let it expire at GW19.`,null]];
+ document.getElementById("chips").innerHTML=C.map(([n,g,why,o])=>`<div class="card"><div class="bandc"><span>${n}</span><span>Best week</span></div><div class="body"><div><h3>Gameweek ${g}</h3><p>${GWD[g]}</p></div></div>${bars(o,g)}<div class="foot">${esc(why)}</div></div>`).join("");
+}
+
+// ---- Fixtures
+let fxView=1,fxMode="FWD";const DW=["","Very easy","Easy","Medium","Hard","Very hard"];
+function drawFixtures(){
+ const side=(t,o,h)=>{const v=fv(t,fxMode,{o,h}),d=diff(v);return {d,v}};
+ document.getElementById("fxgw").innerHTML=ALLG.map(g=>`<div class="mgw"><h3>Gameweek ${g}<small>${GWD[g]}</small></h3><div class="matches">${FX[g].map(([h,a])=>{const H=side(h,a,true),A=side(a,h,false);
+  return `<div class="match"><div class="side">${kit(h)}<div><span class="tn">${esc(T[h][0])}</span><span class="chip d${H.d}">${DW[H.d]}</span></div></div><span class="v">v</span><div class="side r">${kit(a)}<div><span class="tn">${esc(T[a][0])}</span><span class="chip d${A.d}">${DW[A.d]}</span></div></div></div>`}).join("")}</div></div>`).join("");
+ const rows=Object.keys(T).map(t=>{const c=ALLG.map(g=>{const x=games[t][g],v=fv(t,fxMode,x);return{g,o:x.o,h:x.h,v,d:diff(v)}});return{t,c,avg:c.reduce((s,x)=>s+x.v*WT[x.g],0)/ALLG.reduce((s,g)=>s+WT[g],0)}}).sort((a,b)=>b.avg-a.avg);
+ document.getElementById("fxtick").innerHTML=`<div class="tick th"><span>Team</span>${ALLG.map(g=>`<span style="text-align:center">GW${g}</span>`).join("")}<span style="text-align:right">Ease</span></div>`+
+  rows.map(r=>`<div class="tick"><span class="tw">${kit(r.t)}<span class="tnm nm">${esc(T[r.t][0])}</span></span>${r.c.map(chip).join("")}<span class="avg">${(r.avg*10).toFixed(1)}</span></div>`).join("");
+ document.getElementById("fxgw").hidden=fxView!=1;document.getElementById("fxtick").hidden=fxView!=2;
+}
+const setFxV=v=>{fxView=v;document.getElementById("fxv1").setAttribute("aria-pressed",v==1);document.getElementById("fxv2").setAttribute("aria-pressed",v==2);drawFixtures()};
+document.getElementById("fxv1").addEventListener("click",()=>setFxV(1));document.getElementById("fxv2").addEventListener("click",()=>setFxV(2));
+document.querySelectorAll("#fxmode button").forEach(b=>b.addEventListener("click",()=>{fxMode=b.dataset.m;document.querySelectorAll("#fxmode button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawFixtures()}));
+// ---- Routing
+const VIEWS=["predictor","best-team","fixtures","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"predictor";
+ VIEWS.forEach(x=>{document.getElementById("v-"+x).hidden=x!=v});
+ document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")=="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v=="team-of-the-week")drawTeam();if(v=="best-team")drawBest();if(v=="fixtures")drawFixtures();if(v=="power-ups")drawChips();}
+window.addEventListener("hashchange",route);
+setPos(pos);setH(hz);drawTeam();route();
+}
+</script>
+</body>
+</html>
