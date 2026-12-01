@@ -277,20 +277,20 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
  <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#ticker">Ticker</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
  <div class="hero"><h2>Fixtures</h2><p>All 38 gameweeks of the season, with each side's fixture difficulty.</p></div>
  <div class="ctl">
-  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Overall</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
  </div>
  <div id="fxgw"></div>
- <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance.</div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Overall" shows the official fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance.</div>
 </section>
 
 <section id="v-ticker" hidden>
  <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#ticker">Ticker</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
- <div class="hero"><h2>Ticker</h2><p>Every team's fixtures for all 38 gameweeks in one row, easiest run over the next five first.</p></div>
+ <div class="hero"><h2>Ticker</h2><p>Every team's fixtures for all 38 gameweeks in one row, teams in alphabetical order.</p></div>
  <div class="ctl">
-  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Overall</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
  </div>
  <div class="list" id="fxtick"></div>
- <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance. The ticker opens at the next gameweek; scroll left for played ones (faded). It is sorted easiest first over the next five gameweeks.</div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Overall" shows the official fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance. The ticker opens at the next gameweek; scroll left for played ones (faded).</div>
 </section>
 
 <section id="v-predicted-lineups" hidden>
@@ -621,7 +621,7 @@ function drawFixtures(){
  const past=GWS.filter(g=>g<NG),next=GWS.filter(g=>g>=NG);
  document.getElementById("fxgw").innerHTML=(past.length?`<details class="fxpast"><summary>Gameweeks ${past[0]}–${past[past.length-1]} (played)</summary>${past.map(gwBlock).join("")}</details>`:"")+next.map(gwBlock).join("");
  const at=(t,g)=>{const m=ALLFX[g].find(([h,a])=>h==t||a==t);if(!m)return null;const o=m[0]==t?m[1]:m[0],h=m[0]==t;return {g,o,h,d:modeD(t,o,h,g)}};
- const rows=Object.keys(T).map(t=>{const all=GWS.map(g=>at(t,g)),nx=all.filter(x=>x&&ALLG.includes(x.g));return{t,all,avg:nx.reduce((s,x)=>s+x.d*WT[x.g],0)/nx.reduce((s,x)=>s+WT[x.g],0)}}).sort((a,b)=>a.avg-b.avg);
+ const rows=Object.keys(T).map(t=>{const all=GWS.map(g=>at(t,g)),nx=all.filter(x=>x&&ALLG.includes(x.g));return{t,all,avg:nx.reduce((s,x)=>s+x.d*WT[x.g],0)/nx.reduce((s,x)=>s+WT[x.g],0)}}).sort((a,b)=>T[a.t][0].localeCompare(T[b.t][0]));
  document.getElementById("fxtick").innerHTML=`<div class="tickw"><div class="tick th"><span>Team</span>${GWS.map(g=>`<span style="text-align:center">GW${g}</span>`).join("")}</div>`+
   rows.map(r=>`<div class="tick"><span class="tw">${kit(r.t)}<span class="tnm nm">${esc(T[r.t][0])}</span></span>${r.all.map(x=>x?`<span class="${x.g<NG?"pastc":""}" style="display:flex">${chip({gw:x.g,o:x.o,h:x.h,d:x.d})}</span>`:"<span></span>").join("")}</div>`).join("")+`</div>`;
  // open the ticker at the next gameweek; earlier ones are a scroll to the left
