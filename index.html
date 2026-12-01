@@ -205,8 +205,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
   <a href="#predictor">Predictor</a>
   <a href="#best-team">Best Team</a>
   <a href="#rate-my-team">Rate My Team</a>
-  <a href="#fixtures">Fixtures</a>
-  <a href="#predicted-lineups">Predicted Lineups</a>
+  <a href="#matches">Matches</a>
   <a href="#power-ups">Power-ups</a>
   <a href="#awards">Awards</a>
  </nav>
@@ -274,6 +273,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </section>
 
 <section id="v-fixtures" hidden>
+ <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
  <div class="hero"><h2>Fixtures</h2><p>The next five gameweeks, with each side's difficulty from this season's home and away records.</p></div>
  <div class="ctl">
   <div class="seg" role="group" aria-label="Fixture view"><button id="fxv1" aria-pressed="true">By gameweek</button><button id="fxv2" aria-pressed="false">Ticker</button></div>
@@ -285,6 +285,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </section>
 
 <section id="v-predicted-lineups" hidden>
+ <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
  <div class="hero"><h2>Predicted lineups</h2><p id="luhead">Expected starting XIs for every match in the next gameweek, with each player's chance of starting.</p></div>
  <div class="ctl"><select id="luclub" aria-label="Show club"><option value="">All matches</option></select></div>
  <div class="lu-grid" id="lugrid"></div>
@@ -1493,10 +1494,10 @@ function drawLineups(){
 
 // ---- Routing
 const VIEWS=["predictor","best-team","rate-my-team","fixtures","predicted-lineups","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
-const AWARDS=["team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
-function route(){const hv=location.hash.slice(1)=="awards"?"team-of-the-week":location.hash.slice(1),v=VIEWS.includes(hv)?hv:"predictor";
+const AWARDS=["team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"],MATCHES=["fixtures","predicted-lineups"];
+function route(){const hv=({awards:"team-of-the-week",matches:"fixtures"})[location.hash.slice(1)]||location.hash.slice(1),v=VIEWS.includes(hv)?hv:"predictor";
  VIEWS.forEach(x=>{document.getElementById("v-"+x).hidden=x!=v});
- document.querySelectorAll(".nav a,.awtabs a").forEach(a=>{const h=a.getAttribute("href").slice(1);if(h==v||(h=="awards"&&AWARDS.includes(v)))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.querySelectorAll(".nav a,.awtabs a").forEach(a=>{const h=a.getAttribute("href").slice(1);if(h==v||(h=="awards"&&AWARDS.includes(v))||(h=="matches"&&MATCHES.includes(v)))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v=="team-of-the-week")drawTeam();if(v=="best-team")drawBest();if(v=="fixtures")drawFixtures();if(v=="predicted-lineups")drawLineups();if(v=="power-ups")drawChips();}
 window.addEventListener("hashchange",route);
 setPos(pos);setH(hz);drawTeam();route();
