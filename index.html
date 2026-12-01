@@ -148,7 +148,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 .match .tn{display:block;font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:break-word}
 .match .v{font:700 14px Barlow,sans-serif;color:var(--mute)}
 .match .chip{display:inline-block;padding:1px 7px;font-size:11px;margin-top:3px;text-transform:none}
-#fxtick{overflow-x:auto}.tickw{min-width:calc(170px + 38*50px + 54px)}#fxtick .tick{grid-template-columns:170px repeat(38,46px) 54px}#fxtick .tick>span:first-child{position:sticky;left:0;background:var(--card);z-index:1}#fxtick .tick.th>span:first-child{background:var(--pu)}.pastc{opacity:.5}.fxpast{margin-bottom:16px}.fxpast summary{cursor:pointer;font:600 17px Barlow,sans-serif;padding:10px 0;color:var(--mute)}.mgw.past h3 small{color:var(--mute)}
+#fxtick{overflow-x:auto}.tickw{min-width:calc(170px + 38*50px)}#fxtick .tick{grid-template-columns:170px repeat(38,46px)}#fxtick .tick>span:first-child{position:sticky;left:0;background:var(--card);z-index:1}#fxtick .tick.th>span:first-child{background:var(--pu)}.pastc{opacity:.5}.fxpast{margin-bottom:16px}.fxpast summary{cursor:pointer;font:600 17px Barlow,sans-serif;padding:10px 0;color:var(--mute)}.mgw.past h3 small{color:var(--mute)}
 .tick{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr)) 54px;gap:4px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line)}
 .tick.th{background:var(--pu);color:#fff;font-size:13px;font-weight:600}
 .tick .chip{padding:5px 1px}
@@ -278,11 +278,11 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
  <div class="hero"><h2>Fixtures</h2><p>All 38 gameweeks of the season, with each side's fixture difficulty.</p></div>
  <div class="ctl">
   <div class="seg" role="group" aria-label="Fixture view"><button id="fxv1" aria-pressed="true">By gameweek</button><button id="fxv2" aria-pressed="false">Ticker</button></div>
-  <div class="seg" role="group" aria-label="Difficulty for" id="fxmode"><button data-m="FWD" aria-pressed="true">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+  <div class="seg" role="group" aria-label="Difficulty for" id="fxmode"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
  </div>
  <div id="fxgw"></div>
  <div class="list" id="fxtick" hidden></div>
- <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · Colours are the official FPL fixture difficulty ratings, as in the Premier League app. The buttons change the ticker order: "Forwards" rates how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%), as midfielders earn a point for a clean sheet; "Defenders &amp; GKs" mostly rates the clean-sheet chance. The ticker covers all 38 gameweeks and is sorted easiest first over the next five.</div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance. The ticker covers all 38 gameweeks and is sorted easiest first over the next five.</div>
 </section>
 
 <section id="v-predicted-lineups" hidden>
@@ -601,18 +601,21 @@ function drawChips(){
 }
 
 // ---- Fixtures
-let fxView=1,fxMode="FWD";const DW=["","Very easy","Easy","Medium","Hard","Very hard"];
+let fxView=1,fxMode="FDR";const DW=["","Very easy","Easy","Medium","Hard","Very hard"];
 function drawFixtures(){
- const side=(t,o,h,g)=>{const v=fv(t,fxMode,{o,h}),d=fdr(t,g);return {d,v}};
+ // "Official FPL" = the Premier League app's rating; a position button blends that rating 50/50 with how hard the
+ // fixture is for that position (goals expected for attackers, clean-sheet chance for defenders)
+ const modeD=(t,o,h,g)=>fxMode=="FDR"?fdr(t,g):Math.min(5,Math.max(1,Math.round((fdr(t,g)+diff(fv(t,fxMode,{o,h})))/2)));
+ const side=(t,o,h,g)=>({d:modeD(t,o,h,g)});
  const NG=ALLG[0],GWS=Object.keys(ALLFX).map(Number).sort((x,y)=>x-y);
  const gwBlock=g=>`<div class="mgw${g<NG?" past":""}" id="fxg${g}"><h3>Gameweek ${g}<small>${g<NG?"Played":GWD[g]||""}</small></h3><div class="matches">${ALLFX[g].map(([h,a])=>{const H=side(h,a,true,g),A=side(a,h,false,g);
   return `<div class="match"><div class="side">${kit(h)}<div><span class="tn">${esc(T[h][0])}</span><span class="chip d${H.d}">${DW[H.d]}</span></div></div><span class="v">v</span><div class="side r">${kit(a)}<div><span class="tn">${esc(T[a][0])}</span><span class="chip d${A.d}">${DW[A.d]}</span></div></div></div>`}).join("")}</div></div>`;
  const past=GWS.filter(g=>g<NG),next=GWS.filter(g=>g>=NG);
  document.getElementById("fxgw").innerHTML=(past.length?`<details class="fxpast"><summary>Gameweeks ${past[0]}–${past[past.length-1]} (played)</summary>${past.map(gwBlock).join("")}</details>`:"")+next.map(gwBlock).join("");
- const at=(t,g)=>{const m=ALLFX[g].find(([h,a])=>h==t||a==t);return m?{g,o:m[0]==t?m[1]:m[0],h:m[0]==t,d:fdr(t,g)}:null};
- const rows=Object.keys(T).map(t=>{const c=ALLG.map(g=>{const x=games[t][g],v=fv(t,fxMode,x);return{g,v}});return{t,all:GWS.map(g=>at(t,g)),avg:c.reduce((s,x)=>s+x.v*WT[x.g],0)/ALLG.reduce((s,g)=>s+WT[g],0)}}).sort((a,b)=>b.avg-a.avg);
- document.getElementById("fxtick").innerHTML=`<div class="tickw"><div class="tick th"><span>Team</span>${GWS.map(g=>`<span style="text-align:center">GW${g}</span>`).join("")}<span style="text-align:right">Next 5</span></div>`+
-  rows.map(r=>`<div class="tick"><span class="tw">${kit(r.t)}<span class="tnm nm">${esc(T[r.t][0])}</span></span>${r.all.map(x=>x?`<span class="${x.g<NG?"pastc":""}" style="display:flex">${chip({gw:x.g,o:x.o,h:x.h,d:x.d})}</span>`:"<span></span>").join("")}<span class="avg">${(r.avg*10).toFixed(1)}</span></div>`).join("")+`</div>`;
+ const at=(t,g)=>{const m=ALLFX[g].find(([h,a])=>h==t||a==t);if(!m)return null;const o=m[0]==t?m[1]:m[0],h=m[0]==t;return {g,o,h,d:modeD(t,o,h,g)}};
+ const rows=Object.keys(T).map(t=>{const all=GWS.map(g=>at(t,g)),nx=all.filter(x=>x&&ALLG.includes(x.g));return{t,all,avg:nx.reduce((s,x)=>s+x.d*WT[x.g],0)/nx.reduce((s,x)=>s+WT[x.g],0)}}).sort((a,b)=>a.avg-b.avg);
+ document.getElementById("fxtick").innerHTML=`<div class="tickw"><div class="tick th"><span>Team</span>${GWS.map(g=>`<span style="text-align:center">GW${g}</span>`).join("")}</div>`+
+  rows.map(r=>`<div class="tick"><span class="tw">${kit(r.t)}<span class="tnm nm">${esc(T[r.t][0])}</span></span>${r.all.map(x=>x?`<span class="${x.g<NG?"pastc":""}" style="display:flex">${chip({gw:x.g,o:x.o,h:x.h,d:x.d})}</span>`:"<span></span>").join("")}</div>`).join("")+`</div>`;
  document.getElementById("fxgw").hidden=fxView!=1;document.getElementById("fxtick").hidden=fxView!=2;
  // open the ticker at the next gameweek; earlier ones are a scroll to the left
  if(fxView==2)requestAnimationFrame(()=>{const el=document.getElementById("fxtick");el.scrollLeft=(NG-1)*50});
