@@ -1516,7 +1516,10 @@ function drawLineups(){
  if(/Android/i.test(ua)){
   // new tab: Android hands it to the app (package com.pl.premierleague) if installed, otherwise loads the fallback website in that tab
   el.href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.pl.premierleague;S.browser_fallback_url="+encodeURIComponent(web)+";end"}
- // iPhone/iPad: a tap on a premierleague.com link is handed to the PL app when it's installed (universal link); otherwise Safari opens the site in a new tab
+ // iPhone/iPad: the PL app only claims certain premierleague.com links (its apple-app-site-association lists paths such as
+ // /*/matches, /*/news, /*/standings, not the home page). A tap on one of those opens the app when it's installed;
+ // otherwise Safari opens the page in a new tab.
+ else if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1))el.href="https://www.premierleague.com/en/matches";
 }
 
 // ---- Routing
