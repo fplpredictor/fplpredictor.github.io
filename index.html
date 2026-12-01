@@ -169,6 +169,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 .dial{--v:0;width:120px;height:120px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 78%,transparent 79%),conic-gradient(var(--gr) calc(var(--v)*1%),var(--line) 0)}
 .dial b{font:700 42px/1 "Barlow Condensed",sans-serif}.dial small{color:var(--mute);font-size:13px}
 .checks{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;font-size:15px}.checks .ok{color:var(--ink)}.checks .no{color:var(--mg);font-weight:600}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}.capc{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.capc.top{border-color:var(--mg);background:light-dark(#fdf0f7,#3a1030)}.capc small{text-transform:uppercase;font-size:11px;letter-spacing:.04em;color:var(--mg);font-weight:700}.capc .tw{display:flex;align-items:center;gap:6px}
 .ups{display:grid;gap:6px}.up{background:light-dark(#f7f2f9,#2c0f32);border-radius:10px;padding:8px 12px}
 .rps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
 .rp{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
@@ -251,7 +252,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
  <div class="hero"><h2>Rate my team</h2><p>Upload a screenshot of your FPL team and get a score out of 100.</p></div>
  <div class="rmt-grid">
   <div>
-   <label class="drop" id="rmtdrop" for="rmtfile"><input type="file" id="rmtfile" accept="image/*"><b>Upload a screenshot</b><span>Pick Team or Points page from the FPL app or website. Tap to choose, or drop an image here.</span></label>
+   <label class="drop" id="rmtdrop" for="rmtfile"><input type="file" id="rmtfile" accept="image/*" multiple><b>Upload screenshots</b><span>Pick Team or Points page from the FPL app or website. If your bench doesn't fit on one screen, choose two screenshots. Tap to choose, or drop images here.</span></label>
    <progress id="rmtprog" max="1" value="0" hidden></progress>
    <p class="meta" id="rmtmsg" aria-live="polite" style="white-space:normal"></p>
    <div id="rmtimg"></div>
@@ -1269,7 +1270,7 @@ function pct(r,k){const key=r.p+k;const arr=pctCache[key]??=pool[r.p].map(STATS[
 function rateP(r){if(r._rt)return r._rt;const s={};for(const k in STATS)s[k]=pct(r,k);const base=Object.keys(SW).reduce((t,k)=>t+SW[k]*s[k],0);return r._rt={s,score:Math.round(base*(.4+.6*(AVAIL[r.st]??1)))}}
 const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
 // Read player names out of OCR text and pick a legal squad (max 2 GK, 5 DEF, 5 MID, 3 FWD)
-function scanText(text){
+function scanText(text,strong){
  const lines=text.split(/\n+/).map(norm).filter(Boolean),all=" "+lines.join(" ")+" ",toks=[...new Set(all.split(" ").filter(Boolean))];
  const glued=new Set();for(const l of lines){const w=l.split(" ");for(let i=0;i<w.length;i++){glued.add(w[i]);if(i+1<w.length)glued.add(w[i]+w[i+1])}}
  const vari=new Set();for(const t of toks){vari.add(t.replace(/l/g,"i"));vari.add(t.replace(/1/g,"i").replace(/0/g,"o"))}
@@ -1285,14 +1286,18 @@ function scanText(text){
  // drop a one-word match that is really the surname of a matched two-part name (e.g. "Fernandes" inside "B.Fernandes")
  const multi=[...found.values()].filter(x=>x.r.key.includes(" ")&&x.conf>=3).map(x=>x.r.key.split(" ").pop());
  for(const [k,x] of found)if(!k.includes(" ")&&multi.includes(k)&&!all.includes(" "+k+" "+k))found.delete(k);
+ // a name cut off with "…" on a tag (e.g. "Alexander-Ar…"): the one player whose name starts with it
+ if(strong)for(const l of lines){const g=l.replace(/ /g,"");if(g.length<5||[...found.keys()].some(k=>g.includes(k.replace(/ /g,""))))continue;
+  const m=DB.filter(r=>r.key.replace(/ /g,"").startsWith(g)).sort((x,y)=>y.mn-x.mn);if(m.length&&(m.length==1||m[0].mn>2*m[1].mn))put(m[0],1.8)}
  return found;
 }
 // Read player names out of OCR text and pick a legal squad (max 2 GK, 5 DEF, 5 MID, 3 FWD).
 // "strong" is text read from the white name tags, which is trusted more than the rest of the screenshot.
-function matchText(text,strong=""){
+function matchText(text,strong="",keep=[]){
  const found=scanText(text);
- if(strong)for(const [k,x] of scanText(strong)){const p=found.get(k);found.set(k,{r:x.r,conf:Math.max(x.conf+2,p?p.conf:0)})}
+ if(strong)for(const [k,x] of scanText(strong,true)){const p=found.get(k);found.set(k,{r:x.r,conf:Math.max(x.conf+2,p?p.conf:0)})}
  const cands=[...found.values()].sort((x,y)=>y.conf-x.conf||y.r.mn-x.r.mn),cnt={GK:0,DEF:0,MID:0,FWD:0},out=[];
+ for(const r of keep){if(cnt[r.p]<NEED[r.p]&&!out.some(x=>x.id==r.id)){cnt[r.p]++;out.push(r)}}
  for(const {r} of cands){if(out.length>=15)break;if(cnt[r.p]>=NEED[r.p]||out.some(x=>x.id==r.id))continue;cnt[r.p]++;out.push(r)}
  return out;
 }
@@ -1312,7 +1317,10 @@ function rateTeam(){
  const box=document.getElementById("rmtres");
  if(squad.length<11){box.innerHTML=`<div class="empty">Add at least 11 players to get a rating (${squad.length} so far).</div>`;return}
  const {xi,form}=bestXI(squad),bench=squad.filter(r=>!xi.includes(r));
- const att=xi.filter(r=>r.p=="MID"||r.p=="FWD"),cap=[...(att.length?att:xi)].sort((a,b)=>rateP(b).score-rateP(a).score||b.pr-a.pr)[0];
+ // captaincy: expected points in the next gameweek from form, season average, price (quality), the opponent and fitness
+ const NG=ALLG[0],nxt=r=>games[r.t]?.[NG];
+ const xpNext=r=>{const g=nxt(r);if(!g)return 0;return (.3*r.f+.35*r.a+.35*(1.2+.45*r.pr))*(.5+.5*fv(r.t,r.p,g))*(AVAIL[r.st]??1)*Math.min(1,.3+r.mn/(GP*90))*(r.p=="GK"||r.p=="DEF"?.9:1)};
+ const capList=[...xi].sort((a,b)=>xpNext(b)-xpNext(a)),cap=capList[0],vc=capList[1];
  const wOf=r=>xi.includes(r)?(r===cap?2:1):.15,wSum=squad.reduce((t,r)=>t+wOf(r),0);
  const total=Math.round(squad.reduce((t,r)=>t+wOf(r)*rateP(r).score,0)/wSum);
  const cat=k=>Math.round(squad.reduce((t,r)=>t+wOf(r)*rateP(r).s[k],0)/wSum);
@@ -1333,8 +1341,9 @@ function rateTeam(){
   up.push([r,c]);if(c){ids.add(c.id);cl[r.t]--;cl[c.t]=(cl[c.t]||0)+1}}
  const diff=(a,b)=>{const d=Math.round((b.pr-a.pr)*10)/10;return d>0?`+£${d.toFixed(1)}m`:d<0?`saves £${(-d).toFixed(1)}m`:"same price"};
  const bar=(l,v)=>`<span>${l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="num">${v}</span>`;
- const row=(r,role)=>{const R=rateP(r);return `<div class="rp"><span class="tw">${kit(r.t)}<span><span class="nm">${esc(r.n)}${r===cap?' <span class="cv">C</span>':""}</span><br><span class="meta">${r.p} · £${r.pr.toFixed(1)}m · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)} · ${r.tp} pts${role?" · bench":""}</span></span></span><b class="rs ${R.score>=70?"c100":R.score>=50?"c75":R.score>=35?"c50":"c25"}">${R.score}</b></div>`};
- box.innerHTML=`<div class="rmt-top"><div class="dial" style="--v:${total}"><b>${total}</b><small>/ 100</small></div><div><h3>${GRADE(total)}</h3><p>Best line-up: ${form}, captain ${esc(cap.n)}. Starters count fully, your captain double and bench players a little.</p></div></div>
+ const row=(r,role)=>{const R=rateP(r);return `<div class="rp"><span class="tw">${kit(r.t)}<span><span class="nm">${esc(r.n)}${r===cap?' <span class="cv">C</span>':r===vc?' <span class="cv">V</span>':""}</span><br><span class="meta">${r.p} · £${r.pr.toFixed(1)}m · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)} · ${r.tp} pts${role?" · bench":""}</span></span></span><b class="rs ${R.score>=70?"c100":R.score>=50?"c75":R.score>=35?"c50":"c25"}">${R.score}</b></div>`};
+ box.innerHTML=`<div class="rmt-top"><div class="dial" style="--v:${total}"><b>${total}</b><small>/ 100</small></div><div><h3>${GRADE(total)}</h3><p>Best line-up: ${form}, captain ${esc(cap.n)}, vice-captain ${esc(vc.n)}. Starters count fully, your captain double and bench players a little.</p></div></div>
+ <h4>Captain picks for GW${NG}</h4><div class="caps">${capList.slice(0,4).map((r,i)=>{const g=nxt(r);return `<div class="capc${i<2?" top":""}"><small>${["Captain","Vice-captain","Also consider","Also consider"][i]}</small><span class="tw">${kit(r.t)}<b>${esc(r.n)}</b></span><span class="meta">${r.p} · ${g?`${g.o} (${g.h?"H":"A"})`:"no game"} · form ${r.f.toFixed(1)} · ${xpNext(r).toFixed(1)} exp. pts</span></div>`}).join("")}</div>
  <div class="bars">${Object.keys(STATS).map(k=>bar(STATS[k][0],cat(k))).join("")}</div>
  <ul class="checks">${checks.map(([ok,t])=>`<li class="${ok?"ok":"no"}">${ok?"✓":"!"} ${esc(t)}</li>`).join("")}</ul>
  ${up.length?`<h4>Suggested upgrades (players rated under 65)</h4><div class="ups">${up.map(([a,b])=>b?`<div class="up">${esc(a.n)} <span class="meta">${a.p} · £${a.pr.toFixed(1)}m · rating ${rateP(a).score}</span> → <b>${esc(b.n)}</b> <span class="meta">${b.t} · £${b.pr.toFixed(1)}m (${diff(a,b)}) · rating ${rateP(b).score}</span></div>`:`<div class="up">${esc(a.n)} <span class="meta">(${rateP(a).score})</span>: no better fit option found</div>`).join("")}</div>`:`<h4>Suggested upgrades</h4><p class="meta">Every player is rated 65 or more. No upgrades needed.</p>`}
@@ -1356,20 +1365,20 @@ const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("scri
 function prep(img,mode){const sc=Math.min(3,Math.max(1.5,2200/img.width)),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(img,0,0,c.width,c.height);
  const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2],l=.3*r+.59*g+.11*b,sat=Math.max(r,g,b)-Math.min(r,g,b);const v=mode=="text"?(l<90&&sat<120?0:255):mode=="inv"?255-l:mode=="show"?null:l;if(v===null)break;a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0);return c}
 // Find light, label-shaped boxes (white name tags under the shirts) in RGBA pixel data
-function findLabels(a,W,H){
+function findLabels(a,W,H,lm=212,sm=24){
  const s=Math.max(1,Math.round(W/450)),w=Math.floor(W/s),h=Math.floor(H/s),m=new Uint8Array(w*h);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=4*((y*s)*W+x*s),r=a[i],g=a[i+1],b=a[i+2],l=.3*r+.59*g+.11*b;m[y*w+x]=l>212&&Math.max(r,g,b)-Math.min(r,g,b)<24?1:0}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=4*((y*s)*W+x*s),r=a[i],g=a[i+1],b=a[i+2],l=.3*r+.59*g+.11*b;m[y*w+x]=l>lm&&Math.max(r,g,b)-Math.min(r,g,b)<sm?1:0}
  const lab=new Int32Array(w*h),out=[],st=[];let id=0;
  for(let p=0;p<w*h;p++){if(!m[p]||lab[p])continue;id++;let x0=w,x1=0,y0=h,y1=0,n=0;st.push(p);lab[p]=id;
   while(st.length){const q=st.pop(),x=q%w,y=(q-x)/w;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
    for(const o of [q-1,q+1,q-w,q+w]){if(o<0||o>=w*h||lab[o]||!m[o])continue;if((o==q-1&&x==0)||(o==q+1&&x==w-1))continue;lab[o]=id;st.push(o)}}
   const bw=x1-x0+1,bh=y1-y0+1;
-  if(bw>=w*.05&&bw<=w*.97&&bh>=w*.012&&bh<=w*.09&&bw/bh>=1.4&&bw/bh<=40&&n/(bw*bh)>.5){const b=refine(a,W,H,x0*s,y0*s,(x1+1)*s,(y1+1)*s,s);if(b)out.push(b)}}
+  if(bw>=w*.05&&bw<=w*.97&&bh>=w*.012&&bh<=w*.09&&bw/bh>=1.4&&bw/bh<=40&&n/(bw*bh)>.5){const b=refine(a,W,H,x0*s,y0*s,(x1+1)*s,(y1+1)*s,s,lm,sm);if(b)out.push(b)}}
  return out.sort((p,q)=>p.y-q.y||p.x-q.x)
 }
 // tighten a coarse box at full resolution: keep rows/columns that are mostly light
-function refine(a,W,H,X0,Y0,X1,Y1,s){
- const lt=(x,y)=>{const i=4*(y*W+x),r=a[i],g=a[i+1],b=a[i+2];return .3*r+.59*g+.11*b>212&&Math.max(r,g,b)-Math.min(r,g,b)<24};
+function refine(a,W,H,X0,Y0,X1,Y1,s,lm,sm){
+ const lt=(x,y)=>{const i=4*(y*W+x),r=a[i],g=a[i+1],b=a[i+2];return .3*r+.59*g+.11*b>lm&&Math.max(r,g,b)-Math.min(r,g,b)<sm};
  X0=Math.max(0,X0-s);Y0=Math.max(0,Y0-s);X1=Math.min(W,X1+s);Y1=Math.min(H,Y1+s);
  const rows=[];for(let y=Y0;y<Y1;y++){let n=0;for(let x=X0;x<X1;x++)n+=lt(x,y);rows.push(n/(X1-X0))}
  let ya=rows.findIndex(v=>v>.6),yb=rows.length-1-[...rows].reverse().findIndex(v=>v>.6);if(ya<0)return null;
@@ -1389,37 +1398,45 @@ function cropBin(a,W,H,b){
  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const v=g[y*cw+x]<=th?0:255,i=4*((y+P)*ow+x+P);o[i]=o[i+1]=o[i+2]=v}
  return {data:o,width:ow,height:oh}
 }
-async function readImage(file){
- const msg=document.getElementById("rmtmsg"),prog=document.getElementById("rmtprog");
- const img=await createImageBitmap(file);
- document.getElementById("rmtimg").innerHTML="";const pv=prep(img,"show");pv.style.cssText="width:100%;height:auto;border-radius:10px";document.getElementById("rmtimg").appendChild(pv);
- msg.textContent="Reading your screenshot… this can take 10–30 seconds.";prog.hidden=false;prog.value=0;
+let lastScan=0;
+async function readImage(files){
+ files=[...files].filter(f=>f.type.startsWith("image/")).slice(0,3);if(!files.length)return;
+ const msg=document.getElementById("rmtmsg"),prog=document.getElementById("rmtprog"),box=document.getElementById("rmtimg");
+ // a second upload soon after a scan that found fewer than 15 (e.g. the bench) adds to the players already found
+ const keep=squad.length<15&&Date.now()-lastScan<15*60e3?[...squad]:[];
+ box.innerHTML="";const imgs=[];for(const f of files){const img=await createImageBitmap(f);imgs.push(img);const pv=prep(img,"show");pv.style.cssText="width:100%;height:auto;border-radius:10px;margin-bottom:6px";box.appendChild(pv)}
+ msg.textContent=`Reading your screenshot${imgs.length>1?"s":""}… this can take 10–30 seconds.`;prog.hidden=false;prog.value=0;
  try{
   if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
   const worker=await Tesseract.createWorker("eng",1);
-  // 1) find the white name tags under the shirts and read each one on its own
-  const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(img,0,0);
-  const px=cx.getImageData(0,0,c.width,c.height).data,boxes=findLabels(px,c.width,c.height).slice(0,40);
-  await worker.setParameters({tessedit_pageseg_mode:"7"});
-  let strong="";for(let i=0;i<boxes.length;i++){const cb=cropBin(px,c.width,c.height,boxes[i]),k=document.createElement("canvas");k.width=cb.width;k.height=cb.height;k.getContext("2d").putImageData(new ImageData(cb.data,cb.width,cb.height),0,0);
-   const r=await worker.recognize(k);strong+="\n"+r.data.text;prog.value=.5*(i+1)/boxes.length}
-  let text="",got=matchText("",strong);
-  // 2) if the tags didn't give a full squad, also read the whole screenshot
-  if(got.length<15){await worker.setParameters({tessedit_pageseg_mode:"11"});
-   for(const [j,mode] of ["text","inv"].entries()){const r=await worker.recognize(prep(img,mode));text+="\n"+r.data.text;prog.value=.5+.25*(j+1)}
-   got=matchText(text,strong)}
-  window.__rmt.lastText={strong,text,boxes:boxes.length};
-  await worker.terminate();prog.hidden=true;
-  if(!got.length){msg.textContent="Couldn't read any player names. Try a clearer screenshot of the Pick Team or Points page, or add players below.";return}
+  let strong="",text="",nb=0;
+  for(const [n,img] of imgs.entries()){const step=1/imgs.length,base=n*step;
+   // 1) find the white name tags under the shirts and read each one on its own
+   const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(img,0,0);
+   const px=cx.getImageData(0,0,c.width,c.height).data,boxes=[];for(const [lm,sm] of [[212,24],[185,55]])for(const b of findLabels(px,c.width,c.height,lm,sm)){const cx2=b.x+b.w/2,cy2=b.y+b.h/2;if(!boxes.some(o=>cx2>o.x&&cx2<o.x+o.w&&cy2>o.y&&cy2<o.y+o.h))boxes.push(b)}boxes.splice(48);nb+=boxes.length;
+   await worker.setParameters({tessedit_pageseg_mode:"7"});
+   for(let i=0;i<boxes.length;i++){const cb=cropBin(px,c.width,c.height,boxes[i]),k=document.createElement("canvas");k.width=cb.width;k.height=cb.height;k.getContext("2d").putImageData(new ImageData(cb.data,cb.width,cb.height),0,0);
+    const r=await worker.recognize(k);strong+="\n"+r.data.text;prog.value=base+step*.5*(i+1)/boxes.length}
+   // 2) also read the whole screenshot, to catch names that aren't on a white tag
+   if(matchText("",strong,keep).length<15){await worker.setParameters({tessedit_pageseg_mode:"11"});
+    for(const [j,mode] of ["text","inv"].entries()){const r=await worker.recognize(prep(img,mode));text+="\n"+r.data.text;prog.value=base+step*(.5+.25*(j+1))}}}
+  const got=matchText(text,strong,keep);
+  window.__rmt.lastText={strong,text,boxes:nb};
+  await worker.terminate();prog.hidden=true;lastScan=Date.now();
+  const tags=strong.split("\n").map(t=>t.trim()).filter(t=>/[A-Za-zÀ-ž]{3}/.test(t));
+  const seen=tags.length?`<details class="meta"><summary>What the scanner read on the name tags</summary>${tags.map(esc).join(" · ")}</details>`:"";
+  if(!got.length){msg.innerHTML="Couldn't read any player names. Try a clearer screenshot of the Pick Team or Points page, or add players below."+seen;return}
   squad=got;drawSquad();
-  msg.textContent=`Found ${got.length} player${got.length==1?"":"s"}${got.length<15?` of 15. Add the missing ${15-got.length} with the search box`:""}. Check them below and remove any mistakes.`;
+  const miss=POS.filter(p=>got.filter(r=>r.p==p).length<NEED[p]).map(p=>`${NEED[p]-got.filter(r=>r.p==p).length} ${p}`).join(", ");
+  msg.innerHTML=got.length>=15?`Found all 15 players. Check them and remove any mistakes.${seen}`
+   :`Found ${got.length} of 15 (missing ${miss}). If your bench was cut off, upload a second screenshot of it and it will be added to these. Or add the missing players with the search box.${seen}`;
  }catch(e){prog.hidden=true;msg.textContent="Screenshot reading isn't available here. It works on fplpredictor.github.io. You can still add your players with the search box below."}
 }
 const fileIn=document.getElementById("rmtfile"),drop=document.getElementById("rmtdrop");
-fileIn.addEventListener("change",()=>{if(fileIn.files[0])readImage(fileIn.files[0])});
+fileIn.addEventListener("change",()=>{if(fileIn.files.length)readImage(fileIn.files);fileIn.value=""});
 drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
 drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
-drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");const f=e.dataTransfer.files[0];if(f&&f.type.startsWith("image/"))readImage(f)});
+drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");readImage(e.dataTransfer.files)});
 window.__rmt={matchText,rateP,DB,readImage,findLabels,cropBin};
 drawSquad();
 
