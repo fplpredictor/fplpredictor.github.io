@@ -54,6 +54,7 @@ section[hidden]{display:none}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pu);color:#fff}
+.awtabs{margin-bottom:12px;overflow-x:auto;width:fit-content;max-width:100%}.awtabs a{flex:none;display:flex;align-items:center;text-decoration:none;color:var(--ink);font:600 15px Barlow,sans-serif;padding:0 14px;min-height:44px;white-space:nowrap}.awtabs a[aria-current=page]{background:var(--pu);color:#fff}
 :root:not([data-theme=light]) .seg button[aria-pressed=true]{background:light-dark(var(--pu),var(--gr));color:light-dark(#fff,var(--pu))}
 label.chk.mon{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;color:var(--ink);font-weight:600}label.chk.mon input{width:18px;height:18px;accent-color:var(--pu)}
 label.chk{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--mute);min-height:44px}
@@ -207,10 +208,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
   <a href="#fixtures">Fixtures</a>
   <a href="#predicted-lineups">Predicted Lineups</a>
   <a href="#power-ups">Power-ups</a>
-  <a href="#team-of-the-week">Team of the Week</a>
-  <a href="#player-of-the-week">Player of the Week</a>
-  <a href="#manager-of-the-month">Manager of the Month</a>
-  <a href="#player-of-the-month">Player of the Month</a>
+  <a href="#awards">Awards</a>
  </nav>
 </div></header>
 
@@ -301,6 +299,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </section>
 
 <section id="v-team-of-the-week" hidden>
+ <nav class="seg awtabs" aria-label="Awards"><a href="#team-of-the-week">Team of the Week</a><a href="#player-of-the-week">Player of the Week</a><a href="#manager-of-the-month">Manager of the Month</a><a href="#player-of-the-month">Player of the Month</a></nav>
  <div class="hero"><h2>Team of the Week</h2><p>FPL's official Dream Team: the highest-scoring XI of each gameweek.</p></div>
  <div class="gws"><button class="arrow" id="tprev" aria-label="Previous gameweek">‹</button><div class="gwl" id="gwl"></div><button class="arrow" id="tnext" aria-label="Next gameweek">›</button></div>
  <div class="pitch" id="pitch"></div>
@@ -308,16 +307,19 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </section>
 
 <section id="v-player-of-the-week" hidden>
+ <nav class="seg awtabs" aria-label="Awards"><a href="#team-of-the-week">Team of the Week</a><a href="#player-of-the-week">Player of the Week</a><a href="#manager-of-the-month">Manager of the Month</a><a href="#player-of-the-month">Player of the Month</a></nav>
  <div class="hero"><h2>Player of the Week</h2><p>The top FPL scorer in every gameweek of 2026/27.</p></div>
  <div class="grid" id="potw"></div>
 </section>
 
 <section id="v-manager-of-the-month" hidden>
+ <nav class="seg awtabs" aria-label="Awards"><a href="#team-of-the-week">Team of the Week</a><a href="#player-of-the-week">Player of the Week</a><a href="#manager-of-the-month">Manager of the Month</a><a href="#player-of-the-month">Player of the Month</a></nav>
  <div class="hero"><h2>Manager of the Month</h2><p>Barclays Premier League Manager of the Month, 2026/27.</p></div>
  <div class="grid" id="motm"></div>
 </section>
 
 <section id="v-player-of-the-month" hidden>
+ <nav class="seg awtabs" aria-label="Awards"><a href="#team-of-the-week">Team of the Week</a><a href="#player-of-the-week">Player of the Week</a><a href="#manager-of-the-month">Manager of the Month</a><a href="#player-of-the-month">Player of the Month</a></nav>
  <div class="hero"><h2>Player of the Month</h2><p>EA SPORTS Premier League Player of the Month, 2026/27.</p></div>
  <div class="grid" id="potm"></div>
 </section>
@@ -1491,9 +1493,10 @@ function drawLineups(){
 
 // ---- Routing
 const VIEWS=["predictor","best-team","rate-my-team","fixtures","predicted-lineups","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"predictor";
+const AWARDS=["team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
+function route(){const hv=location.hash.slice(1)=="awards"?"team-of-the-week":location.hash.slice(1),v=VIEWS.includes(hv)?hv:"predictor";
  VIEWS.forEach(x=>{document.getElementById("v-"+x).hidden=x!=v});
- document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")=="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.querySelectorAll(".nav a,.awtabs a").forEach(a=>{const h=a.getAttribute("href").slice(1);if(h==v||(h=="awards"&&AWARDS.includes(v)))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v=="team-of-the-week")drawTeam();if(v=="best-team")drawBest();if(v=="fixtures")drawFixtures();if(v=="predicted-lineups")drawLineups();if(v=="power-ups")drawChips();}
 window.addEventListener("hashchange",route);
 setPos(pos);setH(hz);drawTeam();route();
