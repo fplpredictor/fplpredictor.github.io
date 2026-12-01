@@ -1338,17 +1338,20 @@ addIn.addEventListener("change",()=>{const r=DB.find(x=>optLabel(x)==addIn.value
 document.getElementById("rmtsq").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){squad=squad.filter(r=>r.id!=+b.dataset.rm);drawSquad()}});
 document.getElementById("rmtclear").addEventListener("click",()=>{squad=[];drawSquad()});
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)});
-function prep(img,invert){const sc=Math.min(3,Math.max(1,1800/img.width)),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
- const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){let g=.3*a[i]+.59*a[i+1]+.11*a[i+2];if(invert)g=255-g;a[i]=a[i+1]=a[i+2]=g}x.putImageData(d,0,0);return c}
+// mode "text": keep only dark, low-colour text (names on light labels); mode "inv": inverted grey for light text on dark backgrounds
+function prep(img,mode){const sc=Math.min(3,Math.max(1.5,2200/img.width)),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(img,0,0,c.width,c.height);
+ const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2],l=.3*r+.59*g+.11*b,sat=Math.max(r,g,b)-Math.min(r,g,b);const v=mode=="text"?(l<90&&sat<120?0:255):mode=="inv"?255-l:mode=="show"?null:l;if(v===null)break;a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0);return c}
 async function readImage(file){
  const msg=document.getElementById("rmtmsg"),prog=document.getElementById("rmtprog");
  const img=await createImageBitmap(file);
- document.getElementById("rmtimg").innerHTML="";const pv=prep(img,false);pv.style.cssText="width:100%;height:auto;border-radius:10px";document.getElementById("rmtimg").appendChild(pv);
+ document.getElementById("rmtimg").innerHTML="";const pv=prep(img,"show");pv.style.cssText="width:100%;height:auto;border-radius:10px";document.getElementById("rmtimg").appendChild(pv);
  msg.textContent="Reading your screenshot… this can take 10–30 seconds.";prog.hidden=false;prog.value=0;
  try{
   if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
   let pass=0;const worker=await Tesseract.createWorker("eng",1,{logger:m=>{if(m.status=="recognizing text")prog.value=(pass+m.progress)/2}});
-  let text="";for(const inv of [false,true]){const r=await worker.recognize(prep(img,inv));text+="\n"+r.data.text;pass++}
+  await worker.setParameters({tessedit_pageseg_mode:"11"});
+  let text="";for(const mode of ["text","inv"]){const r=await worker.recognize(prep(img,mode));text+="\n"+r.data.text;pass++}
+  window.__rmt.lastText=text;
   await worker.terminate();prog.hidden=true;
   const got=matchText(text);
   if(!got.length){msg.textContent="Couldn't read any player names. Try a clearer screenshot of the Pick Team or Points page, or add players below.";return}
