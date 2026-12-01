@@ -1293,17 +1293,25 @@ function scanText(text,strong){
  const found=new Map(),exactTok=new Set();
  const put=(r,conf)=>{const prev=found.get(r.key);if(!prev||prev.conf<conf||(prev.conf==conf&&r.mn>prev.r.mn))found.set(r.key,{r,conf})};
  for(const r of DB){if(r.key.length<3)continue;
-  for(const k of alt(r.key)){if(all.includes(" "+k+" ")||glued.has(k.replace(/ /g,""))){put(r,3);k.split(" ").forEach(w=>exactTok.add(w));exactTok.add(k.replace(/ /g,""))}
+  for(const k of alt(r.key)){if(all.includes(" "+k+" ")||glued.has(k.replace(/ /g,""))){put(r,!strong&&r.key.length<=4?2.2:3);k.split(" ").forEach(w=>exactTok.add(w));exactTok.add(k.replace(/ /g,""))}
    else if(!k.includes(" ")&&vari.has(k)){put(r,2.5);exactTok.add(k)}}}
  for(const r of DB){if(found.has(r.key)||r.key.length<5||r.key.includes(" "))continue;let conf=0;
   for(const t of toks){if(t.length<4||exactTok.has(t))continue;const d=lev(t,r.key);if(d<=(r.key.length>=8?2:1))conf=Math.max(conf,2-d*.5)}
   if(conf)put(r,conf)}
+ // two-part names read with a typo, e.g. "Van Hecky" or "BFernandez"
+ const gl=[...glued].filter(g=>g.length>=6&&!exactTok.has(g));
+ for(const r of DB){if(found.has(r.key)||!r.key.includes(" "))continue;const k=r.key.replace(/ /g,"");if(k.length<6)continue;let conf=0;
+  for(const g of gl){const d=lev(g,k);if(d<=(k.length>=9?2:1))conf=Math.max(conf,2-d*.5)}if(conf)put(r,conf)}
  // drop a one-word match that is really the surname of a matched two-part name (e.g. "Fernandes" inside "B.Fernandes")
- const multi=[...found.values()].filter(x=>x.r.key.includes(" ")&&x.conf>=3).map(x=>x.r.key.split(" ").pop());
+ const multi=[...found.values()].filter(x=>x.r.key.includes(" ")).map(x=>x.r.key.split(" ").pop());
  for(const [k,x] of found)if(!k.includes(" ")&&multi.includes(k)&&!all.includes(" "+k+" "+k))found.delete(k);
  // a name cut off with "…" on a tag (e.g. "Alexander-Ar…"): the one player whose name starts with it
  if(strong)for(const l of lines){const g=l.replace(/ /g,"");if(g.length<5||[...found.keys()].some(k=>g.includes(k.replace(/ /g,""))))continue;
   const m=DB.filter(r=>r.key.replace(/ /g,"").startsWith(g)).sort((x,y)=>y.mn-x.mn);if(m.length&&(m.length==1||m[0].mn>2*m[1].mn))put(m[0],1.8)}
+ // a name tag that still matched nobody: the closest name overall, if it is close enough
+ if(strong)for(const l of lines){const g=l.replace(/ /g,"");if(g.length<4||[...found.keys()].some(k=>g.includes(k.replace(/ /g,""))))continue;
+  let best=null,bd=9;for(const r of DB)for(const k of alt(r.key.replace(/ /g,""))){const d=lev(g,k);if(d<bd||(d==bd&&best&&r.mn>best.mn)){bd=d;best=r}}
+  if(best&&bd<=Math.max(1,Math.floor(g.length*.3)))put(best,1.6)}
  return found;
 }
 // Read player names out of OCR text and pick a legal squad (max 2 GK, 5 DEF, 5 MID, 3 FWD).
@@ -1358,7 +1366,7 @@ function rateTeam(){
  const bar=(l,v)=>`<span>${l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="num">${v}</span>`;
  const row=(r,role)=>{const R=rateP(r);return `<div class="rp"><span class="tw">${kit(r.t)}<span><span class="nm">${esc(r.n)}${r===cap?' <span class="cv">C</span>':r===vc?' <span class="cv">V</span>':""}</span><br><span class="meta">${r.p} · £${r.pr.toFixed(1)}m · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)} · ${r.tp} pts${role?" · bench":""}</span></span></span><b class="rs ${R.score>=70?"c100":R.score>=50?"c75":R.score>=35?"c50":"c25"}">${R.score}</b></div>`};
  box.innerHTML=`<div class="rmt-top"><div class="dial" style="--v:${total}"><b>${total}</b><small>/ 100</small></div><div><h3>${GRADE(total)}</h3><p>Best line-up: ${form}, captain ${esc(cap.n)}, vice-captain ${esc(vc.n)}. Starters count fully, your captain double and bench players a little.</p></div></div>
- <h4>Captain picks for GW${NG}</h4><div class="caps">${capList.slice(0,4).map((r,i)=>{const g=nxt(r);return `<div class="capc${i<2?" top":""}"><small>${["Captain","Vice-captain","Also consider","Also consider"][i]}</small><span class="tw">${kit(r.t)}<b>${esc(r.n)}</b></span><span class="meta">${r.p} · ${g?`${g.o} (${g.h?"H":"A"})`:"no game"} · form ${r.f.toFixed(1)} · ${xpNext(r).toFixed(1)} exp. pts</span></div>`}).join("")}</div>
+ <h4>Captain picks for GW${NG}</h4><div class="caps">${capList.slice(0,2).map((r,i)=>{const g=nxt(r);return `<div class="capc${i<2?" top":""}"><small>${["Captain","Vice-captain"][i]}</small><span class="tw">${kit(r.t)}<b>${esc(r.n)}</b></span><span class="meta">${r.p} · ${g?`${g.o} (${g.h?"H":"A"})`:"no game"} · form ${r.f.toFixed(1)} · ${xpNext(r).toFixed(1)} exp. pts</span></div>`}).join("")}</div>
  <div class="bars">${Object.keys(STATS).map(k=>bar(STATS[k][0],cat(k))).join("")}</div>
  <ul class="checks">${checks.map(([ok,t])=>`<li class="${ok?"ok":"no"}">${ok?"✓":"!"} ${esc(t)}</li>`).join("")}</ul>
  ${up.length?`<h4>Suggested upgrades (players rated under 65)</h4><div class="ups">${up.map(([a,b])=>b?`<div class="up">${esc(a.n)} <span class="meta">${a.p} · £${a.pr.toFixed(1)}m · rating ${rateP(a).score}</span> → <b>${esc(b.n)}</b> <span class="meta">${b.t} · £${b.pr.toFixed(1)}m (${diff(a,b)}) · rating ${rateP(b).score}</span></div>`:`<div class="up">${esc(a.n)} <span class="meta">(${rateP(a).score})</span>: no better fit option found</div>`).join("")}</div>`:`<h4>Suggested upgrades</h4><p class="meta">Every player is rated 65 or more. No upgrades needed.</p>`}
@@ -1418,7 +1426,7 @@ async function readImage(files){
  files=[...files].filter(f=>f.type.startsWith("image/")).slice(0,3);if(!files.length)return;
  const msg=document.getElementById("rmtmsg"),prog=document.getElementById("rmtprog"),box=document.getElementById("rmtimg");
  // a second upload soon after a scan that found fewer than 15 (e.g. the bench) adds to the players already found
- const keep=squad.length<15&&Date.now()-lastScan<15*60e3?[...squad]:[];
+ const prev=squad.length<15&&Date.now()-lastScan<15*60e3?[...squad]:[];
  box.innerHTML="";const imgs=[];for(const f of files){const img=await createImageBitmap(f);imgs.push(img);const pv=prep(img,"show");pv.style.cssText="width:100%;height:auto;border-radius:10px;margin-bottom:6px";box.appendChild(pv)}
  msg.textContent=`Reading your screenshot${imgs.length>1?"s":""}… this can take 10–30 seconds.`;prog.hidden=false;prog.value=0;
  try{
@@ -1433,9 +1441,12 @@ async function readImage(files){
    for(let i=0;i<boxes.length;i++){const cb=cropBin(px,c.width,c.height,boxes[i]),k=document.createElement("canvas");k.width=cb.width;k.height=cb.height;k.getContext("2d").putImageData(new ImageData(cb.data,cb.width,cb.height),0,0);
     const r=await worker.recognize(k);strong+="\n"+r.data.text;prog.value=base+step*.5*(i+1)/boxes.length}
    // 2) also read the whole screenshot, to catch names that aren't on a white tag
-   if(matchText("",strong,keep).length<15){await worker.setParameters({tessedit_pageseg_mode:"11"});
+   if(matchText("",strong).length<15){await worker.setParameters({tessedit_pageseg_mode:"11"});
     for(const [j,mode] of ["text","inv"].entries()){const r=await worker.recognize(prep(img,mode));text+="\n"+r.data.text;prog.value=base+step*(.5+.25*(j+1))}}}
-  const got=matchText(text,strong,keep);
+  const own=matchText(text,strong);
+  // only treat this as "the rest of the squad" (e.g. a bench screenshot) when it found a handful of players on its own;
+  // a full new screenshot replaces the old squad instead of being mixed with it
+  const got=prev.length&&own.length<=6&&own.length<15-prev.length+3?matchText(text,strong,prev):own;
   window.__rmt.lastText={strong,text,boxes:nb};
   await worker.terminate();prog.hidden=true;lastScan=Date.now();
   const tags=strong.split("\n").map(t=>t.trim()).filter(t=>/[A-Za-zÀ-ž]{3}/.test(t));
