@@ -274,19 +274,27 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </section>
 
 <section id="v-fixtures" hidden>
- <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
+ <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#ticker">Ticker</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
  <div class="hero"><h2>Fixtures</h2><p>All 38 gameweeks of the season, with each side's fixture difficulty.</p></div>
  <div class="ctl">
-  <div class="seg" role="group" aria-label="Fixture view"><button id="fxv1" aria-pressed="true">By gameweek</button><button id="fxv2" aria-pressed="false">Ticker</button></div>
-  <div class="seg" role="group" aria-label="Difficulty for" id="fxmode"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
  </div>
  <div id="fxgw"></div>
- <div class="list" id="fxtick" hidden></div>
- <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance. The ticker covers all 38 gameweeks and is sorted easiest first over the next five.</div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance.</div>
+</section>
+
+<section id="v-ticker" hidden>
+ <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#ticker">Ticker</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
+ <div class="hero"><h2>Ticker</h2><p>Every team's fixtures for all 38 gameweeks in one row, easiest run over the next five first.</p></div>
+ <div class="ctl">
+  <div class="seg fxmode" role="group" aria-label="Difficulty for"><button data-m="FDR" aria-pressed="true">Official FPL</button><button data-m="FWD" aria-pressed="false">Forwards</button><button data-m="MID" aria-pressed="false">Midfielders</button><button data-m="DEF" aria-pressed="false">Defenders &amp; GKs</button></div>
+ </div>
+ <div class="list" id="fxtick"></div>
+ <div class="legend">Difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · "Official FPL" shows the fixture difficulty ratings from the Premier League app. The position buttons adjust those ratings for that position, using this season's home and away goals: "Forwards" looks at how many goals a team should score; "Midfielders" mixes goals (85%) with the clean-sheet chance (15%); "Defenders &amp; GKs" mostly looks at the clean-sheet chance. The ticker opens at the next gameweek; scroll left for played ones (faded). It is sorted easiest first over the next five gameweeks.</div>
 </section>
 
 <section id="v-predicted-lineups" hidden>
- <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
+ <nav class="seg awtabs" aria-label="Matches"><a href="#fixtures">Fixtures</a><a href="#ticker">Ticker</a><a href="#predicted-lineups">Predicted Lineups</a></nav>
  <div class="hero"><h2>Predicted lineups</h2><p id="luhead">Expected starting XIs for every match in the next gameweek, with each player's chance of starting.</p></div>
  <div class="ctl"><select id="luclub" aria-label="Show club"><option value="">All matches</option></select></div>
  <div class="lu-grid" id="lugrid"></div>
@@ -601,7 +609,7 @@ function drawChips(){
 }
 
 // ---- Fixtures
-let fxView=1,fxMode="FDR";const DW=["","Very easy","Easy","Medium","Hard","Very hard"];
+let fxMode="FDR";const DW=["","Very easy","Easy","Medium","Hard","Very hard"];
 function drawFixtures(){
  // "Official FPL" = the Premier League app's rating; a position button blends that rating 50/50 with how hard the
  // fixture is for that position (goals expected for attackers, clean-sheet chance for defenders)
@@ -616,13 +624,10 @@ function drawFixtures(){
  const rows=Object.keys(T).map(t=>{const all=GWS.map(g=>at(t,g)),nx=all.filter(x=>x&&ALLG.includes(x.g));return{t,all,avg:nx.reduce((s,x)=>s+x.d*WT[x.g],0)/nx.reduce((s,x)=>s+WT[x.g],0)}}).sort((a,b)=>a.avg-b.avg);
  document.getElementById("fxtick").innerHTML=`<div class="tickw"><div class="tick th"><span>Team</span>${GWS.map(g=>`<span style="text-align:center">GW${g}</span>`).join("")}</div>`+
   rows.map(r=>`<div class="tick"><span class="tw">${kit(r.t)}<span class="tnm nm">${esc(T[r.t][0])}</span></span>${r.all.map(x=>x?`<span class="${x.g<NG?"pastc":""}" style="display:flex">${chip({gw:x.g,o:x.o,h:x.h,d:x.d})}</span>`:"<span></span>").join("")}</div>`).join("")+`</div>`;
- document.getElementById("fxgw").hidden=fxView!=1;document.getElementById("fxtick").hidden=fxView!=2;
  // open the ticker at the next gameweek; earlier ones are a scroll to the left
- if(fxView==2)requestAnimationFrame(()=>{const el=document.getElementById("fxtick");el.scrollLeft=(NG-1)*50});
+ if(!document.getElementById("v-ticker").hidden)requestAnimationFrame(()=>{const el=document.getElementById("fxtick");el.scrollLeft=(NG-1)*50});
 }
-const setFxV=v=>{fxView=v;document.getElementById("fxv1").setAttribute("aria-pressed",v==1);document.getElementById("fxv2").setAttribute("aria-pressed",v==2);drawFixtures()};
-document.getElementById("fxv1").addEventListener("click",()=>setFxV(1));document.getElementById("fxv2").addEventListener("click",()=>setFxV(2));
-document.querySelectorAll("#fxmode button").forEach(b=>b.addEventListener("click",()=>{fxMode=b.dataset.m;document.querySelectorAll("#fxmode button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawFixtures()}));
+document.querySelectorAll(".fxmode button").forEach(b=>b.addEventListener("click",()=>{fxMode=b.dataset.m;document.querySelectorAll(".fxmode button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==fxMode));drawFixtures()}));
 
 // ---- Rate my team
 // Every FPL player: id,web_name,team(1-20),type(1 GK,2 DEF,3 MID,4 FWD),price,form,pts per match,total pts,status,minutes
@@ -1505,12 +1510,12 @@ function drawLineups(){
 }
 
 // ---- Routing
-const VIEWS=["predictor","best-team","rate-my-team","fixtures","predicted-lineups","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
-const AWARDS=["team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"],MATCHES=["fixtures","predicted-lineups"];
+const VIEWS=["predictor","best-team","rate-my-team","fixtures","ticker","predicted-lineups","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
+const AWARDS=["team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"],MATCHES=["fixtures","ticker","predicted-lineups"];
 function route(){const hv=({awards:"team-of-the-week",matches:"fixtures"})[location.hash.slice(1)]||location.hash.slice(1),v=VIEWS.includes(hv)?hv:"predictor";
  VIEWS.forEach(x=>{document.getElementById("v-"+x).hidden=x!=v});
  document.querySelectorAll(".nav a,.awtabs a").forEach(a=>{const h=a.getAttribute("href").slice(1);if(h==v||(h=="awards"&&AWARDS.includes(v))||(h=="matches"&&MATCHES.includes(v)))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v=="team-of-the-week")drawTeam();if(v=="best-team")drawBest();if(v=="fixtures")drawFixtures();if(v=="predicted-lineups")drawLineups();if(v=="power-ups")drawChips();}
+ if(v=="team-of-the-week")drawTeam();if(v=="best-team")drawBest();if(v=="fixtures"||v=="ticker")drawFixtures();if(v=="predicted-lineups")drawLineups();if(v=="power-ups")drawChips();}
 window.addEventListener("hashchange",route);
 setPos(pos);setH(hz);drawTeam();route();
 }
