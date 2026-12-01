@@ -201,7 +201,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brand"><h1>FPL Predictor</h1><span class="dl">GW13 deadline · Tue 1 Dec, 18:30 GMT (12:00 am IST)</span><a class="app" href="https://www.premierleague.com/en/pl-app" target="_blank" rel="noopener">PL App ↗</a></div>
+ <div class="brand"><h1>FPL Predictor</h1><span class="dl">GW13 deadline · Tue 1 Dec, 18:30 GMT (12:00 am IST)</span><a class="app" id="plapp" href="https://www.premierleague.com/en/pl-app" target="_blank" rel="noopener">PL App ↗</a></div>
  <nav class="nav" aria-label="Sections">
   <a href="#predictor">Predictor</a>
   <a href="#best-team">Best Team</a>
@@ -1508,6 +1508,15 @@ function drawLineups(){
   return `<div class="lu-t"><h5>${kit(t)}${esc(T[t][0])}</h5>${POS.map(p=>{const pl=d.x.filter(x=>x[0]==p);return pl.length?`<div class="lu-pos">${p}</div>${pl.map(x=>`<div class="lu-p"><span>${esc(x[1])}</span>${lp(x[2])}</div>`).join("")}`:""}).join("")}${d.o.length?`<div class="lu-out"><b>Out:</b> ${d.o.map(esc).join("; ")}</div>`:""}</div>`};
  document.getElementById("lugrid").innerHTML=(FX[LUGW]||[]).filter(([h,a])=>!club||h==club||a==club).map(([h,a])=>`<div class="card"><div class="lu-h"><span>${esc(T[h][0])} v ${esc(T[a][0])}</span><small>GW${LUGW}</small></div><div class="lu-b">${side(h)}${side(a)}</div></div>`).join("")||`<div class="empty">No GW${LUGW} match for this club.</div>`;
 }
+
+// ---- PL App button: open the installed Premier League app on phones, the website elsewhere
+{const el=document.getElementById("plapp"),ua=navigator.userAgent,web="https://www.premierleague.com/en/pl-app";
+ if(/Android/i.test(ua)){el.removeAttribute("target");
+  // launches the app (package com.pl.premierleague) if installed, otherwise Chrome falls back to the website
+  el.href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.pl.premierleague;S.browser_fallback_url="+encodeURIComponent(web)+";end"}
+ else if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1)){el.removeAttribute("target");
+  // a plain tap on a premierleague.com link opens the app when it's installed (iOS universal link), otherwise the website
+  el.href="https://www.premierleague.com/"}}
 
 // ---- Routing
 const VIEWS=["predictor","best-team","rate-my-team","fixtures","ticker","predicted-lineups","power-ups","team-of-the-week","player-of-the-week","manager-of-the-month","player-of-the-month"];
