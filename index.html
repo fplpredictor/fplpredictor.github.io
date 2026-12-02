@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -201,7 +202,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brand"><h1>FPL Predictor</h1><span class="dl">GW13 deadline · Tue 1 Dec, 18:30 GMT (12:00 am IST)</span><a class="app" id="plapp" href="https://www.premierleague.com/" target="_blank" rel="noopener">PL Website ↗</a></div>
+ <div class="brand"><h1>FPL Predictor</h1><span class="dl">GW14 deadline · Sat 5 Dec, 11:00 GMT (4:30 pm IST)</span><a class="app" id="plapp" href="https://www.premierleague.com/" target="_blank" rel="noopener">PL Website ↗</a></div>
  <nav class="nav" aria-label="Sections">
   <a href="#predictor">Predictor</a>
   <a href="#best-team">Best Team</a>
@@ -215,7 +216,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
 <main><div class="wrap">
 
 <section id="v-predictor">
- <div class="hero"><h2>GW13 predictions</h2><p>Ranked on form, season average, home and away fixture difficulty, and what top FPL managers are backing.</p></div>
+ <div class="hero"><h2>GW14 predictions</h2><p>Ranked on form, season average, home and away fixture difficulty, and what top FPL managers are backing.</p></div>
  <div class="ptabs" role="tablist" id="ptabs">
   <button role="tab" data-p="ALL" aria-selected="true">All</button>
   <button role="tab" data-p="GK" aria-selected="false">Goalkeepers</button>
@@ -240,7 +241,7 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
   <div id="rows"></div>
  </div>
  <div class="legend">Fixture difficulty: <span class="chip d1">Very easy</span><span class="chip d2">Easy</span><span class="chip d3">Medium</span><span class="chip d4">Hard</span><span class="chip d5">Very hard</span> · Colours are the official FPL fixture difficulty ratings, as in the Premier League app. H = home, A = away.</div>
- <p class="note"><b>Form</b> is FPL's official form: average points per match over the last 30 days, which right now covers about the last three gameweeks (GW10–12). <b>Avg pts</b> is FPL points per match across every gameweek played this season. <b>Start %</b> is the predicted chance of the player <i>starting</i> GW13, from <a href="https://thefantasytool.com/predicted-lineups-fpl">The Fantasy Tool's</a> club-by-club predicted line-ups; 0% means injured or suspended. It feeds the prediction for GW13. The list is ordered by prediction: form 35%, fixtures 30%, expert backing 20% and season average 15%, with cuts for doubtful (−30%), rotation (−15%) and injured or suspended players. Expert backing counts the sources that rate a player: "The Great and the Good" group (FPL Harry, Mark Sutherns, FPL General, Ben Crellin and others), Fantasy Football Scout, Statz and the week's top transfers. Data taken 1 Dec 2026 (3:45 am IST), with GW12 still being completed.</p>
+ <p class="note"><b>Form</b> is FPL's official form: average points per match over the last 30 days, which right now covers about the last three gameweeks (GW11–13, with GW13 still being played). <b>Avg pts</b> is FPL points per match across every gameweek played this season. <b>Start %</b> is the predicted chance of the player <i>starting</i> GW14, from <a href="https://thefantasytool.com/predicted-lineups-fpl">The Fantasy Tool's</a> club-by-club predicted line-ups; 0% means injured or suspended. It feeds the prediction for GW14. Until The Fantasy Tool posts its GW14 line-ups (after the midweek GW13 games), 19 clubs still show their GW13 predictions; only Ipswich's are for GW14. The list is ordered by prediction: form 35%, fixtures 30%, expert backing 20% and season average 15%, with cuts for doubtful (−30%), rotation (−15%) and injured or suspended players. Expert backing counts the sources that rate a player: "The Great and the Good" group (FPL Harry, Mark Sutherns, FPL General, Ben Crellin and others), Fantasy Football Scout, Statz and the week's top transfers. Data taken 2 Dec 2026 (5:45 pm IST), with GW13 in progress.</p>
 </section>
 
 <section id="v-best-team" hidden>
@@ -298,14 +299,14 @@ details.tune summary{cursor:pointer;font-weight:700;min-height:28px}
  <div class="hero"><h2>Predicted lineups</h2><p id="luhead">Expected starting XIs for every match in the next gameweek, with each player's chance of starting.</p></div>
  <div class="ctl"><select id="luclub" aria-label="Show club"><option value="">All matches</option></select></div>
  <div class="lu-grid" id="lugrid"></div>
- <div class="legend">Chance of starting: <span class="lp hi">90%+</span><span class="lp md">60–89%</span><span class="lp lo">under 60%</span> · Players are grouped by their FPL position. Predicted lineups from <a href="https://thefantasytool.com/predicted-lineups-fpl" target="_blank" rel="noopener">The Fantasy Tool</a> club pages; <span id="ludate">data taken 1 Dec 2026 (11:25 am IST)</span>.</div>
+ <div class="legend">Chance of starting: <span class="lp hi">90%+</span><span class="lp md">60–89%</span><span class="lp lo">under 60%</span> · Players are grouped by their FPL position. Predicted lineups from <a href="https://thefantasytool.com/predicted-lineups-fpl" target="_blank" rel="noopener">The Fantasy Tool</a> club pages; <span id="ludate">data taken 2 Dec 2026 (5:45 pm IST); most clubs still show GW13 line-ups</span>.</div>
 </section>
 
 <section id="v-power-ups" hidden>
- <div class="hero"><h2>Power-ups: when to play your chips</h2><p>Best gameweeks for Triple Captain, Bench Boost, Free Hit and Wildcard, GW13–17.</p></div>
- <div class="alert">Your first set of chips must be used <b>before the GW19 deadline (Sat 2 Jan, 13:30 GMT)</b> or they're lost, and only one chip can be played per gameweek. No double or blank gameweeks are confirmed before then, so the best weeks below come from fixtures and form.</div>
+ <div class="hero"><h2>Power-ups: when to play your chips</h2><p>Best gameweeks for Triple Captain, Bench Boost, Free Hit and Wildcard, GW14–18.</p></div>
+ <div class="alert">Your first set of chips must be used <b>before the GW19 deadline (Fri 1 Jan, 18:30 GMT; midnight IST)</b> or they're lost, and only one chip can be played per gameweek. No double or blank gameweeks are confirmed before then, so the best weeks below come from fixtures and form.</div>
  <div class="grid chips" id="chips"></div>
- <p class="note">How each week is chosen: <b>Triple Captain</b> goes to the week with the strongest captain prediction. <b>Bench Boost</b> goes to the week when the best predicted squad, all 15 players, has the highest predicted total. <b>Free Hit</b> goes to the week when the most-backed players have their worst fixtures compared with what's available. <b>Wildcard</b> goes in the week before the Bench Boost, so you can build the bench for it. Each chip gets its own week, picked in that order. GW18 fixtures aren't in the model yet.</p>
+ <p class="note">How each week is chosen: <b>Triple Captain</b> goes to the week with the strongest captain prediction. <b>Bench Boost</b> goes to the week when the best predicted squad, all 15 players, has the highest predicted total. <b>Free Hit</b> goes to the week when the most-backed players have their worst fixtures compared with what's available. <b>Wildcard</b> goes in the week before the Bench Boost, so you can build the bench for it. Each chip gets its own week, picked in that order. GW19 fixtures aren't in the model yet.</p>
 </section>
 
 <section id="v-team-of-the-week" hidden>
@@ -347,81 +348,78 @@ EVE:["Everton","#003399","#fff",9,6,4,9],CHE:["Chelsea","#034694","#fff",14,12,8
 AVL:["Aston Villa","#670e36","#95bfe5",6,7,10,12],NFO:["Nott'm Forest","#dd0000","#fff",6,6,6,11],IPS:["Ipswich","#0044a9","#fff",8,9,9,15],
 COV:["Coventry","#6cc5f1","#0b2340",10,11,3,13],FUL:["Fulham","#ffffff","#111",8,10,4,5],SUN:["Sunderland","#eb172b","#fff",2,6,6,13],
 MUN:["Man Utd","#da291c","#fbe122",10,15,4,12],CRY:["Crystal Palace","#1b458f","#c4122e",9,16,5,14]};
-const FX={13:[["COV","IPS"],["CHE","CRY"],["HUL","NFO"],["LIV","SUN"],["MCI","LEE"],["BOU","BHA"],["AVL","EVE"],["BRE","ARS"],["NEW","MUN"],["TOT","FUL"]],
-14:[["CHE","LIV"],["BOU","HUL"],["AVL","CRY"],["LEE","IPS"],["MUN","COV"],["NFO","BHA"],["BRE","MCI"],["EVE","FUL"],["NEW","SUN"],["TOT","ARS"]],
+const FX={14:[["CHE","LIV"],["AVL","CRY"],["BOU","HUL"],["LEE","IPS"],["MUN","COV"],["NFO","BHA"],["BRE","MCI"],["EVE","FUL"],["NEW","SUN"],["TOT","ARS"]],
 15:[["FUL","BRE"],["IPS","NEW"],["LIV","LEE"],["MCI","CHE"],["ARS","BOU"],["BHA","EVE"],["SUN","NFO"],["COV","AVL"],["CRY","MUN"],["HUL","TOT"]],
 16:[["BRE","NEW"],["BOU","COV"],["LEE","FUL"],["MCI","HUL"],["NFO","EVE"],["LIV","TOT"],["BHA","IPS"],["SUN","CRY"],["ARS","MUN"],["CHE","AVL"]],
-17:[["AVL","LEE"],["EVE","SUN"],["FUL","BHA"],["IPS","BRE"],["TOT","BOU"],["HUL","LIV"],["NEW","MCI"],["COV","CHE"],["MUN","NFO"],["CRY","ARS"]]};
-const ALLG=[13,14,15,16,17],WT={13:1,14:.8,15:.65,16:.5,17:.4};
+17:[["AVL","LEE"],["EVE","SUN"],["FUL","BHA"],["IPS","BRE"],["TOT","BOU"],["HUL","LIV"],["NEW","MCI"],["COV","CHE"],["MUN","NFO"],["CRY","ARS"]],
+18:[["HUL","LEE"],["TOT","BHA"],["EVE","MCI"],["COV","BRE"],["CRY","BOU"],["FUL","ARS"],["MUN","SUN"],["NEW","NFO"],["AVL","LIV"],["IPS","CHE"]]};
+const ALLG=[14,15,16,17,18],WT={14:1,15:.8,16:.65,17:.5,18:.4};
 // [name, team, pos, price, FPL form, FPL pts/match, expert backing 0-5, status, note, backers]
-// status: ok | rot | sus (one booking from ban) | doubt | out | ban (suspended)
+// status: ok | rot | doubt | out | ban (suspended)
 const P=[
-["Raya","ARS","GK",6.2,3.5,5.2,4,"ok","Fitness concern last week but FPL now lists him available. Owned by 12 of 18 Great & Good managers.","GSZ"],
-["Alisson","LIV","GK",5.5,4.0,4.3,2,"ok","Statz's #2 keeper over five GWs; three Liverpool home games in four.","SZ"],
-["Verbruggen","BHA","GK",4.8,5.2,5.1,3,"ok","Brighton have conceded only 2 at home all season.","SZ"],
-["Trafford","LEE","GK",5.1,5.2,5.2,3,"ok","Behind a Leeds defence that has conceded 9 in 12.","GSZ"],
-["Kinsky","TOT","GK",4.5,5.2,4.4,2,"ok","Cheapest keeper in Statz's top five.","SZ"],
-["Tzolakis","HUL","GK",4.7,4.5,5.0,0,"ok","Hull's keeper has the third-best average of any goalkeeper.",""],
-["Roefs","SUN","GK",4.8,5.5,3.8,0,"ok","Good recent form, but Sunderland concede plenty away.",""],
-["Petrović","BOU","GK",4.5,4.0,3.2,1,"ok","Four clean sheets in five GWs before GW12.","P"],
-["Kelleher","BRE","GK",5.0,5.5,4.0,0,"ok","Brentford have conceded just 3 at home.",""],
-["Pickford","EVE","GK",5.5,3.2,3.5,1,"ok","Everton's run is one of the kinder ones to GW16.","S"],
-["Gabriel","ARS","DEF",8.1,4.0,5.7,5,"ok","Has played every league minute. Statz's top-rated defender.","GSZ"],
-["Van Hecke","TOT","DEF",5.3,8.0,5.8,5,"ok","Most-bought defender for GW13 (132k+). Ever-present with set-piece threat.","GSTP"],
-["Muharemović","LEE","DEF",5.2,5.8,5.5,4,"ok","90 minutes every game and no European fixtures.","GSZ"],
-["De Cuyper","BHA","DEF",5.6,4.5,6.5,4,"ok","Best average of any defender. Plays further forward than a normal full-back.","GSP"],
-["Konsa","ARS","DEF",4.9,5.0,5.4,2,"rot","Cheap route into Arsenal's defence, but rotation risk.","SZ"],
-["Hill","BOU","DEF",5.7,7.0,5.0,2,"ok","Statz top-two defender over the next five GWs.","SZ"],
-["Ajer","BRE","DEF",4.5,7.5,5.2,0,"ok","In the GW12 Dream Team; strong recent form at £4.5m.",""],
-["A. Silva","BOU","DEF",5.1,5.8,4.3,3,"sus","In good form for Bournemouth.","GS"],
-["Justin","LEE","DEF",4.6,5.2,5.1,1,"ok","Cheap Leeds defender with a strong average.","S"],
-["Robertson","TOT","DEF",4.3,5.5,4.5,0,"ok","Cheapest route into Spurs' defence.",""],
-["Van Dijk","LIV","DEF",6.4,3.8,4.4,3,"ok","Rated a worthwhile premium by the PL Scout.","SZP"],
-["Jacquet","LIV","DEF",5.1,4.0,4.5,1,"ok","In Statz's best Free Hit XI.","Z"],
-["Calafiori","ARS","DEF",5.9,3.2,4.8,2,"rot","Minutes less secure than Gabriel's.","G"],
-["Hall","NEW","DEF",5.1,4.2,4.8,1,"ok","Newcastle's best defensive option.","S"],
-["Mykolenko","EVE","DEF",4.6,4.5,4.2,1,"ok","Budget pick on Everton's run.","S"],
-["Bogle","LEE","DEF",4.9,4.2,5.6,0,"ban","Suspended for GW13 (Man City away).",""],
-["Wirtz","LIV","MID",7.6,9.0,5.6,5,"ok","Best form of any midfielder and the most-bought player this week.","GSZT"],
-["B. Fernandes","MUN","MID",11.6,4.5,4.6,4,"ok","Second-most captained by the experts. Recovering from a virus.","GSZ"],
-["Groß","BHA","MID",6.4,4.5,6.3,5,"sus","Joint-best midfield average.","GSZ"],
-["Tavernier","BOU","MID",6.8,6.0,6.3,4,"sus","In the Great & Good template.","GSZ"],
-["Szoboszlai","LIV","MID",6.8,6.8,4.8,2,"ok","Cheaper way into Liverpool's attack, in good form.","ST"],
-["Gibbs-White","NFO","MID",7.8,5.5,4.9,4,"ok","Delivered vs Chelsea in GW12; second-most bought.","SZT"],
-["Rogers","CHE","MID",8.3,4.5,4.9,3,"ok","Reached the 81st minute in every appearance.","GSZ"],
-["Palmer","CHE","MID",9.7,3.5,4.2,3,"ok","Statz's top captain for GW13, but in a form dip and the most sold.","GSZ"],
-["Manzambi","AVL","MID",6.2,4.8,5.6,3,"rot","Strong average but flagged as a rotation risk.","GSZ"],
-["Lewis-Potter","BRE","MID",5.5,5.8,4.8,1,"ok","Player of the Week in GW11 (16 pts).","G"],
-["Rudoni","COV","MID",5.0,5.8,4.2,3,"ok","Budget pick; Ipswich have no clean sheet yet.","GS"],
+["Raya","ARS","GK",6.2,2.2,5.2,4,"ok","Fitness concern last week but FPL now lists him available. Owned by 12 of 18 Great & Good managers.","GSZ"],
+["Alisson","LIV","GK",5.5,3.5,4.3,2,"ok","Statz's #2 keeper over five GWs; three Liverpool home games in four.","SZ"],
+["Verbruggen","BHA","GK",4.8,2.5,5.1,3,"ok","Brighton have conceded only 2 at home all season.","SZ"],
+["Trafford","LEE","GK",5.1,4.8,5.2,3,"ok","Behind a Leeds defence that has conceded 9 in 12.","GSZ"],
+["Kinsky","TOT","GK",4.5,3.8,4.4,2,"ok","Cheapest keeper in Statz's top five.","SZ"],
+["Tzolakis","HUL","GK",4.7,4.2,5.0,0,"ok","Hull's keeper has the third-best average of any goalkeeper.",""],
+["Roefs","SUN","GK",4.8,5.2,3.8,0,"ok","Good recent form, but Sunderland concede plenty away.",""],
+["Petrović","BOU","GK",4.5,2.5,3.2,1,"ok","Four clean sheets in five GWs before GW12.","P"],
+["Kelleher","BRE","GK",5.0,3.8,4.0,0,"ok","Brentford have conceded just 3 at home.",""],
+["Pickford","EVE","GK",5.5,2.6,3.5,1,"ok","Everton's run is one of the kinder ones to GW16.","S"],
+["Gabriel","ARS","DEF",8.1,2.5,5.7,5,"ok","Has played every league minute. Statz's top-rated defender.","GSZ"],
+["Van Hecke","TOT","DEF",5.3,4.2,5.8,5,"ok","Was the most-bought defender for GW13 (132k+). Ever-present with set-piece threat.","GSTP"],
+["Muharemović","LEE","DEF",5.2,5.0,5.5,4,"ok","90 minutes every game and no European fixtures.","GSZ"],
+["De Cuyper","BHA","DEF",5.6,2.2,6.5,4,"ok","Best average of any defender. Plays further forward than a normal full-back.","GSP"],
+["Konsa","ARS","DEF",4.9,2.5,5.4,2,"rot","Cheap route into Arsenal's defence, but rotation risk.","SZ"],
+["Hill","BOU","DEF",5.7,5.5,5.0,2,"ok","Statz top-two defender over the next five GWs.","SZ"],
+["Ajer","BRE","DEF",4.5,5.5,5.2,0,"ok","In the GW12 Dream Team; strong recent form at £4.5m.",""],
+["A. Silva","BOU","DEF",5.1,3.8,4.3,3,"ok","In good form for Bournemouth.","GS"],
+["Justin","LEE","DEF",4.6,4.8,5.1,1,"ok","Cheap Leeds defender with a strong average.","S"],
+["Robertson","TOT","DEF",4.3,3.5,4.5,0,"ok","Cheapest route into Spurs' defence.",""],
+["Van Dijk","LIV","DEF",6.4,3.5,4.4,3,"ok","Rated a worthwhile premium by the PL Scout.","SZP"],
+["Jacquet","LIV","DEF",5.2,3.5,4.5,1,"ok","In Statz's best Free Hit XI.","Z"],
+["Calafiori","ARS","DEF",5.8,1.8,4.8,2,"rot","Minutes less secure than Gabriel's.","G"],
+["Hall","NEW","DEF",5.1,3.4,4.8,1,"ok","Newcastle's best defensive option.","S"],
+["Mykolenko","EVE","DEF",4.6,3.6,4.2,1,"ok","Budget pick on Everton's run.","S"],
+["Wirtz","LIV","MID",7.7,8.5,5.6,5,"ok","Best form of any midfielder and the most-bought player this week.","GSZT"],
+["B. Fernandes","MUN","MID",11.6,4.0,4.6,4,"ok","Second-most captained by the experts. Recovering from a virus.","GSZ"],
+["Groß","BHA","MID",6.4,4.0,6.3,5,"ok","Joint-best midfield average.","GSZ"],
+["Tavernier","BOU","MID",6.9,5.2,6.3,4,"ok","In the Great & Good template.","GSZ"],
+["Szoboszlai","LIV","MID",6.8,6.5,4.8,2,"ok","Cheaper way into Liverpool's attack, in good form.","ST"],
+["Gibbs-White","NFO","MID",7.9,5.0,4.9,4,"ok","Delivered vs Chelsea in GW12; second-most bought.","SZT"],
+["Rogers","CHE","MID",8.2,2.2,4.9,3,"ok","Reached the 81st minute in every appearance.","GSZ"],
+["Palmer","CHE","MID",9.7,1.5,4.2,3,"ok","Was Statz's top captain pick for GW13, but in a form dip and the most sold.","GSZ"],
+["Manzambi","AVL","MID",6.2,3.0,5.6,3,"rot","Strong average but flagged as a rotation risk.","GSZ"],
+["Lewis-Potter","BRE","MID",5.5,5.0,4.8,1,"ok","Player of the Week in GW11 (16 pts).","G"],
+["Rudoni","COV","MID",5.0,6.0,4.7,3,"ok","10 points against Ipswich in GW13 (provisional); £5.0m.","GS"],
 ["Okafor","LEE","MID",5.8,5.8,4.2,1,"ok","Popular GW12 buy; in the GW11 Dream Team.","T"],
-["Dewsbury-Hall","EVE","MID",6.7,5.2,4.8,3,"ok","Has played all but five league minutes.","S"],
-["Ødegaard","ARS","MID",6.7,5.0,4.7,2,"ok","Statz top-five midfielder over five GWs.","SZ"],
-["Barnes","NEW","MID",6.0,5.0,5.0,2,"ok","Now on penalties for Newcastle.","S"],
-["Gómez","BHA","MID",5.1,4.2,4.7,1,"ok","Budget Brighton option.","S"],
-["Belloumi","HUL","MID",5.2,3.8,5.3,1,"ok","Strong average for a £5.2m midfielder.","G"],
-["Mbeumo","MUN","MID",7.7,1.2,4.0,2,"rot","Benched against Brentford; price falling.","GS"],
-["Schade","BRE","MID",6.0,2.8,4.4,2,"ok","Transfer target, but form has cooled.","ST"],
-["Maddison","TOT","MID",6.2,4.5,4.0,0,"ok","16 points in GW12.",""],
+["Dewsbury-Hall","EVE","MID",6.7,4.2,4.8,3,"ok","Has played all but five league minutes.","S"],
+["Ødegaard","ARS","MID",6.7,4.2,4.7,2,"ok","Statz top-five midfielder over five GWs.","SZ"],
+["Barnes","NEW","MID",6.1,4.0,5.0,2,"ok","Now on penalties for Newcastle.","S"],
+["Gómez","BHA","MID",5.1,3.5,4.7,1,"ok","Budget Brighton option.","S"],
+["Belloumi","HUL","MID",5.2,2.5,5.3,1,"ok","Strong average for a £5.2m midfielder.","G"],
+["Mbeumo","MUN","MID",7.7,1.0,4.0,2,"rot","Benched against Brentford; price falling.","GS"],
+["Schade","BRE","MID",6.0,2.0,4.4,2,"ok","Transfer target, but form has cooled.","ST"],
 ["McGinn","AVL","MID",5.5,3.0,3.8,1,"ok","In Joe Lepper's GW11 Wildcard.","G"],
-["Wharton","CRY","MID",5.3,4.2,3.3,1,"ok","Nailed for minutes, but Palace are bottom.","S"],
-["Haaland","MCI","FWD",15.7,3.8,6.8,5,"ok","Highest season average in the game. Captained by 64% of the expert group.","GSZ"],
-["Isak","LIV","FWD",9.4,4.2,6.2,5,"ok","7 goals; 30 shots in the box, 10+ more than any team-mate.","GSZT"],
-["Evanilson","BOU","FWD",6.7,7.8,6.2,4,"ok","Same average as Isak for £2.7m less; price rising.","GSZT"],
-["Jackson","AVL","FWD",7.3,6.0,5.3,5,"ok","October Player of the Month. Most-bought by the experts in GW9.","GSZ"],
-["McBurnie","HUL","FWD",5.5,9.8,5.2,2,"sus","Best form of any player.","S"],
-["Barry","EVE","FWD",5.7,7.2,4.9,3,"ok","6 league goals at £5.7m.","GSZ"],
-["Calvert-Lewin","LEE","FWD",6.1,5.0,4.6,4,"ok","Penalty taker; Leeds aren't in Europe.","GS"],
-["Delap","NFO","FWD",5.3,5.0,3.2,0,"ok","In the GW10 Dream Team.",""],
-["Strand Larsen","CRY","FWD",5.9,4.5,3.9,1,"ok","Picked in bet365's GW12 team.","S"],
+["Wharton","CRY","MID",5.3,3.2,3.3,1,"ok","Nailed for minutes, but Palace are bottom.","S"],
+["Haaland","MCI","FWD",15.7,3.2,6.8,5,"ok","Highest season average in the game. Captained by 64% of the expert group.","GSZ"],
+["Isak","LIV","FWD",9.5,3.8,6.2,5,"ok","7 goals; 30 shots in the box, 10+ more than any team-mate.","GSZT"],
+["Evanilson","BOU","FWD",6.7,5.5,6.2,4,"ok","Same average as Isak for £2.7m less; price rising.","GSZT"],
+["Jackson","AVL","FWD",7.3,3.8,5.3,5,"ok","October Player of the Month. Most-bought by the experts in GW9.","GSZ"],
+["McBurnie","HUL","FWD",5.6,6.8,5.2,2,"ok","Best form of any player.","S"],
+["Barry","EVE","FWD",5.7,5.8,4.9,3,"ok","6 league goals at £5.7m.","GSZ"],
+["Calvert-Lewin","LEE","FWD",6.1,4.5,4.6,4,"ok","Penalty taker; Leeds aren't in Europe.","GS"],
+["Delap","NFO","FWD",5.3,4.5,3.2,0,"ok","In the GW10 Dream Team.",""],
 ["João Pedro","CHE","FWD",7.5,0.0,7.8,1,"out","Injured; Chelsea have lost three of four without him.","S"],
-["Osula","NEW","FWD",5.8,2.8,3.1,0,"ok","Behind Newcastle's midfielders for returns.",""]];
+["Osula","NEW","FWD",5.8,2.2,3.1,0,"ok","Behind Newcastle's midfielders for returns.",""]];
 
 const tot=Object.values(T).reduce((s,t)=>s+t[3]+t[5],0),AVG=tot/240,sh=x=>.5+.5*x;
 const att=(c,h)=>.5*(h?T[c][3]:T[c][5])/6+.5*(T[c][3]+T[c][5])/12, dfn=(c,h)=>.5*(h?T[c][4]:T[c][6])/6+.5*(T[c][4]+T[c][6])/12;
 // predicted lineups for the next gameweek (used by Predicted Lineups and Rate My Team)
-const LU={"ARS":{"x":[["GK","David Raya",99],["DEF","Gabriel",99],["DEF","Ezri Konsa",97],["DEF","Riccardo Calafiori",96],["DEF","Ben White",56],["MID","Martin Ødegaard",99],["MID","Noni Madueke",96],["MID","Myles Lewis-Skelly",57],["MID","Eberechi Eze",57],["MID","Declan Rice",52],["FWD","Viktor Gyökeres",56]],"o":["Declan Rice (back Wed 2 Dec)","Martin Zubimendi (back Sun 13 Dec)","Bukayo Saka (back Sun 20 Dec)"]},"AVL":{"x":[["GK","Zion Suzuki",99],["DEF","Victor Nilsson Lindelöf",96],["DEF","Ian Maatsen",96],["DEF","Matty Cash",55],["DEF","Pau Torres",53],["MID","Boubacar Kamara",98],["MID","John McGinn",96],["MID","Johan Manzambi",95],["MID","Leon Goretzka",53],["MID","Alysson Edward",52],["FWD","Nicolas Jackson",98]],"o":["Matteo Ruggeri","Amadou Onana"]},"BOU":{"x":[["GK","Djordje Petrovic",99],["DEF","James Hill",99],["DEF","Adrien Truffert",99],["DEF","Antonio Silva",98],["DEF","Adam Smith",98],["MID","Rayan",98],["MID","Marcus Tavernier",98],["MID","Tyler Adams",97],["MID","Elie Kroupi",93],["MID","Ryan Christie",72],["FWD","Evanilson",98]],"o":["Ben Doak (injury)","Juanlu Sánchez (injury)","Julian Araujo (injury)","Justin Kluivert (injury)","Alex Toth (injury)"]},"BRE":{"x":[["GK","Caoimhin Kelleher",99],["DEF","Kristoffer Vassbakk Ajer",99],["DEF","Michael Kayode",98],["DEF","Sepp van den Berg",96],["MID","Keane Lewis-Potter",99],["MID","Vitaly Janelt",97],["MID","Dango Ouattara",97],["MID","Jaidon Anthony",94],["MID","Mikkel Damsgaard",93],["MID","Mamadou Sangare",93],["MID","Kevin Schade",72]],"o":["Callum Wilson (back Wed 2 Dec)","Yegor Yarmolyuk (back Wed 2 Dec)","Thiago (back Sat 5 Dec)","Rico Henry (back Sat 12 Dec)","Aaron Hickey (back Sat 19 Dec)","Nathan Collins (back Sat 19 Dec)"]},"BHA":{"x":[["GK","Bart Verbruggen",99],["DEF","Maxim De Cuyper",98],["DEF","Ferdi Kadioglu",95],["DEF","Michael Svoboda",92],["MID","Pascal Gross",99],["MID","Diego Gomez",98],["MID","Yasin Ayari",96],["MID","Chema Andres",76],["MID","Jack Hinshelwood",40],["FWD","Georginio Rutter",57],["FWD","Charalampos Kostoulas",52]],"o":["Lewis Dunk (back Wed 2 Dec)","Olivier Boscagli (back Sat 5 Dec)","Stefanos Tzimas (back Sun 13 Dec)","Kaoru Mitoma (back Sat 26 Dec)","Evan Ferguson (back Sat 16 Jan)","Malick Junior Yalcouyé (back Mon 18 Jan)","Zadok Yohanna (return date unknown)"]},"CHE":{"x":[["GK","Emiliano Martinez",99],["DEF","Pep Chavarria",98],["DEF","Josh Acheampong",86],["DEF","Wesley Fofana",70],["DEF","Levi Colwill",55],["MID","Cole Palmer",99],["MID","Morgan Rogers",99],["MID","Moisés Caicedo",98],["MID","Pedro Neto",93],["MID","Jordan Henderson",86],["MID","Romeo Lavia",82]],"o":["Jamie Gittens (injured)","João Pedro (injured)","Maxence Lacroix (injured)","Jorrel Hato (injured)","Reece James (injured)"]},"COV":{"x":[["GK","Carl Rushworth",99],["DEF","Ethan Pinnock",99],["DEF","Milan van Ewijk",99],["DEF","Bobby Thomas",98],["DEF","Jay Dasilva",82],["MID","Jack Rudoni",99],["MID","Tatsuhiro Sakamoto",98],["MID","Victor Torp",74],["MID","Yann Gboho",74],["MID","Matt Grimes",65],["FWD","Sidiki Cherif",98]],"o":["Caleb Yirenkyi","Haji Wright","Luke Woolfenden","Aurèle Amenda","Josh Eccles","Taiwo Awoniyi"]},"CRY":{"x":[["GK","Dean Henderson",99],["DEF","Chris Richards",99],["DEF","Tyrick Mitchell",99],["DEF","Oscar Mingueza",66],["MID","Adam Wharton",99],["MID","Daichi Kamada",99],["MID","Dwight McNeil",79],["MID","Yéremi Pino",71],["MID","Jefferson Lerma",64],["MID","Quinten Timber",59],["FWD","Jørgen Strand Larsen",69]],"o":["Jean-Philippe Mateta (back Wed 2 Dec)","Yéremi Pino (back Wed 2 Dec)","Axel Disasi (back Sat 5 Dec)","Takehiro Tomiyasu (back Sat 5 Dec)","Ismaila Sarr (back Sun 20 Dec)","Chadi Riad (back Mon 7 Jun)"]},"EVE":{"x":[["GK","Jordan Pickford",99],["DEF","Vitaliy Mykolenko",98],["DEF","Jarrad Branthwaite",96],["DEF","Jake O'Brien",94],["DEF","Michael Keane",92],["MID","Kiernan Dewsbury-Hall",98],["MID","James Garner",98],["MID","Jack Grealish",59],["MID","Hayden Hackney",58],["MID","Tyler Dibling",58],["FWD","Thierno Barry",99]],"o":["James Tarkowski (injury, back Sun 13 Dec)"]},"FUL":{"x":[["GK","Bernd Leno",99],["DEF","Calvin Bassey",99],["DEF","David Affengruber",98],["DEF","Kenny Tete",63],["DEF","Ryan Sessegnon",63],["MID","Alex Iwobi",98],["MID","Joshua King",98],["MID","Sander Berge",97],["MID","Shea Charles",97],["FWD","Gonzalo Garcia",95],["FWD","Rodrigo Muniz",93]],"o":["Emile Smith Rowe (injury)","Joachim Andersen (injury)","Oscar Bobb (injury)","Benjamin Lecomte (injury)"]},"HUL":{"x":[["GK","Konstantinos Tzolakis",99],["DEF","Semi Ajayi",99],["DEF","Nobel Mendy",97],["DEF","John Egan",93],["DEF","Brooke Norton-Cuffy",92],["MID","Regan Slater",98],["MID","Mohamed Belloumi",96],["MID","Lucas Gourna-Douath",93],["MID","Sorba Thomas",93],["MID","Elliot Stroud",75],["FWD","Oliver McBurnie",99]],"o":["Charlie Hughes","Lewie Coyle","Joe Gelhardt","Matt Targett","Hidemasa Morita","Eliot Matazo","Tim Iroegbunam"]},"IPS":{"x":[["GK","Christian Walton",87],["DEF","Dara O'Shea",99],["DEF","Issa Diop",99],["DEF","Leif Davis",99],["DEF","Abdoul Ouattara",98],["MID","Julio Enciso",99],["MID","Sasa Lukic",97],["MID","Exequiel Palacios",80],["MID","Abdul Fatawu",77],["MID","Jaden Philogene-Bidace",70],["FWD","Emersonn",78]],"o":[]},"LEE":{"x":[["GK","James Trafford",99],["DEF","James Justin",99],["DEF","Tarik Muharemovic",98],["DEF","Gabriel Gudmundsson",98],["DEF","Nico Elvedi",96],["MID","Ethan Ampadu",99],["MID","Ao Tanaka",98],["MID","Noah Okafor",68],["MID","Sean Longstaff",61],["MID","Anton Stach",55],["FWD","Dominic Calvert-Lewin",99]],"o":["Jayden Bogle (injury, back Sat 5 Dec)","Mateo Joseph (injury, back Sat 30 Jan)"]},"LIV":{"x":[["GK","Alisson Becker",99],["DEF","Virgil van Dijk",99],["DEF","Jérémy Jacquet",99],["DEF","Ronald Araujo",88],["DEF","Konstantinos Tsimikas",75],["MID","Florian Wirtz",99],["MID","Dominik Szoboszlai",98],["MID","Bradley Barcola",88],["MID","Alexis Mac Allister",86],["MID","Rio Ngumoha",71],["FWD","Alexander Isak",99]],"o":["Cody Gakpo (injury)","Conor Bradley (injury)","Giovanni Leoni (injury)","Hugo Ekitike (injury)","Vitezslav Jaros (injury)"]},"MCI":{"x":[["GK","Gianluigi Donnarumma",99],["DEF","Marc Guehi",94],["DEF","Abdukodir Khusanov",90],["DEF","Josko Gvardiol",65],["DEF","Matheus Nunes",64],["MID","Elliot Anderson",96],["MID","Jérémy Doku",93],["MID","Iliman Ndiaye",73],["MID","Enzo Fernández",68],["MID","Ayyoub Bouaddi",60],["FWD","Erling Haaland",99]],"o":["Antoine Semenyo (back Sat 5 Dec)"]},"MUN":{"x":[["GK","Senne Lammens",99],["DEF","Lisandro Martinez",94],["DEF","Leny Yoro",93],["DEF","Diogo Dalot",69],["DEF","Noussair Mazraoui",64],["MID","Bruno Fernandes",98],["MID","Kobbie Mainoo",95],["MID","Youri Tielemans",95],["MID","Amad Diallo",63],["MID","Bryan Mbeumo",59],["MID","Patrick Dorgu",57]],"o":["Carlos Baleba (back Wed 2 Dec)","Marcus Rashford (back Wed 2 Dec)","Harry Maguire (back Sat 5 Dec)","Benjamin Sesko (back Sat 2 Jan)","Manuel Ugarte (back Sat 3 Apr)"]},"NEW":{"x":[["GK","Lukas Hornicek",99],["DEF","Lewis Hall",99],["DEF","Daniel Burn",95],["DEF","Malick Thiaw",95],["DEF","Valentino Livramento",58],["MID","Harvey Barnes",99],["MID","Lewis Miley",95],["MID","Joseph Willock",66],["MID","Jacob Ramsey",58],["MID","Anthony Elanga",56],["FWD","William Osula",95]],"o":["Mathias Fernandez-Pardo (injury)","Sean Steur (injury)","Ewen Jaouen (injury)","Joelinton (injury)"]},"NFO":{"x":[["GK","Matz Sels",99],["DEF","Murillo",98],["DEF","Neco Williams",98],["DEF","Jair Filho",97],["DEF","Nikola Milenkovic",97],["DEF","Daniel Munoz",95],["MID","Morgan Gibbs-White",98],["MID","James McAtee",98],["MID","Xaver Schlager",94],["FWD","Liam Delap",97],["FWD","Igor Jesus",92]],"o":["Nicolo Savona (injury)","Nicolás Dominguez (injury)"]},"SUN":{"x":[["GK","Robin Roefs",99],["DEF","Reinildo",99],["DEF","Nordi Mukiele",99],["DEF","Trai Hume",99],["DEF","Luke O'Nien",96],["MID","Noah Sadiki",99],["MID","Jules Ahoka",95],["MID","Chris Rigg",75],["MID","Chemsdine Talbi",73],["MID","Nilson Angulo",49],["FWD","Wilson Isidor",96]],"o":["Kevin Danso (back Wed 2 Dec)","Omar Alderete (back Wed 2 Dec)","Brian Brobbey (back Sun 6 Dec)","Granit Xhaka (back Sun 6 Dec)","Habib Diarra (back Sun 6 Dec)","Thomas Meunier (back Sun 20 Dec)","Daniel Ballard (back Sat 26 Dec)","Romaine Mundle (back Sat 26 Dec)"]},"TOT":{"x":[["GK","Antonin Kinsky",99],["DEF","Micky van de Ven",91],["DEF","Jan Paul van Hecke",66],["DEF","Andrew Robertson",58],["MID","Sandro Tonali",97],["MID","Mohammed Kudus",93],["MID","James Maddison",56],["MID","Archie Gray",56],["MID","Rodrigo Bentancur",51],["FWD","Dominic Solanke",93],["FWD","Omar Marmoush",61]],"o":["Lucas Bergvall (injured)","Tosin Adarabioyo (injured)","Mathys Tel (injured)","Mykhaylo Mudryk (injured)","Savinho (injured)","Wilson Odobert (injured)","Xavi Simons (injured)"]}};
+const LU={"ARS":{"x":[["GK","David Raya",99],["DEF","Gabriel",99],["DEF","Ezri Konsa",90],["DEF","Riccardo Calafiori",71],["DEF","Ben White",52],["MID","Martin Ødegaard",99],["MID","Noni Madueke",98],["MID","Bruno Guimaraes",60],["MID","Christos Tzolis",57],["MID","Myles Lewis-Skelly",51],["FWD","Kai Havertz",78]],"o":["Declan Rice (back Wed 2 Dec)","Martin Zubimendi (back Sun 13 Dec)","Bukayo Saka (back Sun 20 Dec)"]},"AVL":{"x":[["GK","Zion Suzuki",99],["DEF","Ian Maatsen",93],["DEF","Victor Nilsson Lindelöf",78],["DEF","Pau Torres",78],["DEF","Taylor Harwood-Bellis",73],["MID","Boubacar Kamara",96],["MID","Johan Manzambi",90],["MID","Alysson Edward",76],["MID","John McGinn",73],["MID","Joao Gomes",53],["FWD","Nicolas Jackson",93]],"o":["Aaron Wan-Bissaka (back Wed 2 Dec)","Matteo Ruggeri (back Sat 5 Dec)","Amadou Onana (back Tue 1 Jun)"]},"BOU":{"x":[["GK","Djordje Petrovic",99],["DEF","James Hill",99],["DEF","Antonio Silva",99],["DEF","Adrien Truffert",99],["DEF","Adam Smith",94],["MID","Marcus Tavernier",99],["MID","Tyler Adams",99],["MID","Rayan",95],["MID","Elie Kroupi",85],["MID","Ryan Christie",72],["FWD","Evanilson",99]],"o":["Ben Doak (injury)","Juanlu Sánchez (injury)","Justin Kluivert (injury)","Julian Araujo (injury)","Alex Toth (injury)"]},"BRE":{"x":[["GK","Caoimhin Kelleher",99],["DEF","Kristoffer Vassbakk Ajer",99],["DEF","Michael Kayode",99],["DEF","Sepp van den Berg",98],["MID","Keane Lewis-Potter",99],["MID","Vitaly Janelt",99],["MID","Dango Ouattara",98],["MID","Jaidon Anthony",98],["MID","Mamadou Sangare",87],["MID","Kevin Schade",82],["MID","Mikkel Damsgaard",75]],"o":["Callum Wilson (back Wed 2 Dec)","Yegor Yarmolyuk (back Wed 2 Dec)","Thiago (back Sat 5 Dec)","Kaye Furo (back Sat 12 Dec)","Rico Henry (back Sat 12 Dec)","Aaron Hickey (back Sat 19 Dec)","Nathan Collins (back Sat 19 Dec)"]},"BHA":{"x":[["GK","Bart Verbruggen",99],["DEF","Maxim De Cuyper",98],["DEF","Ferdi Kadioglu",89],["DEF","Michael Svoboda",80],["DEF","Luka Vuskovic",55],["DEF","Costinha",52],["MID","Pascal Gross",99],["MID","Diego Gomez",97],["MID","Yasin Ayari",95],["MID","Chema Andres",81],["FWD","Charalampos Kostoulas",63]],"o":["Luka Vuskovic (back Wed 2 Dec)","Mats Wieffer (back Wed 2 Dec)","Lewis Dunk (back Sat 5 Dec)","Olivier Boscagli (back Sat 5 Dec)","Stefanos Tzimas (back Sun 13 Dec)","Matthew O'Riley (back Sun 20 Dec)","Kaoru Mitoma (back Sat 26 Dec)","Evan Ferguson (back Sat 16 Jan)","Malick Junior Yalcouyé (back Mon 18 Jan)","Zadok Yohanna (return date unknown)"]},"CHE":{"x":[["GK","Emiliano Martinez",96],["DEF","Pep Chavarria",90],["DEF","Josh Acheampong",83],["DEF","Levi Colwill",80],["MID","Cole Palmer",98],["MID","Morgan Rogers",98],["MID","Moisés Caicedo",96],["MID","Pedro Neto",75],["MID","Jordan Henderson",65],["MID","Romeo Lavia",65],["FWD","Emanuel Emegha",61]],"o":["João Pedro (back Sat 5 Dec)","Jamie Gittens (back Mon 21 Dec)","Maxence Lacroix (back Sun 27 Dec)","Jorrel Hato (back Sun 3 Jan)","Reece James (back Sun 3 Jan)","Aaron Anselmino (return date unknown)"]},"COV":{"x":[["GK","Carl Rushworth",99],["DEF","Milan van Ewijk",99],["DEF","Ethan Pinnock",98],["DEF","Bobby Thomas",97],["DEF","Stephen Mfuni",78],["MID","Jack Rudoni",98],["MID","Tatsuhiro Sakamoto",91],["MID","Yann Gboho",76],["MID","Victor Torp",75],["MID","Matt Grimes",62],["FWD","Sidiki Cherif",90]],"o":["Caleb Yirenkyi (back Sat 5 Dec)","Haji Wright (back Sun 13 Dec)","Luke Woolfenden (back Sun 13 Dec)","Aurèle Amenda (back Sat 19 Dec)","Josh Eccles (back Sat 16 Jan)","Taiwo Awoniyi (back Sat 16 Jan)"]},"CRY":{"x":[["GK","Dean Henderson",96],["DEF","Tyrick Mitchell",94],["DEF","Chris Richards",93],["DEF","Axel Disasi",76],["DEF","Anan Khalaili",57],["MID","Adam Wharton",92],["MID","Daichi Kamada",92],["MID","Yéremi Pino",82],["MID","Quinten Timber",66],["MID","Jefferson Lerma",52],["FWD","Jean-Philippe Mateta",63]],"o":["Jean-Philippe Mateta (back Wed 2 Dec)","Yéremi Pino (back Wed 2 Dec)","Axel Disasi (back Sat 5 Dec)","Takehiro Tomiyasu (back Sat 5 Dec)","Ismaila Sarr (back Sun 20 Dec)","Chadi Riad (back Mon 7 Jun)"]},"EVE":{"x":[["GK","Jordan Pickford",99],["DEF","Vitaliy Mykolenko",99],["DEF","Jarrad Branthwaite",98],["DEF","Michael Keane",97],["DEF","Jake O'Brien",88],["MID","Kiernan Dewsbury-Hall",99],["MID","James Garner",99],["MID","Jack Grealish",76],["MID","Hayden Hackney",67],["MID","Tyler Dibling",54],["FWD","Thierno Barry",99]],"o":["James Tarkowski (back Sun 13 Dec)"]},"FUL":{"x":[["GK","Bernd Leno",99],["DEF","Calvin Bassey",99],["DEF","David Affengruber",99],["DEF","Ryan Sessegnon",72],["DEF","Antonee Robinson",59],["MID","Alex Iwobi",99],["MID","Joshua King",99],["MID","Shea Charles",99],["MID","Sander Berge",97],["FWD","Rodrigo Muniz",95],["FWD","Gonzalo Garcia",62]],"o":["Emile Smith Rowe (back Sun 6 Dec)","Joachim Andersen (back Sun 6 Dec)","Oscar Bobb (back Sat 2 Jan)","Benjamin Lecomte (back Tue 1 Jun)"]},"HUL":{"x":[["GK","Konstantinos Tzolakis",99],["DEF","Semi Ajayi",99],["DEF","Nobel Mendy",98],["DEF","John Egan",95],["DEF","Lewie Coyle",61],["DEF","Ryan Giles",55],["MID","Regan Slater",99],["MID","Mohamed Belloumi",96],["MID","Elliot Stroud",75],["MID","Matt Crooks",56],["FWD","Oliver McBurnie",99]],"o":["Charlie Hughes (back Wed 2 Dec)","Lewie Coyle (back Wed 2 Dec)","Joe Gelhardt (back Mon 14 Dec)","Matt Targett (back Sat 26 Dec)","Hidemasa Morita (back Sat 2 Jan)","Eliot Matazo (back Sat 20 Feb)","Tim Iroegbunam (back Sat 20 Feb)"]},"IPS":{"x":[["GK","Christian Walton",99],["DEF","Dara O'Shea",97],["DEF","Leif Davis",94],["DEF","Issa Diop",90],["DEF","Abdoul Ouattara",79],["MID","Julio Enciso",90],["MID","Exequiel Palacios",83],["MID","Sasa Lukic",76],["MID","Abdul Fatawu",54],["MID","Daizen Maeda",51],["FWD","Emersonn",73]],"o":[]},"LEE":{"x":[["GK","James Trafford",99],["DEF","Tarik Muharemovic",99],["DEF","James Justin",99],["DEF","Nico Elvedi",98],["DEF","Gabriel Gudmundsson",88],["DEF","Joe Rodon",78],["MID","Ethan Ampadu",99],["MID","Ao Tanaka",86],["MID","Sean Longstaff",86],["MID","Noah Okafor",65],["FWD","Dominic Calvert-Lewin",99]],"o":["Jayden Bogle (suspended, back Sat 5 Dec)","Mateo Joseph (back Sat 30 Jan)"]},"LIV":{"x":[["GK","Alisson Becker",99],["DEF","Virgil van Dijk",99],["DEF","Jérémy Jacquet",98],["DEF","Milos Kerkez",96],["DEF","Ronald Araujo",60],["MID","Florian Wirtz",98],["MID","Alexis Mac Allister",96],["MID","Bradley Barcola",96],["MID","Dominik Szoboszlai",94],["MID","Rio Ngumoha",60],["FWD","Alexander Isak",98]],"o":["Cody Gakpo (back Sat 5 Dec)","Ryan Gravenberch (back Sat 26 Dec)","Conor Bradley (back Sat 2 Jan)","Giovanni Leoni (back Sat 2 Jan)","Hugo Ekitike (back Sat 2 Jan)","Vitezslav Jaros (return date unknown)"]},"MCI":{"x":[["GK","Gianluigi Donnarumma",99],["DEF","Marc Guehi",86],["DEF","Josko Gvardiol",73],["DEF","Abdukodir Khusanov",71],["DEF","Matheus Nunes",70],["DEF","Ruben Dias",65],["MID","Elliot Anderson",96],["MID","Jérémy Doku",84],["MID","Iliman Ndiaye",83],["MID","Enzo Fernández",76],["FWD","Erling Haaland",98]],"o":["Antoine Semenyo (back Sat 5 Dec)"]},"MUN":{"x":[["GK","Senne Lammens",99],["DEF","Diogo Dalot",97],["DEF","Leny Yoro",90],["DEF","Lisandro Martinez",88],["DEF","Luke Shaw",60],["MID","Bruno Fernandes",99],["MID","Kobbie Mainoo",98],["MID","Youri Tielemans",96],["MID","Bryan Mbeumo",74],["MID","Matheus Cunha",65],["MID","Amad Diallo",57]],"o":["Carlos Baleba (back Wed 2 Dec)","Marcus Rashford (back Wed 2 Dec)","Noussair Mazraoui (back Wed 2 Dec)","Harry Maguire (back Sat 5 Dec)","Benjamin Sesko (back Sat 2 Jan)","Manuel Ugarte (back Sat 3 Apr)"]},"NEW":{"x":[["GK","Lukas Hornicek",99],["DEF","Lewis Hall",98],["DEF","Malick Thiaw",94],["DEF","Daniel Burn",94],["DEF","Amar Dedic",62],["MID","Harvey Barnes",98],["MID","Lewis Miley",88],["MID","Anthony Elanga",67],["MID","Joseph Willock",66],["MID","Jacob Ramsey",65],["FWD","William Osula",75]],"o":["Sean Steur (back Wed 2 Dec)","Mathias Fernandez-Pardo (back Sun 6 Dec)","Joelinton (back Sun 6 Dec)","Ewen Jaouen (back Sat 12 Dec)"]},"NFO":{"x":[["GK","Matz Sels",99],["DEF","Murillo",99],["DEF","Neco Williams",99],["DEF","Nikola Milenkovic",98],["DEF","Jair Filho",98],["DEF","Daniel Munoz",97],["MID","Morgan Gibbs-White",99],["MID","James McAtee",99],["MID","Xaver Schlager",96],["FWD","Liam Delap",98],["FWD","Igor Jesus",93]],"o":["Nicolo Savona (injury, back Sat 5 Dec)","Nicolás Dominguez (injury, back Sat 2 Jan)"]},"SUN":{"x":[["GK","Robin Roefs",99],["DEF","Nordi Mukiele",99],["DEF","Luke O'Nien",98],["DEF","Trai Hume",98],["DEF","Reinildo",90],["MID","Noah Sadiki",99],["MID","Jules Ahoka",98],["MID","Chris Rigg",89],["MID","Nilson Angulo",69],["MID","Chemsdine Talbi",55],["FWD","Wilson Isidor",72]],"o":["Kevin Danso (back Wed 2 Dec)","Omar Alderete (back Wed 2 Dec)","Brian Brobbey (back Sun 6 Dec)","Habib Diarra (back Sun 6 Dec)","Granit Xhaka (back Sun 13 Dec)","Enzo Le Fee (back Sun 20 Dec)","Thomas Meunier (back Sun 20 Dec)","Daniel Ballard (back Sat 26 Dec)","Romaine Mundle (back Sat 26 Dec)"]},"TOT":{"x":[["GK","Antonin Kinsky",99],["DEF","Jan Paul van Hecke",98],["DEF","Andrew Robertson",65],["DEF","Marcos Senesi",59],["DEF","Micky van de Ven",53],["MID","Sandro Tonali",92],["MID","Mohammed Kudus",84],["MID","Archie Gray",67],["MID","Mateus Fernandes",61],["FWD","Dominic Solanke",84],["FWD","Omar Marmoush",65]],"o":["Lucas Bergvall (back Thu 3 Dec)","Tosin Adarabioyo (back Thu 3 Dec)","Mathys Tel (back Mon 14 Dec)","Mykhaylo Mudryk (back Sat 26 Dec)","Savinho (back Sun 31 Jan)","Wilson Odobert (back Sat 6 Feb)","Xavi Simons (back Sat 20 Feb)"]}};
 // Official FPL fixture difficulty ratings (FDR 1-5, as in the Premier League / FPL app), used for fixture colours
-const FDR={"1":{"ARS":2,"COV":5,"HUL":3,"MUN":2,"EVE":2,"CRY":3,"IPS":2,"SUN":2,"NFO":3,"LEE":2,"BRE":3,"TOT":4,"BHA":3,"AVL":4,"MCI":3,"BOU":5,"NEW":4,"LIV":3,"FUL":4,"CHE":3},"2":{"CRY":4,"MCI":2,"LIV":3,"NFO":4,"BOU":3,"EVE":4,"COV":2,"HUL":2,"TOT":3,"NEW":3,"CHE":4,"BHA":4,"LEE":3,"BRE":3,"SUN":2,"FUL":3,"MUN":2,"IPS":3,"AVL":4,"ARS":3},"3":{"IPS":4,"LIV":2,"NEW":3,"BOU":3,"BRE":2,"SUN":4,"BHA":3,"LEE":4,"FUL":2,"CRY":3,"MCI":2,"COV":5,"NFO":3,"TOT":2,"HUL":3,"AVL":2,"EVE":3,"MUN":3,"ARS":4,"CHE":5},"4":{"AVL":3,"NFO":3,"BOU":3,"BRE":3,"CHE":2,"HUL":4,"CRY":2,"IPS":3,"LIV":2,"FUL":4,"TOT":3,"EVE":3,"SUN":4,"ARS":3,"COV":3,"BHA":2,"MUN":4,"MCI":4,"LEE":3,"NEW":3},"5":{"BRE":4,"CHE":4,"TOT":3,"AVL":3,"BHA":4,"ARS":4,"EVE":2,"IPS":3,"NEW":2,"HUL":3,"NFO":2,"COV":2,"BOU":4,"LIV":4,"LEE":2,"CRY":3,"MCI":2,"SUN":5,"FUL":3,"MUN":3},"6":{"ARS":3,"LEE":5,"AVL":3,"BRE":3,"CHE":3,"BOU":4,"IPS":2,"FUL":2,"SUN":4,"BHA":3,"MUN":3,"TOT":3,"CRY":3,"NFO":2,"HUL":3,"EVE":2,"LIV":4,"MCI":4,"COV":3,"NEW":2},"7":{"EVE":4,"CHE":3,"BRE":4,"LIV":4,"FUL":2,"HUL":3,"MCI":2,"IPS":5,"NEW":3,"AVL":3,"BOU":2,"SUN":4,"BHA":2,"CRY":4,"LEE":3,"MUN":3,"NFO":4,"ARS":2,"TOT":2,"COV":3},"8":{"IPS":3,"NFO":2,"AVL":4,"MCI":3,"ARS":3,"EVE":5,"COV":2,"FUL":2,"CHE":2,"TOT":4,"CRY":3,"NEW":3,"HUL":3,"BRE":2,"LIV":3,"BHA":4,"MUN":3,"BOU":4,"SUN":3,"LEE":3},"9":{"CHE":3,"MUN":4,"BOU":3,"LEE":4,"BRE":3,"NFO":4,"COV":2,"SUN":2,"HUL":2,"IPS":2,"MCI":4,"BHA":5,"TOT":2,"CRY":3,"AVL":2,"FUL":3,"LIV":4,"ARS":4,"NEW":3,"EVE":3},"10":{"EVE":2,"COV":3,"LEE":2,"TOT":3,"ARS":2,"HUL":5,"FUL":3,"NEW":3,"NFO":4,"MCI":3,"BHA":3,"BRE":4,"CRY":4,"LIV":3,"IPS":3,"BOU":2,"SUN":4,"CHE":3,"MUN":3,"AVL":4},"11":{"MCI":2,"FUL":5,"AVL":3,"SUN":3,"BOU":3,"NFO":3,"CHE":3,"LEE":4,"COV":2,"CRY":2,"TOT":2,"IPS":3,"NEW":4,"ARS":3,"HUL":3,"BHA":2,"LIV":4,"MUN":4,"BRE":3,"EVE":3},"12":{"NFO":4,"CHE":3,"LEE":2,"COV":3,"MUN":3,"BRE":4,"IPS":3,"AVL":2,"EVE":4,"LIV":3,"BHA":3,"NEW":4,"CRY":2,"HUL":3,"FUL":3,"BOU":3,"SUN":2,"TOT":3,"ARS":4,"MCI":5},"13":{"COV":2,"IPS":2,"CHE":2,"CRY":4,"HUL":3,"NFO":2,"LIV":3,"SUN":4,"MCI":3,"LEE":5,"AVL":3,"EVE":3,"BOU":3,"BHA":3,"BRE":4,"ARS":3,"NEW":4,"MUN":3,"TOT":2,"FUL":3},"14":{"CHE":4,"LIV":4,"AVL":2,"CRY":3,"BOU":2,"HUL":3,"LEE":2,"IPS":3,"MUN":2,"COV":4,"NFO":3,"BHA":3,"BRE":4,"MCI":3,"EVE":2,"FUL":3,"NEW":3,"SUN":3,"TOT":4,"ARS":3},"15":{"FUL":3,"BRE":3,"IPS":3,"NEW":2,"LIV":3,"LEE":4,"MCI":4,"CHE":5,"ARS":3,"BOU":5,"BHA":3,"EVE":4,"SUN":3,"NFO":3,"COV":3,"AVL":2,"CRY":4,"MUN":3,"HUL":2,"TOT":2},"16":{"BRE":3,"NEW":3,"BOU":2,"COV":3,"LEE":2,"FUL":3,"MCI":2,"HUL":5,"NFO":3,"EVE":3,"LIV":2,"TOT":4,"BHA":2,"IPS":4,"SUN":2,"CRY":3,"ARS":4,"MUN":5,"CHE":3,"AVL":4},"17":{"AVL":3,"LEE":3,"EVE":3,"SUN":3,"FUL":3,"BHA":3,"IPS":3,"BRE":2,"TOT":3,"BOU":3,"HUL":4,"LIV":2,"NEW":4,"MCI":3,"COV":4,"CHE":2,"MUN":3,"NFO":4,"CRY":4,"ARS":3},"18":{"HUL":3,"LEE":2,"TOT":3,"BHA":3,"EVE":4,"MCI":3,"COV":3,"BRE":2,"CRY":3,"BOU":3,"FUL":4,"ARS":3,"MUN":3,"SUN":4,"NEW":3,"NFO":3,"AVL":4,"LIV":3,"IPS":4,"CHE":2},"19":{"LEE":3,"EVE":3,"BHA":3,"MUN":4,"ARS":2,"IPS":5,"BRE":2,"CRY":4,"LIV":2,"COV":4,"NFO":2,"FUL":2,"SUN":2,"HUL":3,"BOU":3,"AVL":4,"CHE":3,"NEW":4,"MCI":3,"TOT":5},"20":{"ARS":3,"BRE":5,"BHA":3,"BOU":4,"EVE":3,"AVL":3,"NFO":2,"HUL":3,"SUN":4,"LIV":3,"CRY":4,"CHE":3,"FUL":2,"TOT":3,"IPS":2,"COV":2,"LEE":4,"MCI":3,"MUN":3,"NEW":4},"21":{"AVL":4,"MUN":3,"BOU":2,"IPS":3,"BRE":3,"BHA":3,"CHE":3,"SUN":4,"COV":3,"EVE":2,"HUL":4,"ARS":2,"LIV":2,"CRY":4,"MCI":3,"NFO":5,"NEW":2,"FUL":3,"TOT":3,"LEE":3},"22":{"ARS":3,"NEW":5,"BHA":4,"MCI":4,"CRY":2,"TOT":3,"EVE":3,"BRE":3,"FUL":3,"AVL":3,"IPS":2,"HUL":2,"LEE":4,"CHE":3,"MUN":4,"LIV":4,"NFO":3,"BOU":3,"SUN":2,"COV":3},"23":{"LIV":3,"EVE":4,"AVL":2,"IPS":3,"NEW":4,"BHA":3,"CHE":3,"NFO":4,"BOU":2,"FUL":4,"COV":3,"LEE":2,"HUL":2,"CRY":2,"TOT":2,"SUN":3,"MCI":4,"ARS":5,"BRE":3,"MUN":4},"24":{"ARS":4,"LIV":5,"BHA":2,"HUL":4,"CRY":2,"COV":3,"EVE":3,"NEW":3,"FUL":4,"MCI":3,"IPS":2,"TOT":2,"LEE":3,"BOU":3,"MUN":4,"CHE":4,"NFO":3,"BRE":3,"SUN":3,"AVL":3},"25":{"AVL":3,"BOU":3,"COV":4,"LIV":2,"CRY":3,"BRE":3,"EVE":3,"LEE":3,"FUL":3,"NFO":3,"HUL":3,"SUN":2,"IPS":4,"ARS":2,"MUN":3,"BHA":4,"NEW":4,"CHE":3,"TOT":4,"MCI":3},"26":{"ARS":2,"FUL":5,"BOU":2,"CRY":3,"BRE":2,"COV":3,"BHA":2,"TOT":4,"CHE":2,"IPS":4,"LEE":3,"AVL":3,"LIV":2,"HUL":4,"MCI":3,"NEW":5,"NFO":4,"MUN":3,"SUN":3,"EVE":3},"27":{"AVL":4,"CHE":3,"COV":3,"BOU":2,"CRY":3,"SUN":3,"EVE":3,"NFO":3,"FUL":3,"LEE":3,"HUL":4,"MCI":2,"IPS":3,"BHA":2,"MUN":4,"ARS":4,"NEW":3,"BRE":3,"TOT":4,"LIV":3},"28":{"ARS":2,"CRY":5,"BOU":2,"TOT":3,"BRE":2,"IPS":3,"BHA":2,"FUL":4,"CHE":2,"COV":4,"LEE":2,"HUL":3,"LIV":3,"AVL":4,"MCI":3,"EVE":5,"NFO":3,"NEW":3,"SUN":4,"MUN":3},"29":{"AVL":2,"HUL":3,"BOU":3,"NEW":3,"CHE":4,"ARS":4,"COV":4,"MCI":2,"CRY":2,"FUL":3,"LEE":3,"BHA":3,"LIV":2,"IPS":4,"MUN":3,"EVE":4,"TOT":3,"NFO":3,"SUN":3,"BRE":3},"30":{"ARS":3,"SUN":5,"BRE":3,"BOU":3,"BHA":2,"COV":4,"EVE":2,"TOT":3,"FUL":4,"LIV":3,"HUL":4,"CHE":2,"IPS":2,"CRY":2,"MCI":4,"MUN":5,"NEW":3,"LEE":3,"NFO":3,"AVL":3},"31":{"AVL":3,"BHA":3,"BOU":4,"MCI":3,"CHE":2,"FUL":4,"COV":4,"ARS":2,"CRY":3,"EVE":3,"LEE":3,"NFO":3,"LIV":3,"NEW":4,"MUN":2,"HUL":4,"TOT":3,"BRE":3,"SUN":2,"IPS":3},"32":{"ARS":3,"AVL":5,"BRE":3,"LEE":3,"BHA":4,"CHE":4,"EVE":3,"BOU":3,"FUL":3,"SUN":3,"HUL":2,"COV":2,"IPS":4,"MUN":2,"MCI":2,"CRY":5,"NEW":2,"TOT":3,"NFO":4,"LIV":3},"33":{"AVL":2,"COV":3,"BOU":4,"ARS":4,"BRE":2,"FUL":4,"CHE":4,"MCI":4,"EVE":4,"BHA":3,"LEE":4,"LIV":3,"MUN":2,"CRY":3,"NEW":2,"IPS":3,"NFO":2,"SUN":2,"TOT":2,"HUL":3},"34":{"ARS":2,"TOT":5,"BHA":3,"NFO":4,"COV":4,"MUN":2,"CRY":3,"AVL":3,"FUL":3,"EVE":3,"HUL":3,"BOU":2,"IPS":3,"LEE":2,"LIV":4,"CHE":4,"MCI":3,"BRE":5,"SUN":3,"NEW":3},"35":{"BOU":4,"MUN":3,"BRE":3,"AVL":3,"BHA":3,"SUN":4,"EVE":2,"HUL":3,"FUL":2,"IPS":3,"LEE":4,"ARS":3,"MCI":4,"LIV":5,"NEW":2,"COV":3,"NFO":2,"CRY":3,"TOT":4,"CHE":3},"36":{"ARS":3,"NFO":5,"AVL":3,"NEW":3,"CHE":3,"EVE":4,"COV":2,"TOT":2,"CRY":3,"BHA":3,"HUL":2,"FUL":2,"IPS":4,"MCI":2,"LIV":3,"BRE":4,"MUN":3,"LEE":4,"SUN":3,"BOU":3},"37":{"BOU":4,"CHE":4,"BRE":2,"HUL":4,"BHA":4,"LIV":4,"EVE":4,"ARS":3,"FUL":2,"COV":3,"LEE":2,"SUN":3,"MCI":3,"AVL":5,"NEW":2,"CRY":3,"NFO":2,"IPS":2,"TOT":3,"MUN":3},"38":{"ARS":3,"BHA":5,"AVL":2,"TOT":3,"CHE":3,"BRE":4,"COV":3,"NFO":2,"CRY":3,"LEE":3,"HUL":3,"NEW":2,"IPS":3,"EVE":2,"LIV":3,"BOU":4,"MUN":2,"FUL":4,"SUN":4,"MCI":3}};
+const FDR={"1":{"ARS":2,"COV":5,"HUL":3,"MUN":2,"EVE":2,"CRY":3,"IPS":2,"SUN":2,"NFO":3,"LEE":2,"BRE":3,"TOT":4,"BHA":3,"AVL":4,"MCI":3,"BOU":5,"NEW":4,"LIV":3,"FUL":4,"CHE":3},"2":{"CRY":4,"MCI":2,"LIV":3,"NFO":4,"BOU":3,"EVE":4,"COV":2,"HUL":2,"TOT":3,"NEW":3,"CHE":4,"BHA":4,"LEE":3,"BRE":3,"SUN":2,"FUL":3,"MUN":2,"IPS":3,"AVL":4,"ARS":3},"3":{"IPS":4,"LIV":2,"NEW":3,"BOU":3,"BRE":2,"SUN":4,"BHA":3,"LEE":4,"FUL":2,"CRY":3,"MCI":2,"COV":5,"NFO":3,"TOT":2,"HUL":3,"AVL":2,"EVE":3,"MUN":3,"ARS":4,"CHE":5},"4":{"AVL":3,"NFO":3,"BOU":3,"BRE":3,"CHE":2,"HUL":4,"CRY":2,"IPS":3,"LIV":2,"FUL":4,"TOT":3,"EVE":3,"SUN":4,"ARS":3,"COV":3,"BHA":2,"MUN":4,"MCI":4,"LEE":3,"NEW":3},"5":{"BRE":4,"CHE":4,"TOT":3,"AVL":3,"BHA":4,"ARS":4,"EVE":2,"IPS":3,"NEW":2,"HUL":3,"NFO":2,"COV":2,"BOU":4,"LIV":4,"LEE":2,"CRY":3,"MCI":2,"SUN":5,"FUL":3,"MUN":3},"6":{"ARS":3,"LEE":5,"AVL":3,"BRE":3,"CHE":3,"BOU":4,"IPS":2,"FUL":2,"SUN":4,"BHA":3,"MUN":3,"TOT":3,"CRY":3,"NFO":2,"HUL":3,"EVE":2,"LIV":4,"MCI":4,"COV":3,"NEW":2},"7":{"EVE":4,"CHE":3,"BRE":4,"LIV":4,"FUL":2,"HUL":3,"MCI":2,"IPS":5,"NEW":3,"AVL":3,"BOU":2,"SUN":4,"BHA":2,"CRY":4,"LEE":3,"MUN":3,"NFO":4,"ARS":2,"TOT":2,"COV":3},"8":{"IPS":3,"NFO":2,"AVL":4,"MCI":3,"ARS":3,"EVE":5,"COV":2,"FUL":2,"CHE":2,"TOT":4,"CRY":3,"NEW":3,"HUL":3,"BRE":2,"LIV":3,"BHA":4,"MUN":3,"BOU":4,"SUN":3,"LEE":3},"9":{"CHE":3,"MUN":4,"BOU":3,"LEE":4,"BRE":3,"NFO":4,"COV":2,"SUN":2,"HUL":2,"IPS":2,"MCI":4,"BHA":5,"TOT":2,"CRY":3,"AVL":2,"FUL":3,"LIV":4,"ARS":4,"NEW":3,"EVE":3},"10":{"EVE":2,"COV":3,"LEE":2,"TOT":3,"ARS":2,"HUL":5,"FUL":3,"NEW":3,"NFO":4,"MCI":3,"BHA":3,"BRE":4,"CRY":4,"LIV":3,"IPS":3,"BOU":2,"SUN":4,"CHE":3,"MUN":3,"AVL":4},"11":{"MCI":2,"FUL":5,"AVL":3,"SUN":3,"BOU":3,"NFO":3,"CHE":3,"LEE":4,"COV":2,"CRY":2,"TOT":2,"IPS":3,"NEW":4,"ARS":3,"HUL":3,"BHA":2,"LIV":4,"MUN":4,"BRE":3,"EVE":3},"12":{"NFO":4,"CHE":3,"LEE":2,"COV":3,"MUN":3,"BRE":4,"IPS":3,"AVL":2,"EVE":4,"LIV":3,"BHA":3,"NEW":4,"CRY":2,"HUL":3,"FUL":3,"BOU":3,"SUN":2,"TOT":3,"ARS":4,"MCI":5},"13":{"COV":2,"IPS":2,"CHE":2,"CRY":4,"HUL":3,"NFO":2,"LIV":2,"SUN":4,"MCI":3,"LEE":5,"AVL":3,"EVE":3,"BOU":4,"BHA":4,"BRE":4,"ARS":4,"NEW":3,"MUN":3,"TOT":2,"FUL":3},"14":{"CHE":4,"LIV":4,"AVL":2,"CRY":3,"BOU":2,"HUL":3,"LEE":2,"IPS":3,"MUN":2,"COV":4,"NFO":3,"BHA":3,"BRE":4,"MCI":3,"EVE":2,"FUL":3,"NEW":3,"SUN":3,"TOT":4,"ARS":3},"15":{"FUL":3,"BRE":3,"IPS":3,"NEW":2,"LIV":3,"LEE":4,"MCI":4,"CHE":5,"ARS":3,"BOU":5,"BHA":3,"EVE":4,"SUN":3,"NFO":3,"COV":3,"AVL":2,"CRY":4,"MUN":3,"HUL":2,"TOT":2},"16":{"BRE":3,"NEW":3,"BOU":2,"COV":3,"LEE":2,"FUL":3,"MCI":2,"HUL":5,"NFO":3,"EVE":3,"LIV":2,"TOT":4,"BHA":2,"IPS":4,"SUN":2,"CRY":3,"ARS":4,"MUN":5,"CHE":3,"AVL":4},"17":{"AVL":3,"LEE":3,"EVE":3,"SUN":3,"FUL":3,"BHA":3,"IPS":3,"BRE":2,"TOT":3,"BOU":3,"HUL":4,"LIV":2,"NEW":4,"MCI":3,"COV":4,"CHE":2,"MUN":3,"NFO":4,"CRY":4,"ARS":3},"18":{"HUL":3,"LEE":2,"TOT":3,"BHA":3,"EVE":4,"MCI":3,"COV":3,"BRE":2,"CRY":3,"BOU":3,"FUL":4,"ARS":3,"MUN":3,"SUN":4,"NEW":3,"NFO":3,"AVL":4,"LIV":3,"IPS":4,"CHE":2},"19":{"LEE":3,"EVE":3,"BHA":3,"MUN":4,"ARS":2,"IPS":5,"BRE":2,"CRY":4,"LIV":2,"COV":4,"NFO":2,"FUL":2,"SUN":2,"HUL":3,"BOU":3,"AVL":4,"CHE":3,"NEW":4,"MCI":3,"TOT":5},"20":{"ARS":3,"BRE":5,"BHA":3,"BOU":4,"EVE":3,"AVL":3,"NFO":2,"HUL":3,"SUN":4,"LIV":3,"CRY":4,"CHE":3,"FUL":2,"TOT":3,"IPS":2,"COV":2,"LEE":4,"MCI":3,"MUN":3,"NEW":4},"21":{"AVL":4,"MUN":3,"BOU":2,"IPS":3,"BRE":3,"BHA":3,"CHE":3,"SUN":4,"COV":3,"EVE":2,"HUL":4,"ARS":2,"LIV":2,"CRY":4,"MCI":3,"NFO":5,"NEW":2,"FUL":3,"TOT":3,"LEE":3},"22":{"ARS":3,"NEW":5,"BHA":4,"MCI":4,"CRY":2,"TOT":3,"EVE":3,"BRE":3,"FUL":3,"AVL":3,"IPS":2,"HUL":2,"LEE":4,"CHE":3,"MUN":4,"LIV":4,"NFO":3,"BOU":3,"SUN":2,"COV":3},"23":{"LIV":3,"EVE":4,"AVL":2,"IPS":3,"NEW":4,"BHA":3,"CHE":3,"NFO":4,"BOU":2,"FUL":4,"COV":3,"LEE":2,"HUL":2,"CRY":2,"TOT":2,"SUN":3,"MCI":4,"ARS":5,"BRE":3,"MUN":4},"24":{"ARS":4,"LIV":5,"BHA":2,"HUL":4,"CRY":2,"COV":3,"EVE":3,"NEW":3,"FUL":4,"MCI":3,"IPS":2,"TOT":2,"LEE":3,"BOU":3,"MUN":4,"CHE":4,"NFO":3,"BRE":3,"SUN":3,"AVL":3},"25":{"AVL":3,"BOU":3,"COV":4,"LIV":2,"CRY":3,"BRE":3,"EVE":3,"LEE":3,"FUL":3,"NFO":3,"HUL":3,"SUN":2,"IPS":4,"ARS":2,"MUN":3,"BHA":4,"NEW":4,"CHE":3,"TOT":4,"MCI":3},"26":{"ARS":2,"FUL":5,"BOU":2,"CRY":3,"BRE":2,"COV":3,"BHA":2,"TOT":4,"CHE":2,"IPS":4,"LEE":3,"AVL":3,"LIV":2,"HUL":4,"MCI":3,"NEW":5,"NFO":4,"MUN":3,"SUN":3,"EVE":3},"27":{"AVL":4,"CHE":3,"COV":3,"BOU":2,"CRY":3,"SUN":3,"EVE":3,"NFO":3,"FUL":3,"LEE":3,"HUL":4,"MCI":2,"IPS":3,"BHA":2,"MUN":4,"ARS":4,"NEW":3,"BRE":3,"TOT":4,"LIV":3},"28":{"ARS":2,"CRY":5,"BOU":2,"TOT":3,"BRE":2,"IPS":3,"BHA":2,"FUL":4,"CHE":2,"COV":4,"LEE":2,"HUL":3,"LIV":3,"AVL":4,"MCI":3,"EVE":5,"NFO":3,"NEW":3,"SUN":4,"MUN":3},"29":{"AVL":2,"HUL":3,"BOU":3,"NEW":3,"CHE":4,"ARS":4,"COV":4,"MCI":2,"CRY":2,"FUL":3,"LEE":3,"BHA":3,"LIV":2,"IPS":4,"MUN":3,"EVE":4,"TOT":3,"NFO":3,"SUN":3,"BRE":3},"30":{"ARS":3,"SUN":5,"BRE":3,"BOU":3,"BHA":2,"COV":4,"EVE":2,"TOT":3,"FUL":4,"LIV":3,"HUL":4,"CHE":2,"IPS":2,"CRY":2,"MCI":4,"MUN":5,"NEW":3,"LEE":3,"NFO":3,"AVL":3},"31":{"AVL":3,"BHA":3,"BOU":4,"MCI":3,"CHE":2,"FUL":4,"COV":4,"ARS":2,"CRY":3,"EVE":3,"LEE":3,"NFO":3,"LIV":3,"NEW":4,"MUN":2,"HUL":4,"TOT":3,"BRE":3,"SUN":2,"IPS":3},"32":{"ARS":3,"AVL":5,"BRE":3,"LEE":3,"BHA":4,"CHE":4,"EVE":3,"BOU":3,"FUL":3,"SUN":3,"HUL":2,"COV":2,"IPS":4,"MUN":2,"MCI":2,"CRY":5,"NEW":2,"TOT":3,"NFO":4,"LIV":3},"33":{"AVL":2,"COV":3,"BOU":4,"ARS":4,"BRE":2,"FUL":4,"CHE":4,"MCI":4,"EVE":4,"BHA":3,"LEE":4,"LIV":3,"MUN":2,"CRY":3,"NEW":2,"IPS":3,"NFO":2,"SUN":2,"TOT":2,"HUL":3},"34":{"ARS":2,"TOT":5,"BHA":3,"NFO":4,"COV":4,"MUN":2,"CRY":3,"AVL":3,"FUL":3,"EVE":3,"HUL":3,"BOU":2,"IPS":3,"LEE":2,"LIV":4,"CHE":4,"MCI":3,"BRE":5,"SUN":3,"NEW":3},"35":{"BOU":4,"MUN":3,"BRE":3,"AVL":3,"BHA":3,"SUN":4,"EVE":2,"HUL":3,"FUL":2,"IPS":3,"LEE":4,"ARS":3,"MCI":4,"LIV":5,"NEW":2,"COV":3,"NFO":2,"CRY":3,"TOT":4,"CHE":3},"36":{"ARS":3,"NFO":5,"AVL":3,"NEW":3,"CHE":3,"EVE":4,"COV":2,"TOT":2,"CRY":3,"BHA":3,"HUL":2,"FUL":2,"IPS":4,"MCI":2,"LIV":3,"BRE":4,"MUN":3,"LEE":4,"SUN":3,"BOU":3},"37":{"BOU":4,"CHE":4,"BRE":2,"HUL":4,"BHA":4,"LIV":4,"EVE":4,"ARS":3,"FUL":2,"COV":3,"LEE":2,"SUN":3,"MCI":3,"AVL":5,"NEW":2,"CRY":3,"NFO":2,"IPS":2,"TOT":3,"MUN":3},"38":{"ARS":3,"BHA":5,"AVL":2,"TOT":3,"CHE":3,"BRE":4,"COV":3,"NFO":2,"CRY":3,"LEE":3,"HUL":3,"NEW":2,"IPS":3,"EVE":2,"LIV":3,"BOU":4,"MUN":2,"FUL":4,"SUN":4,"MCI":3}};
 // every fixture of the season, GW1-38 (used by the Fixtures page only)
 const ALLFX={"1":[["ARS","COV"],["HUL","MUN"],["EVE","CRY"],["IPS","SUN"],["NFO","LEE"],["BRE","TOT"],["BHA","AVL"],["MCI","BOU"],["NEW","LIV"],["FUL","CHE"]],"2":[["CRY","MCI"],["LIV","NFO"],["BOU","EVE"],["COV","HUL"],["TOT","NEW"],["CHE","BHA"],["LEE","BRE"],["SUN","FUL"],["MUN","IPS"],["AVL","ARS"]],"3":[["IPS","LIV"],["NEW","BOU"],["BRE","SUN"],["BHA","LEE"],["FUL","CRY"],["MCI","COV"],["NFO","TOT"],["HUL","AVL"],["EVE","MUN"],["ARS","CHE"]],"4":[["AVL","NFO"],["BOU","BRE"],["CHE","HUL"],["CRY","IPS"],["LIV","FUL"],["TOT","EVE"],["SUN","ARS"],["COV","BHA"],["MUN","MCI"],["LEE","NEW"]],"5":[["BRE","CHE"],["TOT","AVL"],["BHA","ARS"],["EVE","IPS"],["NEW","HUL"],["NFO","COV"],["BOU","LIV"],["LEE","CRY"],["MCI","SUN"],["FUL","MUN"]],"6":[["ARS","LEE"],["AVL","BRE"],["CHE","BOU"],["IPS","FUL"],["SUN","BHA"],["MUN","TOT"],["CRY","NFO"],["HUL","EVE"],["LIV","MCI"],["COV","NEW"]],"7":[["EVE","CHE"],["BRE","LIV"],["FUL","HUL"],["MCI","IPS"],["NEW","AVL"],["BOU","SUN"],["BHA","CRY"],["LEE","MUN"],["NFO","ARS"],["TOT","COV"]],"8":[["IPS","NFO"],["AVL","MCI"],["ARS","EVE"],["COV","FUL"],["CHE","TOT"],["CRY","NEW"],["HUL","BRE"],["LIV","BHA"],["MUN","BOU"],["SUN","LEE"]],"9":[["CHE","MUN"],["BOU","LEE"],["BRE","NFO"],["COV","SUN"],["HUL","IPS"],["MCI","BHA"],["TOT","CRY"],["AVL","FUL"],["LIV","ARS"],["NEW","EVE"]],"10":[["EVE","COV"],["LEE","TOT"],["ARS","HUL"],["FUL","NEW"],["NFO","MCI"],["BHA","BRE"],["CRY","LIV"],["IPS","BOU"],["SUN","CHE"],["MUN","AVL"]],"11":[["MCI","FUL"],["AVL","SUN"],["BOU","NFO"],["CHE","LEE"],["COV","CRY"],["TOT","IPS"],["NEW","ARS"],["HUL","BHA"],["LIV","MUN"],["BRE","EVE"]],"12":[["NFO","CHE"],["LEE","COV"],["MUN","BRE"],["IPS","AVL"],["EVE","LIV"],["BHA","NEW"],["CRY","HUL"],["FUL","BOU"],["SUN","TOT"],["ARS","MCI"]],"13":[["COV","IPS"],["CHE","CRY"],["HUL","NFO"],["LIV","SUN"],["MCI","LEE"],["AVL","EVE"],["BOU","BHA"],["BRE","ARS"],["NEW","MUN"],["TOT","FUL"]],"14":[["CHE","LIV"],["AVL","CRY"],["BOU","HUL"],["LEE","IPS"],["MUN","COV"],["NFO","BHA"],["BRE","MCI"],["EVE","FUL"],["NEW","SUN"],["TOT","ARS"]],"15":[["FUL","BRE"],["IPS","NEW"],["LIV","LEE"],["MCI","CHE"],["ARS","BOU"],["BHA","EVE"],["SUN","NFO"],["COV","AVL"],["CRY","MUN"],["HUL","TOT"]],"16":[["BRE","NEW"],["BOU","COV"],["LEE","FUL"],["MCI","HUL"],["NFO","EVE"],["LIV","TOT"],["BHA","IPS"],["SUN","CRY"],["ARS","MUN"],["CHE","AVL"]],"17":[["AVL","LEE"],["EVE","SUN"],["FUL","BHA"],["IPS","BRE"],["TOT","BOU"],["HUL","LIV"],["NEW","MCI"],["COV","CHE"],["MUN","NFO"],["CRY","ARS"]],"18":[["HUL","LEE"],["TOT","BHA"],["EVE","MCI"],["COV","BRE"],["CRY","BOU"],["FUL","ARS"],["MUN","SUN"],["NEW","NFO"],["AVL","LIV"],["IPS","CHE"]],"19":[["LEE","EVE"],["BHA","MUN"],["ARS","IPS"],["BRE","CRY"],["LIV","COV"],["NFO","FUL"],["SUN","HUL"],["BOU","AVL"],["CHE","NEW"],["MCI","TOT"]],"20":[["ARS","BRE"],["BHA","BOU"],["EVE","AVL"],["NFO","HUL"],["SUN","LIV"],["CRY","CHE"],["FUL","TOT"],["IPS","COV"],["LEE","MCI"],["MUN","NEW"]],"21":[["AVL","MUN"],["BOU","IPS"],["BRE","BHA"],["CHE","SUN"],["COV","EVE"],["HUL","ARS"],["LIV","CRY"],["MCI","NFO"],["NEW","FUL"],["TOT","LEE"]],"22":[["ARS","NEW"],["BHA","MCI"],["CRY","TOT"],["EVE","BRE"],["FUL","AVL"],["IPS","HUL"],["LEE","CHE"],["MUN","LIV"],["NFO","BOU"],["SUN","COV"]],"23":[["LIV","EVE"],["AVL","IPS"],["NEW","BHA"],["CHE","NFO"],["BOU","FUL"],["COV","LEE"],["HUL","CRY"],["TOT","SUN"],["MCI","ARS"],["BRE","MUN"]],"24":[["ARS","LIV"],["BHA","HUL"],["CRY","COV"],["EVE","NEW"],["FUL","MCI"],["IPS","TOT"],["LEE","BOU"],["MUN","CHE"],["NFO","BRE"],["SUN","AVL"]],"25":[["AVL","BOU"],["COV","LIV"],["CRY","BRE"],["EVE","LEE"],["FUL","NFO"],["HUL","SUN"],["IPS","ARS"],["MUN","BHA"],["NEW","CHE"],["TOT","MCI"]],"26":[["ARS","FUL"],["BOU","CRY"],["BRE","COV"],["BHA","TOT"],["CHE","IPS"],["LEE","AVL"],["LIV","HUL"],["MCI","NEW"],["NFO","MUN"],["SUN","EVE"]],"27":[["AVL","CHE"],["COV","BOU"],["CRY","SUN"],["EVE","NFO"],["FUL","LEE"],["HUL","MCI"],["IPS","BHA"],["MUN","ARS"],["NEW","BRE"],["TOT","LIV"]],"28":[["ARS","CRY"],["BOU","TOT"],["BRE","IPS"],["BHA","FUL"],["CHE","COV"],["LEE","HUL"],["LIV","AVL"],["MCI","EVE"],["NFO","NEW"],["SUN","MUN"]],"29":[["AVL","HUL"],["BOU","NEW"],["CHE","ARS"],["COV","MCI"],["CRY","FUL"],["LEE","BHA"],["LIV","IPS"],["MUN","EVE"],["TOT","NFO"],["SUN","BRE"]],"30":[["ARS","SUN"],["BRE","BOU"],["BHA","COV"],["EVE","TOT"],["FUL","LIV"],["HUL","CHE"],["IPS","CRY"],["MCI","MUN"],["NEW","LEE"],["NFO","AVL"]],"31":[["AVL","BHA"],["BOU","MCI"],["CHE","FUL"],["COV","ARS"],["CRY","EVE"],["LEE","NFO"],["LIV","NEW"],["MUN","HUL"],["TOT","BRE"],["SUN","IPS"]],"32":[["ARS","AVL"],["BRE","LEE"],["BHA","CHE"],["EVE","BOU"],["FUL","SUN"],["HUL","COV"],["IPS","MUN"],["MCI","CRY"],["NEW","TOT"],["NFO","LIV"]],"33":[["AVL","COV"],["BOU","ARS"],["BRE","FUL"],["CHE","MCI"],["EVE","BHA"],["LEE","LIV"],["MUN","CRY"],["NEW","IPS"],["NFO","SUN"],["TOT","HUL"]],"34":[["ARS","TOT"],["BHA","NFO"],["COV","MUN"],["CRY","AVL"],["FUL","EVE"],["HUL","BOU"],["IPS","LEE"],["LIV","CHE"],["MCI","BRE"],["SUN","NEW"]],"35":[["BOU","MUN"],["BRE","AVL"],["BHA","SUN"],["EVE","HUL"],["FUL","IPS"],["LEE","ARS"],["MCI","LIV"],["NEW","COV"],["NFO","CRY"],["TOT","CHE"]],"36":[["ARS","NFO"],["AVL","NEW"],["CHE","EVE"],["COV","TOT"],["CRY","BHA"],["HUL","FUL"],["IPS","MCI"],["LIV","BRE"],["MUN","LEE"],["SUN","BOU"]],"37":[["BOU","CHE"],["BRE","HUL"],["BHA","LIV"],["EVE","ARS"],["FUL","COV"],["LEE","SUN"],["MCI","AVL"],["NEW","CRY"],["NFO","IPS"],["TOT","MUN"]],"38":[["ARS","BHA"],["AVL","TOT"],["CHE","BRE"],["COV","NFO"],["CRY","LEE"],["HUL","NEW"],["IPS","EVE"],["LIV","BOU"],["MUN","FUL"],["SUN","MCI"]]};
 const fdr=(t,g)=>FDR[g]?.[t]??3;
@@ -430,9 +428,9 @@ function fv(team,pos,g){const lf=AVG*sh(att(team,g.h)/AVG)*sh(dfn(g.o,!g.h)/AVG)
  const a=lf/AVG,c=Math.exp(-la)/Math.exp(-AVG);return pos=="GK"?c:pos=="DEF"?.75*c+.25*a:pos=="MID"?.15*c+.85*a:a}
 const diff=v=>v>1.3?1:v>1.08?2:v>.92?3:v>.75?4:5;
 const MULT={ok:1,rot:.85,sus:1,doubt:.7,out:.3,ban:1};
-const FLAG={rot:"Rotation",doubt:"Doubt",out:"Injured",ban:"Suspended GW13"};
+const FLAG={rot:"Rotation",doubt:"Doubt",out:"Injured",ban:"Suspended GW14"};
 // Predicted chance of STARTING the next GW, from The Fantasy Tool club team-news pages (0 = injured/suspended)
-const ST={"Raya":99,"Gabriel":99,"Ødegaard":99,"Konsa":97,"Calafiori":96,"Kinsky":99,"Van Hecke":66,"Robertson":58,"Maddison":56,"Verbruggen":99,"Groß":99,"Gómez":98,"De Cuyper":98,"Alisson":99,"Van Dijk":99,"Wirtz":99,"Jacquet":99,"Isak":99,"Szoboszlai":98,"Trafford":99,"Justin":99,"Calvert-Lewin":99,"Muharemović":98,"Okafor":68,"Bogle":0,"Tzolakis":99,"McBurnie":99,"Belloumi":96,"Roefs":99,"Petrović":99,"Hill":99,"A. Silva":98,"Evanilson":98,"Tavernier":98,"Kelleher":99,"Ajer":99,"Lewis-Potter":99,"Schade":72,"Pickford":99,"Barry":99,"Mykolenko":98,"Dewsbury-Hall":98,"Jackson":98,"Manzambi":95,"McGinn":96,"Hall":99,"Barnes":99,"Osula":95,"Rudoni":99,"Wharton":99,"Strand Larsen":69,"Palmer":99,"Rogers":99,"João Pedro":0,"B. Fernandes":98,"Mbeumo":59,"Gibbs-White":98,"Delap":97,"Haaland":99};
+const ST={"Raya":99,"Gabriel":99,"Ødegaard":99,"Konsa":90,"Calafiori":71,"Kinsky":99,"Van Hecke":98,"Robertson":65,"Verbruggen":99,"Groß":99,"Gómez":97,"De Cuyper":98,"Alisson":99,"Van Dijk":99,"Wirtz":98,"Jacquet":98,"Isak":98,"Szoboszlai":94,"Trafford":99,"Justin":99,"Calvert-Lewin":99,"Muharemović":99,"Okafor":65,"Tzolakis":99,"McBurnie":99,"Belloumi":96,"Roefs":99,"Petrović":99,"Hill":99,"A. Silva":99,"Evanilson":99,"Tavernier":99,"Kelleher":99,"Ajer":99,"Lewis-Potter":99,"Schade":82,"Pickford":99,"Barry":99,"Mykolenko":99,"Dewsbury-Hall":99,"Jackson":93,"Manzambi":90,"McGinn":73,"Hall":98,"Barnes":98,"Osula":75,"Rudoni":98,"Wharton":92,"Palmer":98,"Rogers":98,"João Pedro":0,"B. Fernandes":99,"Mbeumo":74,"Gibbs-White":99,"Delap":98,"Haaland":98};
 const stF=c=>c/100, stL=c=>c+"%", stC=c=>c==0?"c0":c>=90?"c100":c>=75?"c75":c>=50?"c50":"c25";
 const BK={G:"Great & Good (FPL Harry & co)",S:"Fantasy Football Scout",Z:"Statz model",T:"Top transfer in",P:"PL Scout"};
 const DEFW={form:35,fix:30,buzz:20,avg:15},W={...DEFW},WL={form:"Form",fix:"Fixtures",buzz:"Expert backing",avg:"Season average"};
@@ -441,12 +439,12 @@ try{const s=JSON.parse(localStorage.getItem("fplpred")||"{}");if(s.pos)pos=s.pos
 const save=()=>{try{localStorage.setItem("fplpred",JSON.stringify({W,pos,hz}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cl=x=>Math.max(0,Math.min(10,x));
-function compute(gws=hz==1?[13]:ALLG){
+function compute(gws=hz==1?[14]:ALLG){
  const wt=WT,sw=W.form+W.fix+W.buzz+W.avg||1;
  return P.map(([n,t,p,pr,f,a,b,st,note,bk],i)=>{
   const fx=ALLG.map(gw=>{const g=games[t][gw],v=fv(t,p,g);return{gw,o:g.o,h:g.h,v,d:fdr(t,gw)}});
-  let s=0,ws=0;for(const x of fx)if(gws.includes(x.gw)){s+=(st=="ban"&&x.gw==13?0:x.v)*wt[x.gw];ws+=wt[x.gw]}
-  const fixS=cl((s/ws-.6)/.95*10);const sc=ST[n]??0;let m=st=="doubt"?1:MULT[st];if(gws.includes(13))m=Math.min(m,1)*(gws.length==1?stF(sc):.7+.3*stF(sc));if(st=="ban"&&gws.length==1&&gws[0]==13)m=0;
+  let s=0,ws=0;for(const x of fx)if(gws.includes(x.gw)){s+=(st=="ban"&&x.gw==14?0:x.v)*wt[x.gw];ws+=wt[x.gw]}
+  const fixS=cl((s/ws-.6)/.95*10);const sc=ST[n]??0;let m=st=="doubt"?1:MULT[st];if(gws.includes(14))m=Math.min(m,1)*(gws.length==1?stF(sc):.7+.3*stF(sc));if(st=="ban"&&gws.length==1&&gws[0]==14)m=0;
   const pred=(W.form*cl(f*1.1)+W.fix*fixS+W.buzz*b*2+W.avg*cl(a*1.4))/sw*10*m;
   return{i,n,t,p,pr,f,a,b,st,note,bk,fx,fixS,pred,c:ST[n]??0}});
 }
@@ -464,12 +462,12 @@ function render(){
   return `<button class="row" data-i="${r.i}" aria-expanded="${open==r.i}"><span class="rank">${k+1}</span>
   <span class="who">${kit(r.t)}<span style="min-width:0"><span class="nm">${esc(r.n)}</span>${fl}<br><span class="meta">${esc(T[r.t][0])} · ${r.p}</span></span></span>
   <span class="fx">${r.fx.map(chip).join("")}</span><span class="price num">£${r.pr.toFixed(1)}m</span>
-  <span class="stat fm"><span class="lbl">Form</span><b>${r.f.toFixed(1)}</b></span><span class="stat av"><span class="lbl">Avg</span><b>${r.a.toFixed(1)}</b></span><span class="stat ch" title="Predicted chance of starting GW13"><span class="lbl">Start</span><b class="${stC(r.c)}">${stL(r.c)}</b></span></button>
+  <span class="stat fm"><span class="lbl">Form</span><b>${r.f.toFixed(1)}</b></span><span class="stat av"><span class="lbl">Avg</span><b>${r.a.toFixed(1)}</b></span><span class="stat ch" title="Predicted chance of starting GW14"><span class="lbl">Start</span><b class="${stC(r.c)}">${stL(r.c)}</b></span></button>
   <div class="det ${open==r.i?"open":""}"><div>${esc(r.note)}</div><div class="bars">${bars}</div>
   <div class="meta" style="white-space:normal">${r.fx.map(x=>`GW${x.gw} ${esc(T[x.o][0])} (${x.h?"H":"A"})`).join(" · ")}</div>
   <div class="tags">${r.bk?[...r.bk].map(c=>`<span>${BK[c]}</span>`).join(""):"<span>No expert backing found</span>"}</div></div>`}).join(""):`<div class="empty">No players match. Try a higher price limit or clear the search.</div>`;
  const cp=rows.filter(r=>(r.p=="MID"||r.p=="FWD")&&r.pr>=7).map(r=>({...r,c:(W.form*cl(r.f*1.1)+W.fix*cl((r.fx[0].v-.6)/.95*10)+W.buzz*r.b*2+W.avg*cl(r.a*1.4))*MULT[r.st]})).sort((x,y)=>y.c-x.c).slice(0,2);
- document.getElementById("caps").innerHTML=cp.map((r,k)=>`<div class="cap"><small>${["Captain","Vice-captain"][k]} · GW13</small><b>${esc(r.n)}</b><small>${r.fx[0].h?"vs":"at"} ${esc(T[r.fx[0].o][0])} · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)}</small></div>`).join("");
+ document.getElementById("caps").innerHTML=cp.map((r,k)=>`<div class="cap"><small>${["Captain","Vice-captain"][k]} · GW14</small><b>${esc(r.n)}</b><small>${r.fx[0].h?"vs":"at"} ${esc(T[r.fx[0].o][0])} · form ${r.f.toFixed(1)} · avg ${r.a.toFixed(1)}</small></div>`).join("");
 }
 const ptabs=[...document.querySelectorAll("#ptabs button")];
 const setPos=p=>{pos=p;ptabs.forEach(t=>t.setAttribute("aria-selected",t.dataset.p==p));save();render()};
@@ -491,7 +489,8 @@ const E={572:["Tzolakis","HUL",1],115:["De Cuyper","BHA",2],586:["Mendy","HUL",2
 109:["Verbruggen","BHA",1],112:["Van Hecke","TOT",2],145:["Fofana","CHE",2],85:["Van den Berg","BRE",2],151:["Acheampong","CHE",2],40:["Rogers","CHE",3],295:["McBurnie","HUL",4],
 334:["Muharemović","LEE",2],474:["Jair Cunha","NFO",2],52:["Alysson","AVL",3],366:["Wirtz","LIV",3],415:["Dorgu","MUN",3],249:["Barry","EVE",4],167:["Delap","NFO",4],
 529:["Roefs","SUN",1],499:["Pedro Porro","TOT",2],611:["Wan-Bissaka","AVL",2],86:["Lewis-Potter","BRE",3],336:["Okafor","LEE",3],369:["Ngumoha","LIV",3],601:["Williams-Barnett","TOT",3],222:["Strand Larsen","CRY",4],
-567:["Horníček","NEW",1],87:["Ajer","BRE",2],331:["Gudmundsson","LEE",2],502:["Robertson","TOT",2],339:["Longstaff","LEE",3],515:["Maddison","TOT",3],95:["O. Dango","BRE",3],290:["Slater","HUL",3],108:["Wilson","BRE",4],170:["Emegha","CHE",4]};
+567:["Horníček","NEW",1],87:["Ajer","BRE",2],331:["Gudmundsson","LEE",2],502:["Robertson","TOT",2],339:["Longstaff","LEE",3],515:["Maddison","TOT",3],95:["O. Dango","BRE",3],290:["Slater","HUL",3],108:["Wilson","BRE",4],170:["Emegha","CHE",4],
+656:["Mfuni","COV",2],173:["Thomas","COV",2],175:["Van Ewijk","COV",2],91:["Pinnock","COV",2],592:["Ouattara","IPS",2],183:["Rudoni","COV",3],188:["Torp","COV",3],184:["Grimes","COV",3],185:["Sakamoto","COV",3],194:["Thomas-Asante","COV",4]};
 // [gw, top player id, [[id,pts]...], GW average, GW highest]
 const DT=[[1,115,[[572,10],[115,17],[586,15],[279,14],[88,13],[123,16],[565,14],[154,13],[335,13],[367,12],[165,11]],50,131],
 [2,426,[[572,10],[229,12],[449,11],[593,11],[8,11],[426,23],[399,14],[124,13],[480,13],[69,12],[411,13]],81,161],
@@ -504,7 +503,8 @@ const DT=[[1,115,[[572,10],[115,17],[586,15],[279,14],[88,13],[123,16],[565,14],
 [9,112,[[109,11],[112,15],[145,11],[85,10],[31,10],[151,9],[129,10],[40,9],[295,12],[79,9],[166,9]],47,122],
 [10,249,[[385,10],[504,12],[334,10],[474,9],[52,16],[366,13],[415,11],[15,11],[249,16],[167,13],[166,11]],55,139],
 [11,86,[[529,11],[60,14],[499,11],[611,8],[86,16],[336,15],[366,14],[369,13],[601,13],[295,13],[222,10]],35,106],
-[12,339,[[567,11],[87,14],[331,11],[502,11],[339,19],[515,16],[95,14],[290,13],[480,13],[108,12],[170,12]],46,115]];
+[12,339,[[567,11],[87,14],[331,11],[502,11],[339,19],[515,16],[95,14],[290,13],[480,13],[108,12],[170,12]],46,115],
+[13,194,[[110,6],[656,9],[173,8],[175,8],[91,6],[592,4],[183,10],[188,3],[184,3],[185,3],[194,13]],null,null]];
 let tgw=DT.length-1;
 const gwl=document.getElementById("gwl");
 gwl.innerHTML=DT.map((d,i)=>`<button data-i="${i}" aria-pressed="false">GW${d[0]}</button>`).join("");
@@ -515,7 +515,7 @@ function drawTeam(){
  const lines=[1,2,3,4].map(ty=>xi.filter(([id])=>E[id][2]==ty));
  document.getElementById("pitch").innerHTML=lines.map(l=>`<div class="line">${l.map(([id,p])=>{const[n,t]=E[id];return `<div class="pl ${id==top?"star":""}"><div class="shirt" style="background:${T[t][1]};color:${T[t][2]}">${t}</div><div class="n">${esc(n)}</div><div class="p">${p} pts</div></div>`}).join("")}</div>`).join("");
  const total=xi.reduce((s,x)=>s+x[1],0),f=lines.slice(1).map(l=>l.length).join("-");
- document.getElementById("tsum").innerHTML=`<div><small>Gameweek</small><b>GW${gw}${gw==12?" (provisional)":""}</b></div><div><small>Dream Team total</small><b>${total} pts</b></div><div><small>Formation</small><b>${f}</b></div><div><small>Star player</small><b>${esc(E[top][0])}</b></div>`+(avg?`<div><small>Average manager</small><b>${avg} pts</b></div><div><small>Highest manager</small><b>${hi} pts</b></div>`:"");
+ document.getElementById("tsum").innerHTML=`<div><small>Gameweek</small><b>GW${gw}${gw==13?" (provisional)":""}</b></div><div><small>Dream Team total</small><b>${total} pts</b></div><div><small>Formation</small><b>${f}</b></div><div><small>Star player</small><b>${esc(E[top][0])}</b></div>`+(avg?`<div><small>Average manager</small><b>${avg} pts</b></div><div><small>Highest manager</small><b>${hi} pts</b></div>`:"");
 }
 gwl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){tgw=+b.dataset.i;drawTeam()}});
 document.getElementById("tprev").addEventListener("click",()=>{tgw=Math.max(0,tgw-1);drawTeam()});
@@ -524,7 +524,7 @@ document.getElementById("v-team-of-the-week").addEventListener("keydown",e=>{if(
 
 // ---- Player of the Week
 document.getElementById("potw").innerHTML=DT.slice().reverse().map(([gw,top,xi,avg,hi])=>{const[n,t,ty]=E[top],p=xi.find(x=>x[0]==top)[1];
- return `<div class="card"><div class="bandc"><span>Gameweek ${gw}</span><span>${gw==12?"Provisional":"Final"}</span></div><div class="body">${kit(t)}<div><h3>${esc(n)}</h3><p>${esc(T[t][0])} · ${["","GK","DEF","MID","FWD"][ty]}</p></div><div class="big"><b>${p}</b><small>pts</small></div></div>${avg?`<div class="foot">Average manager: ${avg} pts · Highest: ${hi} pts</div>`:`<div class="foot">GW12 still finishing; points may change.</div>`}</div>`}).join("");
+ return `<div class="card"><div class="bandc"><span>Gameweek ${gw}</span><span>${gw==13?"Provisional":"Final"}</span></div><div class="body">${kit(t)}<div><h3>${esc(n)}</h3><p>${esc(T[t][0])} · ${["","GK","DEF","MID","FWD"][ty]}</p></div><div class="big"><b>${p}</b><small>pts</small></div></div>${avg?`<div class="foot">Average manager: ${avg} pts · Highest: ${hi} pts</div>`:`<div class="foot">GW13 still in progress; points may change.</div>`}</div>`}).join("");
 
 // ---- Monthly awards
 const MM=[["November","Announced in mid-December",null,""],["October","Roberto De Zerbi","TOT","Three wins and a draw lifted Spurs from bottom of the table."],["September","Fabian Hürzeler","BHA","Brighton swept both September awards."],["August","Sergej Jakirović","HUL","Promoted Hull's strong start to the season."]];
@@ -569,12 +569,12 @@ function solve(rows,useBudget){
  return best;
 }
 // Best Team uses expected FPL points: recent form, season average and a price-based quality prior (FPL prices track expected output), scaled by fixture difficulty
-const xpFor=(r,gws)=>gws.reduce((s,g)=>{const x=r.fx.find(y=>y.gw==g);if(r.st=="ban"&&g==13)return s;return s+(.3*r.f+.35*r.a+.35*(1.2+.45*r.pr))*(.5+.5*x.v)*(g==13?stF(r.c):(r.st=="doubt"?1:MULT[r.st]))},0);
+const xpFor=(r,gws)=>gws.reduce((s,g)=>{const x=r.fx.find(y=>y.gw==g);if(r.st=="ban"&&g==14)return s;return s+(.3*r.f+.35*r.a+.35*(1.2+.45*r.pr))*(.5+.5*x.v)*(g==14?stF(r.c):(r.st=="doubt"?1:MULT[r.st]))},0);
 const poolFor=gws=>compute(gws).filter(r=>r.st!="out").map(r=>({...r,v:xpFor(r,gws)}));
 let bH=1,budget=false,bestCache={};
 function bestTeam(gws,useBudget){const k=gws.join()+"|"+useBudget+"|"+JSON.stringify(W);return bestCache[k]??=solve(poolFor(gws),useBudget)}
 function drawBest(){
- const gws=bH==1?[13]:ALLG,b=bestTeam(gws,budget);
+ const gws=bH==1?[14]:ALLG,b=bestTeam(gws,budget);
  const xi=b.xi.filter(r=>r.p=="MID"||r.p=="FWD").sort((a,c)=>c.v-a.v),cap=xi[0],vc=xi[1];
  const card=(r,bn)=>{const f0=r.fx[0];return `<div class="pl"><div class="shirt" style="background:${T[r.t][1]};color:${T[r.t][2]}">${r.t}</div><div class="n">${r===cap?'<span class="cv">C</span>':r===vc?'<span class="cv">V</span>':""}${esc(r.n)}</div><div class="${bn?"o":"p"}">${f0.o} (${f0.h?"H":"A"})<span class="pp"> · £${r.pr.toFixed(1)}</span></div></div>`};
  document.getElementById("bpitch").innerHTML=POS.map(p=>`<div class="line">${b.xi.filter(r=>r.p==p).sort((a,c)=>c.v-a.v).map(r=>card(r)).join("")}</div>`).join("");
@@ -582,13 +582,13 @@ function drawBest(){
  document.getElementById("bbench").innerHTML=bench.map(r=>card(r,1)).join("");
  const xiCost=b.xi.reduce((s,r)=>s+r.pr,0);
  const pts=b.xi.reduce((t,r)=>t+r.v,0)+cap.v;
- document.getElementById("bsum").innerHTML=`<div><small>Predicted points${bH==1?" (GW13)":" (GW13–17)"}</small><b>${pts.toFixed(0)} pts</b></div><div><small>Formation</small><b>${b.form}</b></div><div><small>Captain</small><b>${esc(cap.n)}</b></div><div><small>Vice-captain</small><b>${esc(vc.n)}</b></div><div><small>Starting XI cost</small><b>£${xiCost.toFixed(1)}m</b></div><div><small>Squad of 15 cost</small><b>£${b.cost.toFixed(1)}m</b></div>`+`<div><small>Budget</small><b>No limit</b></div>`;
+ document.getElementById("bsum").innerHTML=`<div><small>Predicted points${bH==1?" (GW14)":" (GW14–18)"}</small><b>${pts.toFixed(0)} pts</b></div><div><small>Formation</small><b>${b.form}</b></div><div><small>Captain</small><b>${esc(cap.n)}</b></div><div><small>Vice-captain</small><b>${esc(vc.n)}</b></div><div><small>Starting XI cost</small><b>£${xiCost.toFixed(1)}m</b></div><div><small>Squad of 15 cost</small><b>£${b.cost.toFixed(1)}m</b></div>`+`<div><small>Budget</small><b>No limit</b></div>`;
 }
 const setBH=h=>{bH=h;document.getElementById("b1").setAttribute("aria-pressed",h==1);document.getElementById("b5").setAttribute("aria-pressed",h==5);drawBest()};
 document.getElementById("b1").addEventListener("click",()=>setBH(1));document.getElementById("b5").addEventListener("click",()=>setBH(5));
 
 // ---- Power-ups (chips)
-const GWD={13:"Tue 1 Dec",14:"Sat 5 Dec",15:"Sat 12 Dec",16:"Sat 19 Dec",17:"Sat 26 Dec"};
+const GWD={14:"Sat 5 Dec",15:"Sat 12 Dec",16:"Sat 19 Dec",17:"Sat 26 Dec",18:"Tue 29 Dec"};
 function drawChips(){
  const per={};ALLG.forEach(g=>per[g]=compute([g]));
  const tc={},tcP={};ALLG.forEach(g=>{const c=per[g].filter(r=>(r.p=="MID"||r.p=="FWD")&&r.pr>=7).sort((a,b)=>b.pred-a.pred)[0];tc[g]=c.pred;tcP[g]=c});
@@ -597,11 +597,11 @@ function drawChips(){
  const fh={};ALLG.forEach(g=>{const top=per[g].slice().sort((a,b)=>b.pred-a.pred).slice(0,11),tmp=per[g].filter(r=>r.b>=4&&r.st!="out");fh[g]=top.reduce((s,r)=>s+r.pred,0)/11-tmp.reduce((s,r)=>s+r.pred,0)/tmp.length});
  const used=new Set(),pick={};
  [["TC",tc],["BB",bb],["FH",fh]].forEach(([k,o])=>{const g=ALLG.filter(g=>!used.has(g)).sort((a,b)=>o[b]-o[a])[0];pick[k]=g;used.add(g)});
- let wc=pick.BB-1;if(wc<13||used.has(wc))wc=ALLG.find(g=>!used.has(g));pick.WC=wc;
+ let wc=pick.BB-1;if(wc<14||used.has(wc))wc=ALLG.find(g=>!used.has(g));pick.WC=wc;
  const bars=(o,g)=>{if(!o)o=Object.fromEntries(ALLG.map(x=>[x,x==g?1:0]));const v=ALLG.map(x=>o[x]),mx=Math.max(...v),mn=Math.min(...v);return `<div class="gwbars">${ALLG.map(x=>`<div class="${x==g?"on":""}"><i style="height:${o?20+60*((o[x]-mn)/((mx-mn)||1)):20}px"></i>GW${x}</div>`).join("")}</div>`};
  const c=tcP[pick.TC],f=c.fx.find(x=>x.gw==pick.TC);
  const top5=per[pick.FH].filter(r=>r.b>=4&&r.st!="out").sort((a,b)=>a.fixS-b.fixS).slice(0,3).map(r=>`${r.n} (${r.fx.find(x=>x.gw==pick.FH).o})`).join(", ");
- const C=[["Triple Captain",pick.TC,`Captain ${c.n} ${f.h?"at home to":"away at"} ${T[f.o][0]}: the strongest captain prediction of any week to GW17.`,tc],
+ const C=[["Triple Captain",pick.TC,`Captain ${c.n} ${f.h?"at home to":"away at"} ${T[f.o][0]}: the strongest captain prediction of any week to GW18.`,tc],
   ["Bench Boost",pick.BB,`The best predicted squad's 15 players have their highest combined prediction this week.`,bb],
   ["Free Hit",pick.FH,`Popular picks have tough fixtures, e.g. ${top5}, while better one-week options are available.`,fh],
   ["Wildcard",pick.WC,pick.WC==pick.BB-1?`Rebuild the week before your Bench Boost so all 15 are set for GW${pick.BB}.`:`Use it early to set up for the festive run; don't let it expire at GW19.`,null]];
@@ -631,310 +631,327 @@ document.querySelectorAll(".fxmode button").forEach(b=>b.addEventListener("click
 
 // ---- Rate my team
 // Every FPL player: id,web_name,team(1-20),type(1 GK,2 DEF,3 MID,4 FWD),price,form,pts per match,total pts,status,minutes
-const DBRAW=`1,Raya,1,1,6.2,3.5,5.2,63,a,1059
+const DBRAW=`1,Raya,1,1,6.2,2.2,5.2,63,a,1059
 2,Arrizabalaga,1,1,4.9,0.2,1.0,1,a,20
 3,Meslier,1,1,4.9,0.0,0.0,0,a,0
-4,Gabriel,1,2,8.1,4.0,5.7,68,a,1080
-5,J.Timber,1,2,6.5,4.5,2.6,21,a,515
+4,Gabriel,1,2,8.1,2.5,5.7,68,a,1080
+5,J.Timber,1,2,6.5,3.2,2.6,21,a,515
 6,Saliba,1,2,5.9,0.0,0.0,0,a,0
 7,Lewis-Skelly,1,3,5.3,0.5,1.7,15,a,480
-8,Calafiori,1,2,5.9,3.2,4.8,58,a,902
-9,Hincapie,1,2,5.2,0.8,1.0,6,a,112
+8,Calafiori,1,2,5.8,1.8,4.8,58,a,902
+9,Hincapie,1,2,5.2,0.5,1.0,6,a,112
 10,White,1,2,5.3,0.0,6.0,42,a,532
 11,Mosquera,1,2,5.1,0.0,6.0,12,a,168
 12,Saka,1,3,9.4,0.0,5.3,37,i,596
-13,Rice,1,3,7.5,3.5,4.8,53,d,912
+13,Rice,1,3,7.5,1.5,4.8,53,d,912
 14,Eze,1,3,6.2,3.8,2.6,23,a,331
-15,Ødegaard,1,3,6.7,5.0,4.7,56,a,970
-16,Madueke,1,3,6.2,5.0,3.6,32,a,597
-17,Merino,1,3,5.6,1.5,1.2,15,a,260
+15,Ødegaard,1,3,6.7,4.2,4.7,56,a,970
+16,Madueke,1,3,6.2,4.5,3.6,32,a,597
+17,Merino,1,3,5.6,1.2,1.2,15,a,260
 18,Martinelli,1,3,6.3,0.0,0.0,0,u,0
-19,Zubimendi,1,3,5.2,0.2,1.0,7,i,100
+19,Zubimendi,1,3,5.2,0.0,1.0,7,i,100
 20,Dowman,1,3,5.2,0.2,1.0,3,a,29
-21,Nørgaard,9,3,4.8,0.2,0.5,1,a,10
+21,Nørgaard,9,3,4.8,0.2,0.5,1,i,10
 22,Nwaneri,1,3,5.4,0.0,0.0,0,u,0
 23,Fábio Vieira,1,3,5.5,0.0,0.0,0,u,0
 24,Nelson,1,3,5.5,0.0,0.0,0,u,0
-25,Gyökeres,1,4,7.0,0.8,1.3,12,a,213
-26,Havertz,1,4,7.4,6.0,4.0,48,a,911
+25,Gyökeres,1,4,7.0,0.5,1.3,12,a,213
+26,Havertz,1,4,7.4,3.8,4.0,48,a,911
 27,G.Jesus,1,4,5.9,0.0,0.0,0,u,0
 28,Martinez,6,1,4.9,0.8,2.9,23,a,704
 29,M.Bizot,2,1,4.5,0.0,1.0,1,a,90
 30,Digne,2,2,4.5,0.0,0.0,0,u,0
-31,Konsa,1,2,4.9,5.0,5.4,59,a,911
-32,Cash,2,2,4.3,0.2,2.0,18,a,678
+31,Konsa,1,2,4.9,2.5,5.4,59,a,911
+32,Cash,2,2,4.3,0.0,2.0,18,a,678
 33,Mings,2,2,4.5,0.0,3.0,18,a,441
-34,Pau,2,2,4.4,3.8,2.3,21,a,650
+34,Pau,2,2,4.4,3.2,2.3,21,a,650
 35,Bogarde,2,3,4.8,0.0,1.0,1,a,16
-36,Maatsen,2,2,4.4,2.0,2.1,19,a,785
-37,Lindelöf,2,2,4.5,1.8,2.6,29,a,990
+36,Maatsen,2,2,4.4,1.5,2.1,19,a,785
+37,Lindelöf,2,2,4.5,1.2,2.6,29,a,990
 38,A.García,2,2,4.0,0.0,0.0,0,u,0
 39,Nedeljkovic,2,2,4.0,0.0,0.0,0,u,0
-40,Rogers,6,3,8.3,4.5,4.9,59,a,1060
-41,Buendía,2,2,5.8,0.5,3.0,30,a,642
+40,Rogers,6,3,8.2,2.2,4.9,59,a,1060
+41,Buendía,2,2,5.8,0.2,3.0,30,a,642
 42,Guessand,8,3,5.3,1.2,1.8,7,a,146
 43,Tielemans,16,3,5.6,3.2,3.4,37,a,799
 44,Bailey,2,3,5.4,0.0,0.0,0,u,0
 45,McGinn,2,3,5.5,3.0,3.8,46,a,897
-46,Barkley,2,3,4.9,1.0,1.4,17,a,413
-47,Kamara,2,3,5.0,3.0,3.3,40,a,1061
+46,Barkley,2,3,4.9,0.8,1.4,17,a,413
+47,Kamara,2,3,5.0,2.5,3.3,40,a,1061
 48,Onana,2,3,4.9,0.0,0.0,0,i,0
 49,Iling Jr,2,3,5.0,0.0,0.0,0,u,0
 50,Burrowes,2,2,4.3,0.0,0.0,0,a,0
 51,George Hemmings,2,3,4.3,0.2,1.7,10,a,316
-52,Alysson,2,3,4.9,7.0,3.5,38,a,486
-53,Manzambi,2,3,6.2,4.8,5.6,50,a,610
-54,Gomes,2,3,5.5,3.2,3.0,24,a,479
+52,Alysson,2,3,4.9,6.5,3.5,38,a,486
+53,Manzambi,2,3,6.2,3.0,5.6,50,a,610
+54,Gomes,2,3,5.5,3.0,3.0,24,a,479
 55,Watkins,2,4,7.8,0.0,0.0,0,u,0
 56,Abraham,2,4,5.5,0.0,1.0,4,a,71
-57,Petrović,3,1,4.5,4.0,3.2,38,a,1080
+57,Petrović,3,1,4.5,2.5,3.2,38,a,1080
 58,Forster,3,1,4.0,0.0,0.0,0,a,0
 59,Dennis,3,1,4.0,0.0,0.0,0,u,0
-60,Hill,3,2,5.7,7.0,5.0,60,a,1080
-61,Truffert,3,2,5.4,3.8,3.3,40,a,1073
-62,Diakité,3,2,4.9,1.0,1.0,6,a,33
+60,Hill,3,2,5.7,5.5,5.0,60,a,1080
+61,Truffert,3,2,5.4,2.2,3.3,40,a,1073
+62,Diakité,3,2,4.9,0.8,1.0,6,a,33
 63,Milosavljević,3,2,4.9,0.0,0.0,0,a,0
-64,Smith,3,2,4.5,3.8,2.6,31,a,1009
+64,Smith,3,2,4.5,2.2,2.6,31,a,1009
 65,J.Araujo,3,2,4.4,0.0,0.0,0,i,0
 66,Soler,3,2,4.0,0.0,1.0,1,a,6
-67,Rayan,3,3,6.3,2.5,2.9,35,a,1039
-68,Tavernier,3,3,6.8,6.0,6.3,76,a,1020
+67,Rayan,3,3,6.3,1.8,2.9,35,a,1039
+68,Tavernier,3,3,6.9,5.2,6.3,76,a,1020
 69,Scott,3,3,5.9,1.0,4.9,34,a,497
-70,Kluivert,3,3,5.9,5.2,4.3,43,s,616
-71,Cook,3,3,4.9,0.8,1.8,20,a,398
+70,Kluivert,3,3,5.9,3.8,4.3,43,s,616
+71,Cook,3,3,4.9,0.5,1.8,20,a,398
 72,Gannon-Doak,3,3,4.8,0.2,1.0,8,d,86
-73,Adams,3,3,5.0,2.5,2.5,30,a,885
+73,Adams,3,3,5.0,2.0,2.5,30,a,885
 74,Brooks,3,3,4.9,0.2,0.8,5,a,103
-75,Christie,3,3,5.0,3.8,2.4,26,a,539
+75,Christie,3,3,5.0,2.8,2.4,26,a,539
 76,Tóth.A,3,3,4.9,0.0,1.0,2,i,17
-77,Adli,3,3,4.8,2.2,2.8,11,a,21
-78,Kroupi.Jr,3,3,7.3,1.5,1.4,7,a,127
-79,Evanilson,3,4,6.7,7.8,6.2,74,a,1011
+77,Adli,3,3,4.8,0.2,2.8,11,a,21
+78,Kroupi.Jr,3,3,7.3,0.5,1.4,7,a,127
+79,Evanilson,3,4,6.7,5.5,6.2,74,a,1011
 80,Enes Ünal,3,4,5.5,0.0,0.0,0,u,0
-81,Rodríguez,3,4,6.0,0.8,1.0,7,a,63
-82,Kelleher,4,1,5.0,5.5,4.0,48,a,1080
+81,Rodríguez,3,4,6.0,0.5,1.0,7,a,63
+82,Kelleher,4,1,5.0,3.8,4.0,48,a,1080
 83,Valdimarsson,4,1,4.4,0.0,0.0,0,a,0
 84,Collins,4,2,5.4,0.2,2.8,11,i,241
-85,Van den Berg,4,2,4.9,6.0,4.5,27,a,498
-86,Lewis-Potter,4,3,5.5,5.8,4.8,58,a,936
-87,Ajer,4,2,4.5,7.5,5.2,62,a,1080
-88,Kayode,4,2,4.5,5.2,4.1,49,a,924
+85,Van den Berg,4,2,4.9,3.5,4.5,27,a,498
+86,Lewis-Potter,4,3,5.5,5.0,4.8,58,a,936
+87,Ajer,4,2,4.5,5.5,5.2,62,a,1080
+88,Kayode,4,2,4.5,4.0,4.1,49,a,924
 89,Henry,4,2,4.3,0.0,1.0,1,i,2
-90,Hickey,4,2,4.5,0.2,0.9,9,i,350
-91,Pinnock,7,2,4.5,2.8,2.9,32,a,912
+90,Hickey,4,2,4.4,0.0,0.9,9,i,350
+91,Pinnock,7,2,4.5,3.2,3.2,38,a,1002
 92,Ji-soo,4,2,4.4,0.0,0.0,0,a,0
 93,Schuster,4,2,4.4,0.0,5.5,22,a,298
-94,Schade,4,3,6.0,2.8,4.4,53,a,838
-95,O.Dango,4,3,6.2,6.0,3.6,43,a,591
-96,Damsgaard,4,3,5.2,1.8,2.5,25,a,511
-97,Jensen,4,3,5.4,2.2,2.4,19,a,352
-98,Janelt,4,3,5.0,5.0,4.5,50,a,981
+94,Schade,4,3,6.0,2.0,4.4,53,a,838
+95,O.Dango,4,3,6.2,4.5,3.6,43,a,591
+96,Damsgaard,4,3,5.2,1.5,2.5,25,a,511
+97,Jensen,4,3,5.4,1.5,2.4,19,a,352
+98,Janelt,4,3,5.0,3.8,4.5,50,a,981
 99,Milambo,4,3,5.0,0.0,0.0,0,i,0
 100,Carvalho,4,3,5.0,1.5,4.0,12,a,15
 101,Henderson,6,3,4.9,1.2,4.3,30,a,598
 102,Yarmoliuk,4,3,4.7,1.0,2.1,19,d,452
 103,Dasilva,4,3,4.8,0.0,0.0,0,a,0
-104,Onyeka,7,3,4.8,0.8,1.7,15,a,460
-105,Anthony,4,3,5.9,4.2,3.6,40,a,639
-106,Thiago,4,4,7.7,1.8,3.0,30,s,824
+104,Onyeka,7,3,4.8,1.0,1.6,16,a,473
+105,Anthony,4,3,5.9,3.2,3.6,40,a,639
+106,Thiago,4,4,7.7,-0.5,3.0,30,s,824
 107,Furo,4,4,4.4,0.0,0.0,0,i,0
-108,Wilson,4,4,5.3,4.0,2.2,20,d,199
-109,Verbruggen,5,1,4.8,5.2,5.1,61,a,1080
-110,Rushworth,7,1,4.5,2.0,2.5,30,a,1080
+108,Wilson,4,4,5.3,3.8,2.2,20,i,199
+109,Verbruggen,5,1,4.8,2.5,5.1,61,a,1080
+110,Rushworth,7,1,4.5,3.0,2.8,36,a,1170
 111,Steele,5,1,3.9,0.0,0.0,0,a,0
-112,Van Hecke,19,2,5.3,8.0,5.8,70,a,1080
+112,Van Hecke,19,2,5.3,4.2,5.8,70,a,1080
 113,F.Kadıoğlu,5,2,4.3,0.5,3.4,31,a,593
-114,Boscagli,5,2,4.5,4.5,4.2,51,s,893
-115,De Cuyper,5,2,5.6,4.5,6.5,78,a,1002
-116,Dunk,5,2,4.5,3.0,4.2,42,d,839
+114,Boscagli,5,2,4.5,3.0,4.2,51,s,893
+115,De Cuyper,5,2,5.6,2.2,6.5,78,a,1002
+116,Dunk,5,2,4.5,1.5,4.2,42,i,839
 117,Coppola,5,2,4.5,0.0,0.0,0,a,0
 118,Igor,5,2,4.5,0.0,0.0,0,u,0
-119,Costinha,5,2,4.5,3.0,1.7,17,a,442
+119,Costinha,5,2,4.5,1.0,1.7,17,a,442
 120,Svoboda,5,2,5.0,0.5,1.3,4,a,95
 121,Mitoma,5,3,5.9,0.0,0.0,0,i,0
 122,Minteh,5,3,5.8,0.8,1.0,3,a,54
-123,Hinshelwood,5,3,5.9,0.8,4.3,26,a,180
-124,Groß,5,3,6.4,4.5,6.3,76,a,1060
-125,Georginio,5,4,5.2,1.5,2.0,18,a,310
-126,O'Riley,5,3,5.4,0.0,1.0,2,d,10
-127,Gomez,5,3,5.1,4.2,4.7,56,a,1018
+123,Hinshelwood,5,3,5.9,0.5,4.3,26,a,180
+124,Groß,5,3,6.4,4.0,6.3,76,a,1060
+125,Georginio,5,4,5.2,1.2,2.0,18,a,310
+126,O'Riley,5,3,5.4,0.0,1.0,2,i,10
+127,Gomez,5,3,5.1,3.5,4.7,56,a,1018
 128,Buonanotte,5,3,5.0,0.0,0.0,0,u,0
-129,Ayari,5,3,5.5,4.5,4.6,51,a,897
-130,Wieffer,5,2,4.8,0.5,1.8,9,d,259
-131,Baleba,16,3,4.9,0.2,2.0,8,i,232
+129,Ayari,5,3,5.5,2.0,4.6,51,a,897
+130,Wieffer,5,2,4.8,0.2,1.8,9,d,259
+131,Baleba,16,3,4.9,0.0,2.0,8,i,232
 132,Howell,5,3,4.5,0.0,0.0,0,u,0
 133,Watson,5,3,5.0,0.0,0.0,0,u,0
 134,Oriola,5,3,4.3,0.0,0.0,0,a,0
 135,Yohanna,5,3,4.7,0.0,1.0,1,i,12
-136,Welbeck,6,4,5.8,1.0,1.1,11,a,197
+136,Welbeck,6,4,5.8,0.8,1.1,11,a,197
 137,Tzimas,5,3,5.4,0.0,0.0,0,d,0
-138,Kostoulas,5,4,5.7,1.2,4.0,48,a,770
+138,Kostoulas,5,4,5.6,0.8,4.0,48,a,770
 139,Ferguson,5,4,4.9,0.0,0.0,0,i,0
 140,Sánchez,6,1,4.9,0.0,2.0,2,u,90
 141,Jörgensen,6,1,5.0,0.0,0.0,0,u,0
 142,James,6,2,5.2,0.0,0.8,3,i,292
 143,Chalobah,6,2,5.5,0.0,0.0,0,u,0
-144,Gusto,6,2,4.8,0.8,1.0,8,a,322
-145,Fofana,6,2,5.0,3.2,2.6,21,a,637
-146,Badiashile,6,2,4.5,0.0,0.0,0,u,0
+144,Gusto,6,2,4.8,0.5,1.0,8,a,322
+145,Fofana,6,2,5.0,0.5,2.6,21,a,637
+146,B.Badiashile,6,2,4.5,0.0,0.0,0,u,0
 147,Tosin,19,2,4.3,0.0,1.5,3,d,75
 148,Hato,6,2,4.4,0.0,4.2,25,i,412
-149,Colwill,6,2,4.8,1.8,1.9,21,a,870
+149,Colwill,6,2,4.8,0.2,1.9,21,a,870
 150,M.Sarr,6,2,4.5,0.0,0.0,0,u,0
-151,Acheampong,6,2,4.5,2.8,2.6,26,a,737
-152,Palestra,6,2,5.3,2.2,1.8,11,a,183
-153,Disasi,8,2,4.4,2.0,1.5,12,a,589
-154,Palmer,6,3,9.7,3.5,4.2,51,a,1058
-156,Neto,6,3,6.6,3.5,4.2,51,a,854
-157,Estêvão,6,3,6.3,1.5,1.3,12,a,241
+151,Acheampong,6,2,4.5,0.5,2.6,26,a,737
+152,Palestra,6,2,5.2,0.8,1.8,11,a,183
+153,Disasi,8,2,4.4,0.3,1.5,12,n,589
+154,Palmer,6,3,9.7,1.5,4.2,51,a,1058
+155,Enzo,15,3,6.8,2.2,2.7,30,a,691
+156,Neto,6,3,6.6,2.8,4.2,51,a,854
+157,Estêvão,6,3,6.3,0.8,1.3,12,a,241
 158,Gittens,6,3,5.8,0.0,0.0,0,i,0
-159,Caicedo,6,3,5.3,2.8,2.4,19,a,551
-160,Garnacho,2,2,5.6,0.2,1.0,4,a,34
-161,Lavia,6,3,5.0,3.8,2.8,28,a,637
-162,Andrey Santos,16,3,4.6,0.8,1.6,11,a,330
+159,Caicedo,6,3,5.3,2.0,2.4,19,a,551
+160,Garnacho,2,2,5.6,0.0,1.0,4,a,34
+161,Lavia,6,3,5.0,1.8,2.8,28,a,637
+162,Andrey Santos,16,3,4.6,0.2,1.6,11,a,330
 163,D.Essugo,6,3,4.5,0.0,0.0,0,u,0
-164,Quenda,6,3,5.2,1.0,1.2,10,a,133
+164,Quenda,6,3,5.2,0.8,1.2,10,a,133
 165,João Pedro,6,4,7.5,0.0,7.8,47,i,521
-166,N.Jackson,2,4,7.3,6.0,5.3,58,a,876
-167,Delap,18,4,5.3,5.0,3.2,35,a,851
+166,N.Jackson,2,4,7.3,3.8,5.3,58,a,876
+167,Delap,18,4,5.3,4.5,3.2,35,a,851
 168,Marc Guiu,6,4,5.0,0.0,0.0,0,u,0
 169,Mheuka,6,4,4.5,0.0,0.0,0,a,0
 170,Emegha,6,4,4.9,5.2,7.0,21,a,111
 171,Dovin,7,1,4.0,0.0,0.0,0,u,0
 172,Wilson,7,1,4.4,0.0,0.0,0,a,0
-173,Thomas,7,2,4.0,1.0,3.6,36,a,856
+173,Thomas,7,2,4.0,3.0,4.0,44,a,946
 174,Kitching,7,2,4.0,0.0,0.0,0,u,0
-175,van Ewijk,7,2,3.9,1.8,2.0,22,a,990
-176,Dasilva,7,2,4.0,0.8,2.7,30,a,984
+175,van Ewijk,7,2,3.9,2.8,2.5,30,a,1080
+176,Dasilva,7,2,4.0,0.2,2.7,30,a,984
 177,Kesler-Hayden,7,2,3.9,0.0,1.0,1,a,3
 178,Bidwell,7,2,4.0,0.0,0.0,0,a,0
 179,Latibeaudiere,7,2,3.9,0.0,1.0,1,a,1
 180,Woolfenden,7,2,3.9,0.0,0.0,0,i,0
 181,Brau,7,2,4.0,0.0,0.0,0,u,0
 182,Amenda,7,2,3.9,0.0,1.0,4,i,360
-183,Rudoni,7,3,5.0,5.8,4.2,51,a,882
-184,Grimes,7,3,4.7,1.0,1.8,21,a,813
-185,Sakamoto,7,3,4.8,4.2,2.9,23,a,551
-186,Mason-Clark,7,3,5.2,0.0,1.4,10,a,326
+183,Rudoni,7,3,5.0,6.0,4.7,61,a,972
+184,Grimes,7,3,4.7,1.5,1.8,24,a,897
+185,Sakamoto,7,3,4.8,3.5,2.9,26,a,641
+186,Mason-Clark,7,3,5.2,0.2,1.4,11,a,339
 187,Eccles,7,3,4.8,0.0,0.0,0,i,0
-188,Torp,7,3,5.3,2.8,1.9,15,a,310
-189,Shepherd,7,3,4.3,0.0,0.0,0,a,0
+188,Torp,7,3,5.3,2.5,2.0,18,a,386
+189,Shepherd,7,3,4.3,0.2,0.0,0,a,0
 190,Tchaouna,7,3,5.2,0.2,1.2,6,a,215
 191,Borges Rodrigues,7,3,4.5,0.0,0.0,0,u,0
 192,Andrews,7,3,4.5,0.0,0.0,0,u,0
 193,Wright,7,4,5.3,0.0,0.0,0,i,0
-194,Thomas-Asante,7,4,5.0,1.8,2.3,28,a,541
+194,Thomas-Asante,7,4,5.0,4.8,3.2,41,a,631
 195,Simms,7,4,4.8,0.2,2.2,11,a,143
 196,Markelo,7,4,5.0,0.0,0.0,0,u,0
 197,Bassette,7,4,4.5,0.0,0.0,0,u,0
+198,Henderson,8,1,4.9,1.2,1.9,13,a,630
+199,Benitez,8,1,4.5,0.0,2.6,13,a,450
 200,Lacroix,6,2,5.8,0.0,3.0,24,i,634
-201,Muñoz Mejía,18,2,5.2,1.5,1.9,21,a,807
-204,Mitchell,8,2,4.4,1.5,2.9,35,a,1049
-209,Johnson,9,3,5.8,0.8,1.4,17,a,428
+201,Muñoz,18,2,5.2,1.5,1.9,21,a,807
+202,Richards,8,2,4.9,1.8,2.8,33,a,1080
+203,Canvot,8,2,4.7,0.2,1.8,16,a,737
+204,Mitchell,8,2,4.3,0.8,2.9,35,a,1049
+205,Sosa,8,2,4.5,0.0,0.0,0,u,0
+206,Chadi Riad,8,2,4.3,0.0,1.0,1,i,72
+207,Mingueza,8,2,4.2,0.5,0.8,4,a,231
+208,Sarr,8,3,6.2,0.0,1.0,2,i,15
+209,Johnson,9,3,5.8,0.6,1.4,17,a,428
+210,Wharton,8,3,5.3,3.2,3.3,40,a,1063
+211,Yeremy,8,3,5.5,3.2,3.6,40,a,762
+212,Hughes,8,3,4.2,0.0,1.0,4,a,40
+213,Lerma,8,3,4.8,1.2,2.0,16,a,313
+214,Kamada,8,3,5.0,1.5,3.3,40,a,1038
 215,Devenny,8,3,5.0,0.0,0.0,0,u,0
 216,Esse,8,3,5.0,0.0,0.0,0,u,0
 217,M.França,8,3,4.9,0.0,0.0,0,u,0
 218,Doucouré,8,3,4.7,0.0,0.0,0,a,0
-219,J.Rak-Sakyi,8,3,4.9,0.0,0.0,0,u,0
+219,Rak-Sakyi,8,3,4.9,0.0,0.0,0,u,0
 220,Cardines,8,2,4.5,0.0,0.0,0,u,0
 221,Drakes-Thomas,8,3,4.3,0.0,0.0,0,a,0
 222,Strand Larsen,8,4,5.9,4.5,3.9,39,a,679
-223,Mateta,8,4,6.3,-0.5,0.8,3,a,164
-224,Nketiah,8,4,5.3,2.0,1.7,19,a,316
+223,Mateta,8,4,6.3,0.0,0.8,3,a,164
+224,Nketiah,8,4,5.3,1.8,1.7,19,a,316
 225,Uche,8,4,5.0,0.0,0.0,0,u,0
-226,Pickford,9,1,5.5,3.2,3.5,42,a,1080
+226,Pickford,9,1,5.5,2.6,3.5,42,a,1080
 227,Travers,9,1,5.0,0.0,0.0,0,a,0
 228,King,9,1,4.5,0.0,0.0,0,a,0
-229,Tarkowski,9,2,6.1,1.0,4.7,52,s,939
-230,Branthwaite,9,2,5.5,4.5,4.5,49,a,979
-231,Keane,9,2,4.7,1.2,1.2,6,a,210
-232,O'Brien,9,2,4.8,3.2,2.4,19,a,405
-233,Mykolenko,9,2,4.6,4.5,4.2,46,a,973
+229,Tarkowski,9,2,6.1,0.8,4.7,52,s,939
+230,Branthwaite,9,2,5.5,3.6,4.5,49,a,979
+231,Keane,9,2,4.7,1.0,1.2,6,a,210
+232,O'Brien,9,2,4.8,2.6,2.4,19,a,405
+233,Mykolenko,9,2,4.6,3.6,4.2,46,a,973
 234,Patterson,9,2,4.5,0.0,0.0,0,u,0
 235,Aznou,9,2,4.0,0.0,0.0,0,u,0
-236,Dewsbury-Hall,9,3,6.7,5.2,4.8,58,a,1051
-238,Grealish,9,3,6.5,0.5,1.5,12,a,437
-239,Garner,9,3,6.0,2.8,2.6,31,a,952
-240,Iroegbunam,11,3,5.0,2.8,2.7,24,i,405
-241,McNeil,8,3,5.2,1.2,1.3,12,a,430
-242,George,9,3,5.5,2.2,2.7,32,a,698
-243,Alcaraz,9,3,4.8,0.5,0.8,5,a,15
-244,Armstrong,9,3,5.0,2.0,2.6,31,a,966
-246,Röhl,9,3,4.9,2.0,2.0,18,a,660
-247,Hackney,9,3,5.3,1.8,1.7,19,a,276
+236,Dewsbury-Hall,9,3,6.7,4.2,4.8,58,a,1051
+237,Ndiaye,15,3,5.7,1.2,3.3,40,a,919
+238,Grealish,9,3,6.5,0.4,1.5,12,a,437
+239,Garner,9,3,6.0,2.2,2.6,31,a,952
+240,Iroegbunam,11,3,5.0,0.8,2.7,24,i,405
+241,McNeil,8,3,5.2,0.8,1.3,12,a,430
+242,George,9,3,5.5,1.8,2.7,32,a,698
+243,Alcaraz Durán,9,3,4.8,0.4,0.8,5,a,15
+244,Armstrong,9,3,5.0,1.6,2.6,31,a,966
+245,Dibling,9,3,5.3,0.8,1.4,7,a,191
+246,Röhl,9,3,4.9,1.6,2.0,18,a,660
+247,Hackney,9,3,5.3,1.4,1.7,19,a,276
 248,Beto,9,4,5.4,0.0,1.0,2,u,31
-249,Barry,9,4,5.7,7.2,4.9,59,a,1009
-250,Leno,10,1,4.5,2.2,3.6,43,a,1080
+249,Barry,9,4,5.7,5.8,4.9,59,a,1009
+250,Leno,10,1,4.5,1.8,3.6,43,a,1080
 251,Lecomte,10,1,4.0,0.0,0.0,0,i,0
 252,McNally,10,1,4.0,0.0,0.0,0,u,0
 253,Andersen,10,2,5.0,0.0,1.0,3,i,190
-254,Robinson,10,2,4.4,2.0,3.1,34,a,839
+254,Robinson,10,2,4.4,1.0,3.1,34,a,839
 255,J.Cuenca,10,2,4.4,0.0,3.0,3,a,90
-256,Tete,10,2,4.4,2.2,1.6,11,a,314
-257,Bassey,10,2,4.5,1.8,3.3,40,a,1080
-258,Castagne,10,2,4.5,2.5,4.5,45,a,765
-259,Diop,12,2,3.8,1.0,1.8,22,a,1080
-261,Iwobi,10,3,5.4,2.8,3.6,43,a,964
+256,Tete,10,2,4.4,2.0,1.6,11,a,314
+257,Bassey,10,2,4.5,1.5,3.3,40,a,1080
+258,Castagne,10,2,4.5,2.0,4.5,45,a,765
+259,Diop,12,2,3.8,1.2,1.9,25,a,1170
+260,Wilson,13,3,6.1,1.5,1.7,17,a,346
+261,Iwobi,10,3,5.4,1.2,3.6,43,a,964
 262,Smith Rowe,10,3,5.2,0.0,0.8,3,i,41
-263,Kevin,10,3,5.2,0.0,1.0,5,a,75
-264,Bobb,10,3,5.5,2.8,3.7,41,i,805
-265,Berge,10,3,4.8,3.0,2.6,31,a,916
+263,Kevin,10,3,5.1,0.0,1.0,5,a,75
+264,Bobb,10,3,5.5,2.2,3.7,41,i,805
+265,Berge,10,3,4.8,2.5,2.6,31,a,916
 266,Cairney,10,3,4.9,0.5,0.8,4,a,54
-267,Lukić,12,3,4.9,1.8,2.8,22,a,670
-268,King,10,3,5.3,3.2,3.9,47,a,965
+267,Lukić,12,3,4.9,2.2,2.7,24,a,755
+268,King,10,3,5.3,2.8,3.9,47,a,965
 269,Sessegnon,10,2,4.3,0.8,1.4,11,a,306
 270,Reed,10,3,4.3,0.0,0.0,0,a,0
-271,Muniz,10,4,5.3,5.5,2.7,27,a,268
+271,Muniz,10,4,5.3,5.2,2.7,27,a,268
 272,Kusi-Asare,10,4,4.3,0.0,0.0,0,a,0
 273,Phillips,11,1,3.9,0.0,0.0,0,a,0
 274,Butland,11,1,4.4,0.0,0.0,0,a,0
 275,Cartwright,11,1,4.0,0.0,0.0,0,u,0
 276,Lo-Tutala,11,1,4.0,0.0,0.0,0,u,0
-277,Egan,11,2,4.0,0.8,3.5,38,a,932
+277,Egan,11,2,4.0,0.5,3.5,38,a,932
 278,Hughes,11,2,3.9,0.0,0.0,0,d,0
-279,Ajayi,11,2,4.2,4.2,4.2,51,a,1031
-280,Coyle,11,3,4.0,3.0,2.8,31,d,811
+279,Ajayi,11,2,4.2,3.8,4.2,51,a,1031
+280,Coyle,11,3,4.0,2.8,2.8,31,a,811
 281,Drameh,11,3,4.0,0.0,1.0,2,u,65
-282,Giles,11,2,4.0,0.8,2.7,32,a,734
+282,Giles,11,2,4.0,0.5,2.7,32,a,734
 283,Jacob,11,2,4.0,0.0,0.0,0,u,0
 284,McCarthy,11,2,4.0,0.0,0.0,0,a,0
 285,McNair,11,2,3.9,0.0,1.0,1,a,26
-286,Belloumi,11,3,5.2,3.8,5.3,58,a,858
+286,Belloumi,11,3,5.2,2.5,5.3,58,a,858
 287,Millar,11,3,5.0,0.0,3.0,6,u,50
 288,Dowell,11,3,4.3,0.0,0.0,0,a,0
 289,Crooks,11,3,4.4,1.0,1.2,10,a,459
-290,Slater,11,3,4.5,5.0,3.3,40,a,1030
+290,Slater,11,3,4.5,4.5,3.3,40,a,1030
 291,Matazo,11,3,4.5,0.0,0.0,0,i,0
 292,Ömür,11,3,4.8,0.0,0.0,0,a,0
 293,Kamara,11,3,5.0,0.0,0.0,0,u,0
 294,Zambrano,11,3,4.4,0.0,0.0,0,a,0
-295,McBurnie,11,4,5.5,9.8,5.2,63,a,1059
+295,McBurnie,11,4,5.6,6.8,5.2,63,a,1059
 296,Akintola,11,3,5.0,0.0,0.0,0,u,0
 297,Gyabi,11,3,4.4,0.0,0.0,0,d,0
 298,Destan,11,4,4.5,0.0,0.0,0,u,0
 299,Burstow,11,4,4.5,0.0,0.0,0,u,0
-300,Walton,12,1,4.4,2.2,2.2,18,a,720
+300,Walton,12,1,4.4,2.8,2.3,21,a,810
 301,Palmer,12,1,3.9,0.0,0.0,0,a,0
-302,Button,12,1,4.0,0.0,0.0,0,a,0
-303,Kipré,12,2,3.9,0.0,0.0,0,a,0
-304,O'Shea,12,2,4.0,2.0,2.8,34,a,1080
-305,Davis,12,2,4.0,2.5,3.2,38,a,1072
+302,Button,12,1,3.9,0.0,0.0,0,a,0
+303,Kipré,12,2,3.8,0.0,0.0,0,a,0
+304,O'Shea,12,2,4.0,2.5,2.8,37,a,1170
+305,Davis,12,2,4.0,2.5,3.0,39,a,1162
 306,Greaves,12,2,3.8,0.2,0.8,5,a,454
 307,Johnson,12,2,4.0,0.0,0.0,0,u,0
 308,Furlong,12,3,3.9,0.2,1.0,2,a,107
 309,Núñez,12,3,4.7,0.0,3.0,6,a,140
-310,Matusiwa,12,3,4.9,1.0,2.0,6,a,44
+310,Matusiwa,12,3,4.9,0.2,1.8,7,a,48
 311,Burns,12,3,5.0,0.0,0.0,0,u,0
 312,Taylor,12,3,4.4,0.0,0.0,0,a,0
-313,Clarke,12,3,5.2,3.0,2.6,29,a,392
+313,Clarke,12,3,5.2,2.8,2.4,29,a,424
 314,Ogbene,12,3,4.9,0.0,0.0,0,u,0
-315,Fatawu,12,3,5.4,1.5,1.8,20,a,661
-316,Emersonn,12,4,5.4,2.2,3.3,40,a,741
+315,Fatawu,12,3,5.4,1.2,1.8,21,a,751
+316,Emersonn,12,4,5.4,2.2,3.2,42,a,811
 317,Hirst,12,4,5.0,0.0,0.0,0,u,0
-318,Philogene,12,3,5.4,1.0,1.4,10,a,311
+318,Philogene,12,3,5.4,0.8,1.4,11,a,368
 319,Szmodics,12,3,5.0,0.0,0.0,0,u,0
-320,Akpom,12,4,5.0,0.5,1.5,12,a,119
-321,Walle Egeli,12,4,4.4,0.0,1.0,2,a,19
+320,Akpom,12,4,5.0,0.5,1.4,13,a,124
+321,Walle Egeli,12,4,4.3,0.0,1.0,2,a,19
 322,Al-Hamadi,12,4,5.0,0.0,0.0,0,u,0
 323,McAteer,12,3,4.3,0.0,1.0,3,a,42
 324,Mehmeti,12,3,4.7,0.0,0.0,0,a,0
@@ -943,278 +960,282 @@ const DBRAW=`1,Raya,1,1,6.2,3.5,5.2,63,a,1059
 327,Bijol,13,2,4.9,0.0,4.2,21,a,258
 328,Struijk,5,2,4.9,0.0,1.0,5,a,200
 329,Rodon,13,2,4.2,0.5,2.2,9,a,128
-330,Bogle,13,2,4.9,4.2,5.6,67,s,985
-331,Gudmundsson,13,2,4.5,3.8,4.0,40,a,803
-332,Justin,13,2,4.6,5.2,5.1,61,a,1061
+330,Bogle,13,2,4.9,4.0,5.6,67,s,985
+331,Gudmundsson,13,2,4.5,3.2,4.0,40,a,803
+332,Justin,13,2,4.6,4.8,5.1,61,a,1061
 333,Bornauw,13,2,4.5,0.0,0.0,0,u,0
-334,Muharemović,13,2,5.2,5.8,5.5,66,a,1080
-335,Stach,13,3,6.0,0.8,3.2,35,a,700
+334,Muharemović,13,2,5.2,5.0,5.5,66,a,1080
+335,Stach,13,3,6.0,0.5,3.2,35,a,700
 336,Okafor,13,3,5.8,5.8,4.2,46,a,621
-337,Aaronson,13,3,5.2,2.2,2.0,20,a,320
-338,Ampadu,13,3,5.3,4.8,3.7,44,a,1080
-339,Longstaff,13,3,4.8,5.8,3.4,27,a,294
-340,Gelhardt,11,3,5.0,0.5,2.2,13,i,128
+337,Aaronson,13,3,5.2,2.0,2.0,20,a,320
+338,Ampadu,13,3,5.3,4.0,3.7,44,a,1080
+339,Longstaff,13,3,4.8,5.5,3.4,27,a,294
+340,Gelhardt,11,3,5.0,0.2,2.2,13,i,128
 341,Gnonto,13,3,5.0,0.0,0.0,0,u,0
 342,Harrison,13,3,5.0,0.0,0.0,0,u,0
-343,James,13,3,4.9,0.5,1.2,5,a,116
+343,James,13,3,4.9,0.0,1.2,5,a,116
 344,Gruev,13,3,5.0,0.2,1.0,1,a,1
-345,Tanaka,13,2,4.9,3.0,2.9,32,a,787
-346,Calvert-Lewin,13,4,6.1,5.0,4.6,55,a,1029
-347,Nmecha,13,4,5.2,1.0,1.4,14,a,210
+345,Tanaka,13,2,4.9,2.5,2.9,32,a,787
+346,Calvert-Lewin,13,4,6.1,4.5,4.6,55,a,1029
+347,Nmecha,13,4,5.2,0.8,1.4,14,a,210
 348,Piroe,13,4,5.0,0.0,0.0,0,u,0
 349,Mateo Joseph,13,4,4.4,0.0,0.0,0,i,0
-350,A.Becker,14,1,5.5,4.0,4.3,52,a,1080
+350,A.Becker,14,1,5.5,3.5,4.3,52,a,1080
 351,Mamardashvili,14,1,4.8,0.0,0.0,0,a,0
 352,Woodman,14,1,3.9,0.0,0.0,0,a,0
 353,Pecsi,14,1,4.0,0.0,0.0,0,u,0
 354,Jaros,14,1,4.0,0.0,0.0,0,i,0
 355,Davies,14,1,4.0,0.0,0.0,0,a,0
-356,Virgil,14,2,6.4,3.8,4.4,53,a,1080
+356,Virgil,14,2,6.4,3.5,4.4,53,a,1080
 357,Frimpong,14,2,5.1,0.2,0.7,5,a,284
-358,Kerkez,14,2,5.2,,2.8,34,a,1002
+358,Kerkez,14,2,5.2,2.8,2.8,34,a,1002
 359,Gomez,14,2,4.9,0.5,1.0,4,a,19
 360,Bradley,14,2,4.9,0.0,0.0,0,i,0
 361,Lucky,14,2,3.9,0.0,0.0,0,a,0
-362,Jacquet,14,2,5.1,4.0,4.5,54,a,1042
+362,Jacquet,14,2,5.2,3.5,4.5,54,a,1042
 363,Leoni,14,2,3.9,0.0,0.0,0,i,0
-364,Tsimikas,14,2,4.8,0.2,1.0,4,a,75
+364,Tsimikas,14,2,4.8,0.0,1.0,4,a,75
 365,Ramsay,14,2,4.0,0.0,0.0,0,u,0
-366,Wirtz,14,3,7.6,9.0,5.6,67,a,969
-367,Gakpo,14,3,7.1,1.2,5.0,40,i,601
-368,Szoboszlai,14,3,6.8,6.8,4.8,48,a,751
-369,Ngumoha,14,3,5.7,4.0,2.3,23,a,337
+366,Wirtz,14,3,7.7,8.5,5.6,67,a,969
+367,Gakpo,14,3,7.1,0.8,5.0,40,i,601
+368,Szoboszlai,14,3,6.8,6.5,4.8,48,a,751
+369,Ngumoha,14,3,5.7,3.8,2.3,23,a,337
 370,Chiesa,14,3,5.3,0.0,1.0,1,a,2
-371,Gravenberch,14,3,5.8,0.0,1.6,11,d,341
-372,Mac Allister,14,3,5.4,3.8,2.7,32,a,917
+371,Gravenberch,14,3,5.8,0.0,1.6,11,i,341
+372,Mac Allister,14,3,5.4,3.5,2.7,32,a,917
 373,C.Jones,14,3,5.5,0.0,0.0,0,u,0
 374,Endo,14,3,4.8,0.0,0.0,0,a,0
-375,Nyoni,14,3,4.8,0.8,0.9,9,a,272
+375,Nyoni,14,3,4.8,0.5,0.9,9,a,272
 376,Bajcetic,14,3,5.0,0.0,0.0,0,u,0
-377,Munoz,14,3,6.4,2.0,3.1,34,a,489
+377,Munoz,14,3,6.4,1.8,3.1,34,a,489
 378,McConnell,14,3,4.3,0.0,0.0,0,a,0
-379,Isak,14,4,9.4,4.2,6.2,68,a,921
+379,Isak,14,4,9.5,3.8,6.2,68,a,921
 380,Ekitiké,14,4,7.4,0.0,0.0,0,i,0
-381,Koumas,14,3,5.0,1.0,1.1,11,a,136
+381,Koumas,14,3,5.0,0.8,1.1,11,a,136
 382,Danns,14,3,4.5,0.0,0.0,0,a,0
 383,Elliott,14,3,5.4,0.0,0.0,0,u,0
-384,Donnarumma,15,1,5.4,1.5,3.0,36,a,1080
-385,Trafford,13,1,5.1,5.2,5.2,63,a,1080
+384,Donnarumma,15,1,5.4,1.0,3.0,36,a,1080
+385,Trafford,13,1,5.1,4.8,5.2,63,a,1080
 386,Bettinelli,15,1,4.4,0.0,0.0,0,a,0
-387,O'Reilly,15,2,6.2,1.2,1.8,18,a,459
+387,O'Reilly,15,2,6.2,1.0,1.8,18,a,459
 388,Guéhi,15,2,5.9,1.0,3.7,41,a,900
-389,Matheus N.,15,2,5.9,1.0,2.9,23,a,603
-390,Rúben,15,2,5.5,1.2,2.7,30,a,990
-391,Gvardiol,15,2,5.5,1.8,4.1,49,a,802
+389,Matheus N.,15,2,5.9,0.5,2.9,23,a,603
+390,Rúben,15,2,5.5,0.8,2.7,30,a,990
+391,Gvardiol,15,2,5.5,1.2,4.1,49,a,802
 392,Aït-Nouri,15,2,5.1,0.0,0.0,0,a,0
-393,Khusanov,15,2,5.3,2.5,2.6,23,a,732
+393,Khusanov,15,2,5.3,1.5,2.6,23,a,732
 394,Alleyne,15,2,5.0,0.0,0.0,0,u,0
 395,Lewis,15,2,4.3,0.0,1.0,2,a,101
 396,Vitor Reis,15,2,4.4,0.0,1.0,1,a,1
 397,Semenyo,15,3,8.1,0.0,5.3,37,i,553
-398,Foden,15,3,6.8,1.2,2.4,24,a,453
-399,Cherki,15,3,7.7,2.8,5.5,55,a,582
-400,Doku,15,3,7.5,2.0,3.6,29,a,551
-401,Marmoush,19,4,7.0,1.8,2.5,27,a,749
+398,Foden,15,3,6.8,1.0,2.4,24,a,453
+399,Cherki,15,3,7.7,2.5,5.5,55,a,582
+400,Doku,15,3,7.5,1.5,3.6,29,a,551
+401,Marmoush,19,4,7.0,1.2,2.5,27,a,749
 402,Rodrigo,15,3,6.5,0.0,0.0,0,u,0
 403,Sávio,19,3,6.4,0.2,2.2,11,i,355
 404,Reijnders,15,3,6.0,0.0,0.0,0,u,0
+405,N.Gonzalez,17,3,5.5,1.0,3.0,24,a,557
 406,Kovačić,15,3,5.3,0.2,2.0,8,a,104
 407,Echeverri,15,3,4.9,0.0,0.0,0,u,0
 408,Phillips,15,3,5.0,0.0,0.0,0,u,0
 409,Mukasa,15,3,4.5,0.0,0.0,0,u,0
 410,Monga,15,3,4.9,0.0,0.0,0,u,0
-411,Haaland,15,4,15.7,3.8,6.8,81,a,1069
-412,Lammens,16,1,4.7,1.5,1.9,23,a,1080
-413,Bayındır,16,1,4.5,0.0,0.0,0,u,0
+411,Haaland,15,4,15.7,3.2,6.8,81,a,1069
+412,Lammens,16,1,4.7,0.8,1.9,23,a,1080
+413,Bayindir,16,1,4.5,0.0,0.0,0,u,0
 414,Heaton,16,1,4.0,0.0,0.0,0,a,0
 415,Dorgu,16,3,5.7,3.8,3.1,25,a,328
 416,De Ligt,16,2,4.9,0.5,2.0,2,a,90
-417,Dalot,16,2,4.7,0.8,1.3,16,a,892
+417,Dalot,16,2,4.7,0.0,1.3,16,a,892
 418,Maguire,16,2,4.5,0.5,1.5,18,s,1013
-419,Martinez,16,2,4.8,-0.8,0.8,8,a,717
-420,Yoro,16,2,4.8,-0.5,0.9,8,a,537
-421,Heaven,16,2,4.2,0.0,0.4,2,a,224
-422,Mazraoui,16,2,4.3,0.8,1.5,9,a,257
+419,Martinez,16,2,4.8,-0.2,0.8,8,a,717
+420,Yoro,16,2,4.8,-0.8,0.9,8,a,537
+421,Heaven,16,2,4.2,-0.2,0.4,2,a,224
+422,Mazraoui,16,2,4.3,0.8,1.5,9,d,257
 423,Shaw,16,2,4.2,0.0,2.0,12,a,470
 424,Amass,16,2,3.9,0.0,0.0,0,a,0
 425,Fredricson,16,2,4.0,0.0,0.0,0,u,0
-426,B.Fernandes,16,3,11.6,4.5,4.6,51,a,990
-427,Mbeumo,16,3,7.7,1.2,4.0,48,a,958
-428,Cunha,16,3,7.8,2.2,3.9,47,a,775
+426,B.Fernandes,16,3,11.6,4.0,4.6,51,a,990
+427,Mbeumo,16,3,7.7,1.0,4.0,48,a,958
+428,Cunha,16,3,7.7,1.8,3.9,47,a,775
 429,Rashford,16,3,6.8,0.0,1.8,11,i,352
-430,Mount,16,3,5.4,1.0,1.1,8,a,196
-431,Amad,16,3,5.7,1.2,1.7,10,a,411
+430,Mount,16,3,5.4,0.8,1.1,8,a,196
+431,Amad,16,3,5.7,0.8,1.7,10,a,411
 432,Mainoo,16,3,5.5,2.5,3.6,36,a,742
 433,Ugarte,16,3,5.0,0.0,0.0,0,i,0
 434,J.Fletcher,16,3,4.8,0.0,0.0,0,a,0
 435,Lacey,16,3,4.9,0.5,1.0,4,a,66
 436,Collyer,16,3,5.0,0.0,0.0,0,u,0
 437,Bendito Mantato,16,3,4.4,0.0,0.0,0,a,0
-438,Tyler Fletcher,16,3,4.3,0.0,0.0,0,a,0
+438,Fletcher,16,3,4.3,0.0,0.0,0,a,0
 439,Šeško,16,4,6.8,0.0,2.0,8,i,76
 440,Zirkzee,16,4,5.3,2.0,1.5,12,a,196
 441,Obi,16,4,4.5,0.0,0.0,0,u,0
 442,Pope,17,1,4.8,0.0,0.0,0,a,0
 443,Gillespie,17,1,4.4,0.0,0.0,0,a,0
 444,Jaouen,17,1,4.4,0.0,0.0,0,i,0
-445,Thiaw,17,2,4.9,4.2,3.0,33,a,895
-446,Schär,17,2,4.9,0.8,2.4,12,a,210
+445,Thiaw,17,2,4.9,3.4,3.0,33,a,895
+446,Schär,17,2,4.9,0.6,2.4,12,a,210
 447,Botman,17,2,5.0,0.2,3.4,27,a,631
-448,Burn,17,2,4.8,3.2,3.0,21,a,452
-449,Hall,17,2,5.1,4.2,4.8,57,a,1079
-450,Livramento,17,2,4.8,2.0,3.0,12,a,161
+448,Burn,17,2,4.8,2.6,3.0,21,a,452
+449,Hall,17,2,5.1,3.4,4.8,57,a,1079
+450,Livramento,17,2,4.8,1.6,3.0,12,a,161
 451,A.Murphy,17,2,4.0,0.0,0.0,0,u,0
-452,Bruno G.,1,3,6.7,2.8,3.3,33,a,545
-453,Barnes,17,3,6.0,5.0,5.0,60,a,1066
-454,Elanga,17,3,6.0,1.5,3.1,25,a,460
-455,Tonali,19,3,5.3,1.8,3.4,37,a,967
-456,J.Ramsey,17,3,4.8,0.8,1.6,11,a,225
-457,J.Murphy,17,3,5.9,3.2,2.1,23,a,497
-458,Joelinton,17,3,5.4,0.5,1.5,6,i,278
-459,L.Miley,17,3,5.5,1.8,2.2,22,a,753
-460,Willock,17,3,5.0,3.5,3.4,41,a,717
+452,Bruno G.,1,3,6.7,2.0,3.3,33,a,545
+453,Barnes,17,3,6.1,4.0,5.0,60,a,1066
+454,Elanga,17,3,6.0,1.2,3.1,25,a,460
+455,Tonali,19,3,5.3,1.0,3.4,37,a,967
+456,J.Ramsey,17,3,4.8,0.6,1.6,11,a,225
+457,J.Murphy,17,3,5.9,2.6,2.1,23,a,497
+458,Joelinton,17,3,5.4,0.4,1.5,6,i,278
+459,L.Miley,17,3,5.5,1.4,2.2,22,a,753
+460,Willock,17,3,5.0,2.8,3.4,41,a,717
 461,Touré,17,3,5.7,0.2,1.8,11,a,118
-462,Steur,17,3,4.7,1.2,1.6,14,d,372
+462,Steur,17,3,4.7,1.0,1.6,14,d,372
 463,Woltemade,17,4,5.9,0.0,4.0,4,u,19
-464,Wissa,17,4,5.8,1.0,1.9,23,a,737
-465,Osula,17,4,5.8,2.8,3.1,25,a,507
+464,Wissa,17,4,5.8,0.8,1.9,23,a,737
+465,Osula,17,4,5.8,2.2,3.1,25,a,507
 466,Neave,17,4,4.5,0.0,0.0,0,u,0
-467,Sels,18,1,5.0,1.5,2.2,26,a,1080
+467,Sels,18,1,5.0,1.2,2.2,26,a,1080
 468,John,18,1,4.4,0.0,0.0,0,a,0
-469,N.Williams,18,2,4.8,1.2,3.0,36,a,1054
+469,N.Williams,18,2,4.8,1.0,3.0,36,a,1054
 470,Morato,18,2,5.0,0.0,0.0,0,u,0
-471,Milenković,18,2,5.4,0.5,2.0,16,a,720
-472,Murillo,18,2,5.5,2.5,3.2,38,a,1079
-473,Aina,18,2,4.1,0.5,1.4,10,a,441
-474,Jair Cunha,18,2,4.4,3.0,2.7,27,a,894
+471,Milenković,18,2,5.4,1.0,2.0,16,a,720
+472,Murillo,18,2,5.5,1.8,3.2,38,a,1079
+473,Aina,18,2,4.1,0.2,1.4,10,a,441
+474,Jair Cunha,18,2,4.4,2.8,2.7,27,a,894
 475,Savona,18,2,4.5,0.0,0.0,0,i,0
 476,O.Richards,18,2,3.9,0.0,0.0,0,a,0
 477,Abbott,18,2,4.0,0.0,0.0,0,u,0
 478,Netz,18,2,4.4,0.2,0.8,5,a,76
 479,Bindon,18,2,4.0,0.0,0.0,0,u,0
-480,Gibbs-White,18,3,7.8,5.5,4.9,54,a,990
-481,Anderson,15,3,6.2,4.5,3.4,41,a,966
+480,Gibbs-White,18,3,7.9,5.0,4.9,54,a,990
+481,Anderson,15,3,6.2,3.5,3.4,41,a,966
 482,Hudson-Odoi,18,3,5.7,0.0,1.0,4,a,45
-483,Ndoye,18,3,5.5,1.0,2.6,31,a,679
+483,Ndoye,18,3,5.5,0.5,2.6,31,a,679
 484,Hutchinson,18,3,5.4,0.0,0.0,0,u,0
 485,Bakwa,18,3,5.5,0.0,0.0,0,u,0
-486,McAtee,18,3,5.5,3.0,2.9,35,a,995
+486,McAtee,18,3,5.5,2.2,2.9,35,a,995
 487,Dominguez,18,3,4.8,0.0,2.0,4,i,74
-488,Sangaré,18,3,4.6,0.2,1.0,7,a,162
-489,Yates,18,3,4.3,1.2,1.2,5,a,169
+488,I.Sangaré,18,3,4.6,0.2,1.0,7,a,162
+489,Yates,18,3,4.3,1.0,1.2,5,a,169
+490,Wood,18,4,5.6,0.5,1.0,10,a,135
 491,Igor Jesus,18,4,5.6,1.8,2.4,19,a,376
-492,Awoniyi,7,4,5.4,4.0,2.3,21,i,487
-493,Kalimuendo,18,4,5.4,0.2,1.0,4,a,50
+492,Awoniyi,7,4,5.4,1.8,2.3,21,i,487
+493,Kalimuendo,18,4,5.3,0.0,1.0,4,a,50
 494,Vicario,19,1,4.5,0.0,0.0,0,u,0
 495,Austin,19,1,4.0,0.0,0.0,0,a,0
-496,Kinsky,19,1,4.5,5.2,4.4,53,a,1080
+496,Kinsky,19,1,4.5,3.8,4.4,53,a,1080
 497,Dubravka,19,1,3.9,0.0,0.0,0,a,0
-498,Senesi,19,2,5.7,2.0,4.3,13,a,268
-499,Porro,19,2,5.3,4.2,3.9,27,a,422
+498,Senesi Barón,19,2,5.7,2.0,4.3,13,a,268
+499,Pedro Porro,19,2,5.3,4.0,3.9,27,a,422
 500,Romero,19,2,5.0,0.0,0.0,0,u,0
 501,Danso,20,2,5.0,0.0,0.2,1,a,376
-502,Robertson,19,2,4.3,5.5,4.5,50,a,765
-503,Van de Ven,19,2,5.0,3.0,3.6,36,a,826
-504,Vušković,5,2,5.4,4.8,5.9,71,d,1020
+502,Robertson,19,2,4.3,3.5,4.5,50,a,765
+503,Van de Ven,19,2,5.0,1.5,3.6,36,a,826
+504,Vuskovic,5,2,5.4,3.2,5.9,71,d,1020
 505,Spence,19,2,4.5,0.0,0.0,0,u,0
-506,Udogie,19,2,4.4,2.0,2.4,17,a,251
+506,Udogie,19,2,4.4,1.8,2.4,17,a,251
 507,Phillips,19,2,4.5,0.0,0.0,0,u,0
 508,Davies,19,2,3.9,0.0,4.0,8,a,22
 509,Byfield,19,2,4.0,0.0,0.0,0,a,0
 510,Rowswell,19,2,4.0,0.0,0.0,0,a,0
 511,Souza,19,2,4.0,0.0,0.0,0,u,0
-512,Kudus,19,3,6.6,3.5,3.0,33,a,699
+512,Kudus,19,3,6.6,1.8,3.0,33,a,699
 513,Xavi,19,3,5.9,0.0,0.0,0,i,0
-514,Tel,19,3,5.6,1.0,3.0,24,i,477
+514,Tel,19,3,5.6,0.2,3.0,24,i,477
 515,Maddison,19,3,6.2,4.5,4.0,32,a,326
 516,Bentancur,19,3,5.4,0.8,2.0,16,a,496
 517,Odobert,19,3,5.5,0.0,0.0,0,i,0
 518,P.M.Sarr,19,3,4.9,0.0,0.0,0,u,0
-519,Gallagher,19,3,5.3,1.5,1.9,19,a,425
+519,Gallagher,19,3,5.3,1.2,1.9,19,a,425
 520,Bergvall,19,3,5.3,0.2,1.4,7,d,169
-521,Kulusevski,19,3,6.5,0.8,1.0,5,a,56
-522,Gray,19,3,4.9,3.2,2.7,30,a,803
+521,Kulusevski,19,3,6.5,0.5,1.0,5,a,56
+522,Gray,19,3,4.9,2.0,2.7,30,a,803
+523,Moore,19,2,5.0,0.0,1.5,3,u,89
 524,Olusesi,19,3,4.4,0.0,0.0,0,a,0
-525,Fernandes,19,3,5.6,3.2,2.4,29,a,604
-526,Solanke,19,4,5.8,3.0,2.6,31,a,640
+525,Fernandes,19,3,5.6,2.5,2.4,29,a,604
+526,Solanke,19,4,5.8,2.5,2.6,31,a,640
 527,Richarlison,19,4,5.9,0.0,2.0,2,u,67
 528,Scarlett,19,4,4.5,0.0,0.0,0,u,0
-529,Roefs,20,1,4.8,5.5,3.8,45,a,1080
+529,Roefs,20,1,4.8,5.2,3.8,45,a,1080
 530,Patterson,20,1,4.0,0.0,0.0,0,u,0
 531,Ellborg,20,1,4.4,0.0,0.0,0,a,0
 532,Ballard,20,2,4.7,0.0,2.8,14,i,450
 533,Mukiele,20,2,5.3,4.5,3.8,38,a,861
-534,Hume,20,2,4.1,3.0,2.9,32,a,820
-535,Alderete,20,2,4.8,0.0,0.2,1,a,209
-536,Reinildo,20,2,4.4,3.5,2.6,29,a,972
+534,Hume,20,2,4.1,2.8,2.9,32,a,820
+535,Alderete,20,2,4.8,0.0,0.2,1,d,209
+536,Reinildo,20,2,4.4,3.2,2.6,29,a,972
 537,Seelt,20,1,4.5,0.0,0.0,0,u,0
 538,Hjelde,20,2,4.0,0.0,0.0,0,u,0
-539,O'Nien,20,2,3.9,4.5,4.1,29,a,547
-540,Masuaku,20,2,4.0,0.0,0.0,0,u,0
-541,Meunier,20,2,4.4,2.2,2.4,24,s,635
-542,E.Le Fée,20,3,5.7,5.8,4.2,50,d,1021
+539,O'Nien,20,2,3.9,3.5,4.1,29,a,547
+540,Masuaku,20,2,4.0,0.0,0.0,0,a,0
+541,Meunier,20,2,4.4,2.0,2.4,24,s,635
+542,E.Le Fée,20,3,5.7,3.8,4.2,50,i,1021
 543,Diarra,20,3,5.3,0.0,1.8,7,i,70
-544,Xhaka,20,3,5.3,1.2,3.3,33,i,813
-545,Sadiki,20,3,4.8,3.0,2.5,30,a,1015
+544,Xhaka,20,3,5.3,0.2,3.3,33,i,813
+545,Sadiki,20,3,4.8,2.5,2.5,30,a,1015
 546,Adingra,20,3,4.9,0.0,0.0,0,u,0
 547,Mundle,20,3,4.8,0.0,1.0,1,i,1
-548,Rigg,20,3,4.8,0.8,1.3,9,a,250
-549,Talbi,20,3,5.2,2.2,1.8,11,a,327
+548,Rigg,20,3,4.8,0.5,1.3,9,a,250
+549,Talbi,20,3,5.2,2.0,1.8,11,a,327
 550,Jocelin.T,20,3,4.9,0.2,1.0,2,a,25
-551,N.Angulo,20,3,4.9,0.5,2.1,23,a,548
-552,Brobbey,20,4,5.6,1.5,4.0,32,i,619
-553,Isidor,20,4,5.3,1.5,2.3,23,a,414
-554,Van Oevelen,12,1,4.5,0.0,0.0,0,u,0
+551,N.Angulo,20,3,4.9,0.2,2.1,23,a,548
+552,Brobbey,20,4,5.6,1.0,4.0,32,i,619
+553,Isidor,20,4,5.3,1.2,2.3,23,a,414
+554,van Oevelen,12,1,4.5,0.0,0.0,0,u,0
 555,Matthews,8,1,4.0,0.0,0.0,0,a,0
 556,Targett,11,2,3.9,0.0,1.0,1,i,5
-557,Tzolis,1,3,6.1,2.0,2.7,24,a,590
-558,Schlager,18,3,4.9,3.5,3.1,37,a,884
+557,Tzolis,1,3,6.1,1.2,2.7,24,a,590
+558,Schlager,18,3,4.9,3.2,3.1,37,a,884
 559,Bamba,17,3,4.7,0.2,1.0,4,a,33
-560,Penders,6,1,4.4,2.0,2.2,9,a,285
-561,Anselmino,6,2,4.5,0.0,0.0,0,a,0
-562,Maeda,12,3,5.2,1.0,2.0,22,a,565
-563,Morita,11,3,4.9,0.2,1.0,5,i,106
+560,Penders,6,1,4.4,0.5,2.2,9,a,285
+561,Anselmino,6,2,4.5,0.0,0.0,0,i,0
+562,Maeda,12,3,5.2,0.8,2.0,22,a,565
+563,Morita,11,3,4.9,0.0,1.0,5,i,106
 564,Scherpen,12,1,4.4,0.0,1.8,7,a,360
-565,Sangaré,4,3,5.3,2.0,3.0,36,a,711
-566,Silva,3,2,5.1,5.8,4.3,52,a,1080
-567,Horníček,17,1,5.0,4.5,3.5,42,a,1080
-568,Barco,6,3,5.3,0.2,1.0,4,a,118
-569,Gonzalo,10,4,5.7,1.5,2.2,26,a,891
-570,Palacios,10,3,5.2,1.8,2.1,21,a,298
-571,Florentino,12,3,4.8,3.0,2.4,22,a,455
-572,Tzolakis,11,1,4.7,4.5,5.0,60,a,1080
+565,M.Sangaré,4,3,5.3,1.2,3.0,36,a,711
+566,Silva,3,2,5.1,3.8,4.3,52,a,1080
+567,Horníček,17,1,5.0,3.6,3.5,42,a,1080
+568,Barco,6,3,5.3,0.0,1.0,4,a,118
+569,Gonzalo,10,4,5.7,1.0,2.2,26,a,891
+570,Palacios,10,3,5.2,1.5,2.1,21,a,298
+571,Florentino,12,3,4.8,1.2,2.3,23,a,460
+572,Tzolakis,11,1,4.7,4.2,5.0,60,a,1080
 573,Sanchez,3,2,4.4,0.0,1.0,1,i,18
 574,Hjertø-Dahl,11,3,4.7,0.2,1.0,2,a,30
-575,Yirenkyi,7,3,4.7,0.8,1.9,19,a,647
+575,Yirenkyi,7,3,4.7,0.2,1.9,19,d,647
 576,Stroud,11,3,4.9,2.0,2.3,23,a,655
-577,Tomiyasu,8,2,4.3,0.0,0.8,3,i,189
-578,Mudryk,19,3,5.3,0.0,1.0,1,i,16
-580,Charles,10,3,4.9,2.0,2.4,29,a,901
+577,Tomiyasu,8,2,4.3,0.0,0.8,3,d,189
+578,Mudryk,19,3,5.2,0.0,1.0,1,i,16
+579,Araujo,14,2,5.5,3.5,4.2,51,a,763
+580,Charles,10,3,4.9,1.5,2.4,29,a,901
 581,Diomande,18,2,5.3,0.0,2.0,10,a,343
 582,Madjo,2,4,5.3,0.8,0.8,3,a,36
 583,Chavarria,6,2,4.9,1.2,1.5,15,a,554
-584,Hamer,7,3,5.2,1.0,1.1,9,a,147
+584,Hamer,7,3,5.2,1.2,1.1,10,a,152
 585,Herrington,11,2,3.9,0.2,1.2,10,a,353
-586,Mendy,11,2,4.1,2.8,4.3,39,a,699
+586,Mendy,11,2,4.1,2.0,4.3,39,a,699
 587,Rulli,16,1,4.9,0.0,0.0,0,a,0
-588,Khalaili,8,2,5.0,0.8,2.0,24,a,773
+588,Khalaili,8,2,5.0,0.5,2.0,24,a,773
 589,Gourna-Douath,11,3,4.9,1.8,1.8,11,a,349
 590,Benda,18,1,4.5,0.0,0.0,0,a,0
-591,Enciso,12,3,5.5,4.2,3.8,46,a,1005
-592,Ouattara,12,2,4.0,2.2,2.5,30,a,726
-593,Dedić,17,2,4.4,1.5,3.0,30,a,675
+591,Enciso,12,3,5.5,2.8,3.7,48,a,1095
+592,Ouattara,12,2,4.0,2.2,2.6,34,a,810
+593,Dedić,17,2,4.3,1.2,3.0,30,a,675
 594,David,5,4,5.9,0.0,0.5,1,a,23
 595,Gozo,8,3,4.8,0.2,1.0,3,a,36
 596,Ruggeri,2,2,4.3,0.0,1.5,6,i,158
-597,Suzuki,2,1,5.1,2.2,3.5,39,a,990
-598,Elvedi,13,2,4.5,5.5,3.8,38,a,861
-599,Cherif,7,4,5.0,1.2,2.6,21,a,360
+597,Suzuki,2,1,5.1,2.0,3.5,39,a,990
+598,Elvedi,13,2,4.5,5.0,3.8,38,a,861
+599,Cherif,7,4,5.0,1.2,2.4,22,a,361
 600,Osman,5,3,4.9,0.5,1.0,5,a,53
-601,Williams-Barnett,19,3,4.4,4.0,4.0,16,a,91
+601,Williams-Barnett,19,3,4.4,3.8,4.0,16,a,91
 602,Humphreys,12,3,4.5,0.0,0.0,0,u,0
 603,Lienou,13,2,4.0,0.0,0.0,0,a,0
 604,Cresswell,13,3,4.5,0.0,0.0,0,a,0
-605,Yalcouyé,5,3,4.4,0.5,2.5,25,i,322
+605,Yalcouyé,5,3,4.3,0.2,2.5,25,i,322
 606,Rowe,2,2,4.0,0.0,0.0,0,a,0
 607,Lynch,2,3,4.5,0.0,0.0,0,u,0
 608,Jebbison,3,4,5.0,0.0,1.0,3,a,31
@@ -1223,12 +1244,12 @@ const DBRAW=`1,Raya,1,1,6.2,3.5,5.2,63,a,1059
 611,Wan-Bissaka,2,2,4.5,2.0,3.0,21,a,363
 612,Methalie,20,2,4.5,0.0,0.0,0,a,107
 613,Ahoka,20,3,4.4,2.8,3.0,12,a,291
-614,Hadjam,5,2,4.5,0.2,3.0,9,a,37
+614,Hadjam,5,2,4.5,0.0,3.0,9,a,37
 615,Di Gregorio,3,1,4.5,0.0,0.0,0,a,0
-616,Bouaddi,15,3,5.5,2.2,1.9,13,a,350
-617,Cho,11,3,5.0,1.0,1.6,14,a,237
-618,Goretzka,2,3,5.9,3.0,2.3,14,a,252
-619,Palacios,12,3,5.0,3.0,2.9,32,a,784
+616,Bouaddi,15,3,5.5,2.0,1.9,13,a,350
+617,Cho,11,3,5.0,0.8,1.6,14,a,237
+618,Goretzka,2,3,5.9,2.5,2.3,14,a,252
+619,Palacios,12,3,5.0,2.8,2.8,34,a,868
 620,Diouf,4,2,4.4,0.8,1.0,8,a,204
 621,McAidoo,15,3,4.4,0.0,0.7,2,a,32
 622,Braithwaite,15,2,3.9,0.0,1.0,1,a,1
@@ -1236,34 +1257,36 @@ const DBRAW=`1,Raya,1,1,6.2,3.5,5.2,63,a,1059
 624,Cozier-Duberry,5,3,5.0,0.0,0.0,0,u,0
 625,Cairns,13,1,4.0,0.0,0.0,0,a,0
 626,Zepa,10,3,4.4,0.0,0.0,0,a,0
-628,Allan,15,3,6.0,0.5,1.0,3,a,33
+627,Barcola,14,3,8.1,3.0,3.2,32,a,723
+628,Allan,15,3,6.0,0.2,1.0,3,a,33
 629,Zetterer,13,1,4.0,0.0,0.0,0,a,0
 630,Harwood-Bellis,2,2,4.5,2.0,2.7,8,a,247
-631,Mbaye,2,3,6.0,1.0,1.3,12,a,196
+631,Mbaye,2,3,6.0,0.8,1.3,12,a,196
 632,Ansah,11,4,4.9,0.2,1.0,1,a,6
 633,Ahanor,8,2,4.5,0.0,1.0,3,a,160
-634,Fernandez-Pardo,17,4,5.8,0.2,1.3,8,d,318
-635,Larsson,10,3,5.0,0.8,1.2,10,a,155
+634,Fernandez-Pardo,17,4,5.8,0.2,1.3,8,i,318
+635,Larsson,10,3,5.0,0.5,1.2,10,a,155
 636,Ángel,10,3,5.0,0.0,0.0,0,a,19
 637,Vaz,11,4,5.0,0.0,1.0,5,a,50
-638,Norton-Cuffy,11,2,3.9,0.5,0.8,6,a,264
-639,Andrés,5,3,5.5,1.2,2.6,23,a,630
-640,Flemming,12,4,5.5,1.0,1.7,17,a,259
+638,Norton-Cuffy,11,2,3.9,0.2,0.8,6,a,264
+639,Andrés,5,3,5.5,0.8,2.6,23,a,630
+640,Flemming,12,4,5.5,1.0,1.6,18,a,278
 641,Bard,13,2,4.5,0.8,1.0,4,a,71
 642,Thomas,11,3,5.5,2.0,3.0,21,a,392
 643,Chilwell,8,2,4.3,0.0,4.0,8,a,29
 644,Timber,8,3,5.0,1.8,3.0,24,a,564
 645,Mouzakitis,11,3,5.0,0.5,1.0,2,a,18
-646,Fofana,20,3,5.3,0.5,1.0,6,a,145
-647,Osorio,8,3,5.4,2.5,2.0,12,a,90
-648,Bahoya,13,3,4.8,0.2,1.0,3,a,11
+646,Fofana,20,3,5.3,0.2,1.0,6,a,145
+647,Osorio,8,3,5.4,2.2,2.0,12,a,90
+648,Bahoya,13,3,4.8,0.0,1.0,3,a,11
 649,Maitland-Niles,9,2,4.4,0.0,5.2,26,a,308
-650,Affengruber,10,2,4.5,2.5,4.1,37,a,810
+650,Affengruber,10,2,4.5,1.8,4.1,37,a,810
+651,J.Angulo,20,4,4.4,0.0,1.0,1,a,9
 652,Azeez,5,3,5.5,0.0,0.0,0,a,0
 653,Samba,15,3,4.4,0.0,0.0,0,a,0
 654,Graham,9,3,4.4,0.0,0.0,0,a,0
-655,Gboho,7,3,5.5,3.2,3.2,13,a,239
-656,Mfuni,7,2,4.0,2.8,3.6,25,a,487
+655,Gboho,7,3,5.5,3.5,3.2,16,a,315
+656,Mfuni,7,2,4.0,4.0,4.2,34,a,577
 657,Nunes,4,3,4.5,0.0,0.0,0,a,0
 658,Ibrahim,5,3,4.5,0.0,0.0,0,a,0
 659,Miley,17,3,4.5,0.0,0.0,0,a,0
@@ -1275,24 +1298,14 @@ const DBRAW=`1,Raya,1,1,6.2,3.5,5.2,63,a,1059
 665,Mills,17,3,4.5,0.0,0.0,0,a,0
 666,Thompson,17,3,4.5,0.0,0.0,0,a,0
 667,Wright,2,1,4.0,0.0,0.0,0,a,0
+668,Tutierov,20,3,4.7,0.0,1.0,2,a,83
 669,Sharman-Lowe,6,1,4.0,0.0,0.0,0,a,0
 670,Subuloye,6,2,4.0,0.0,0.0,0,a,0
 671,Gunter,19,1,4.0,0.0,0.0,0,a,0
 672,Cissé,2,2,4.5,0.0,0.0,0,a,0
+673,Browne,20,3,4.5,0.0,0.0,0,a,0
 674,Kaiser,10,1,4.0,0.0,0.0,0,a,0
-9001,Henderson,8,1,4.9,2.0,1.9,13,a,630
-9002,Benitez,8,1,4.5,0.0,2.6,13,a,450
-9003,Richards,8,2,4.9,2.5,2.8,33,a,1080
-9004,Canvot,8,2,4.7,1.0,1.8,16,a,737
-9006,Sosa,8,2,4.5,0.0,0.0,0,u,0
-9007,Chadi Riad,8,2,4.3,0.0,1.0,1,i,72
-9008,Mingueza,8,2,4.2,0.5,0.8,4,a,231
-9009,Sarr,8,3,6.2,0.0,1.0,2,i,15
-9010,Wharton,8,3,5.3,4.2,3.3,40,a,1063
-9011,Yeremy,8,3,5.5,3.5,3.6,40,a,762
-9012,Hughes,8,3,4.2,0.2,1.0,4,a,40
-9013,Lerma,8,3,4.8,1.5,2.0,16,a,313
-9014,Kamada,8,3,5.0,2.0,3.3,40,a,1038`;
+675,Proctor,20,3,4.5,0.0,0.0,0,a,0`;
 const TID=["","ARS","AVL","BOU","BRE","BHA","CHE","COV","CRY","EVE","FUL","HUL","IPS","LEE","LIV","MCI","MUN","NEW","NFO","TOT","SUN"],PN=["","GK","DEF","MID","FWD"];
 const norm=s=>s.toLowerCase().replace(/ß/g,"ss").replace(/ı/g,"i").replace(/ø/g,"o").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const DB=DBRAW.trim().split("\n").map(l=>{const[id,n,t,ty,pr,f,a,tp,st,mn]=l.split(",");return{id:+id,n,t:TID[+t],p:PN[+ty],pr:+pr,f:f===""?+a:+f,a:+a,tp:+tp,st,mn:+mn,key:norm(n)}}).filter(r=>r.t&&r.p);
@@ -1522,3 +1535,5 @@ setPos(pos);setH(hz);drawTeam();route();
 </script>
 </body>
 </html>
+
+</body></html>
